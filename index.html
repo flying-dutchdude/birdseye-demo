@@ -552,6 +552,17 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 .btn2{margin-top:10px;height:38px;padding:0 14px;border-radius:6px;background:#2a3548;color:#fff;font-weight:650;font-size:14px}
 .tabs button{font-size:13.5px}
 .advc .advr span.advs{color:var(--c);font-size:13px}
+/* EASA threat picture */
+.thr{display:grid;gap:10px;margin-top:12px}
+.th{display:flex;gap:10px;align-items:flex-start}
+.th .ti{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:rgba(240,71,74,.12);color:#ff7a6e;border:1px solid rgba(240,71,74,.3)}
+.th .ti svg{width:20px;height:20px}
+.th b{display:block;font-size:15px}.th small{display:block;font-size:13px;color:var(--ink3);line-height:1.35;margin-top:2px}
+.altb{display:flex;flex-direction:column;height:150px;border-radius:6px;overflow:hidden;border:1px solid var(--line2)}
+.altb .ab{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 10px;background:color-mix(in srgb,var(--c) 22%,transparent);border-left:4px solid var(--c);min-height:30px}
+.altb .ab+.ab{border-top:1px dashed rgba(255,255,255,.25)}
+.altb .ab span{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}.altb .ab b{font-size:14px;color:var(--c)}
+.altb .ab0{font-size:11.5px;color:var(--ink4);padding:3px 10px;background:rgba(255,255,255,.04)}
 </style>
 </head>
 <body>
@@ -1133,6 +1144,40 @@ const CZIBS=[
 ];
 // Approximate outline of the Persian Gulf waters and the Gulf of Oman west of 58°E (lat, lon)
 const GULF_POLY=[[30.1,48.6],[29.4,49.6],[28.6,50.7],[27.8,51.3],[27.1,52.5],[26.7,53.7],[26.9,55.2],[26.6,56.2],[26.1,56.9],[25.4,57.4],[24.8,57.9],[24.0,58.0],[23.7,57.9],[24.2,57.1],[24.9,56.5],[25.6,56.3],[26.1,56.0],[25.5,55.3],[24.6,54.4],[24.2,53.0],[24.3,51.8],[25.3,51.6],[26.0,51.3],[26.2,50.3],[26.7,50.1],[27.2,49.5],[28.0,48.8],[29.0,48.3]];
+
+/* Threat picture per bulletin: paraphrased from the 'Description' section of each EASA bulletin (checked 2 Dec 2026).
+   alt: risk by altitude band [fromFL, toFL, level], levels high | med | caution */
+const THREAT_TYPES={
+ sam:['Surface-to-air missiles','Long-range air-defence systems that can reach all cruising levels. The main cause of misidentification shoot-downs, such as MH17.'],
+ manpads:['MANPADS','Shoulder-launched missiles, typically effective up to roughly 15,000 ft. Floors such as FL260 keep aircraft above their reach with margin; they remain a threat on approach and departure.'],
+ aaa:['Anti-aircraft guns','Light anti-aircraft artillery, a threat at low level and around airports.'],
+ bm:['Ballistic missiles','Missiles crossing the airspace, plus interceptions and falling debris.'],
+ uas:['Drones','Attack and military drones, and the air defence firing at them.'],
+ ftr:['Military aircraft','Combat aircraft and air strikes in or near the airspace.'],
+ gnd:['Attacks on airports','Strikes, rockets or mortars against airports, putting aircraft on the ground and on take-off and landing at risk.'],
+ debris:['Interceptions and debris','Air-defence interceptions with falling debris, sometimes far from the target area.'],
+ gnss:['GNSS jamming and spoofing','Loss or falsification of satellite navigation.'],
+ nsa:['Armed groups','Non-state armed groups with anti-aircraft weapons.'],
+ atm:['Weak airspace control','Limited civil-military coordination, closures or warnings that cannot be relied on.']};
+const THREATS={
+ 'CZIB-2026-04-R3':{t:['sam','ftr','bm','atm'],alt:[[0,450,'high']],s:'Air force and air defence on high alert nationwide after the war that began on 28 February 2026. If the fragile ceasefire breaks down, a wide range of weapons and air-defence systems could be used with little warning, so the misidentification risk is high at every level.'},
+ 'CZIB-2026-05-R3':{t:['bm','uas','sam','nsa','atm'],alt:[[0,450,'high']],s:'Recurrent Iranian drone and ballistic missile attacks, active air defence, and Iranian-backed militant groups that can still conduct military operations. Iraqi closures cannot be relied on to keep pace with attacks.'},
+ 'CZIB-2026-06-R3':{an:'Approaches to Beirut from the sea and departures over the sea are the exception, with an up-to-date risk assessment.',t:['ftr','atm'],alt:[[0,450,'high']],s:'Ceasefire violations and military operations continue, mainly in southern Lebanon. Lebanon has not shown it can deconflict its airspace, so there is little to rely on. Approaches from and departures over the sea into Beirut are the exception.'},
+ 'CZIB-2026-07R4':{an:'Applies over the waters of the Gulf and the Gulf of Oman west of 58°E. Over land in these FIRs: exercise caution.',t:['bm','uas','sam','ftr','debris','atm'],alt:[[0,450,'high']],s:'Iranian missile and drone attacks on states hosting US forces, attacks on shipping around Hormuz and US military responses. Air-defence systems on heightened readiness raise the risk of misidentification, and activity can start with little or no warning in confined airspace. Over land, caution applies for missiles, drones, air defence and debris.'},
+ 'CZIB-2026-08-R4':{t:['bm','uas','sam','debris'],alt:[[0,450,'caution']],s:'In earlier escalations, mainly Iranian missiles (and some drones) aimed at targets in Jordan triggered air defence, misidentification risk and falling debris. No kinetic activity has been reported since 9 September, but it can resume quickly, and Jordan issued no conflict notices during earlier periods.'},
+ 'CZIB-2026-09-R2':{an:'High in the two defined portions of the Jeddah FIR; caution in the rest of Saudi airspace.',t:['bm','uas','gnd','sam','debris'],alt:[[0,450,'high']],s:'Houthi missiles and drones have struck deep into Saudi Arabia, including Riyadh, Tabuk, Medina and Yanbu, with a growing focus on aviation infrastructure. That raises the risk to aircraft on the ground and during take-off and landing. Air defence brings misidentification and debris risk. Saudi deconfliction and ESCAT measures are a mitigating factor.'},
+ '2025-01 R3':{t:['sam','uas','gnss','atm'],alt:[[0,450,'high']],s:'Russian air defence that can engage at all altitudes reacts to Ukrainian missiles and drones deep inside Russia, including near major airports. Most incidents happened in airspace that was not closed. The bulletin cites the loss of Azerbaijan Airlines flight 8243 on 25 December 2024. GNSS spoofing and jamming are also present.'},
+ 'CZIB-2022-01R14':{t:['sam','ftr','bm','gnd'],alt:[[0,450,'high']],s:'An active war zone, closed by Ukrainian NOTAM. Airspace and airports are exposed to a wide range of ground and airborne weapons, with a risk of intentional targeting as well as misidentification.'},
+ 'SD-2021-02/03':{t:[],alt:[[0,450,'high']],s:'Operations are prohibited by EASA Safety Directive rather than advised against. The Ukraine bulletin references them.'},
+ 'CZIB-2023-01R8':{t:['ftr','aaa','manpads','sam','gnd'],alt:[[0,450,'high']],s:'War between the Sudanese Armed Forces and the Rapid Support Forces, with military aircraft, anti-aircraft guns, MANPADS and SAM systems available to both sides. Airports are hit, so aircraft on the ground are also at risk.'},
+ 'CZIB-2017-07R20':{an:'Maritime routes east of B400 (included): medium.',t:['bm','uas','sam','nsa'],alt:[[0,450,'high']],s:'Houthi forces fire ballistic missiles and drones over long ranges and hold surface-to-air missiles, raising the risk of misidentification. Routes in the maritime part of the FIR east of B400 are rated medium.'},
+ 'CZIB-2017-03R21':{an:'West of the line ZELAF, BASEM, LOTAX, LATEB (south-west Syria) the risk is high at all levels.',t:['bm','uas','debris','ftr','manpads','nsa'],alt:[[0,260,'high'],[260,450,'med']],s:'Iranian missiles and drones cross towards Israel and Jordan, and interceptions can drop debris far from Israel. Israeli strikes are recurrent in the south-west. Armed groups hold drones, rockets and MANPADS, mainly a low-level threat. Activity is concentrated at night. Long-range air defence is degraded, which lowers the risk higher up.'},
+ 'CZIB-2017-02R20':{t:['manpads','aaa','uas','sam','atm'],alt:[[0,320,'high'],[320,450,'med']],s:'Two rival governments and armed groups, with MANPADS, anti-aircraft guns and military drones at low and medium levels. All-altitude air-defence systems remain in the country but are not in active use; the upper airspace is rated medium and could worsen without warning.'},
+ 'CZIB-2017-08R19':{t:['manpads','gnd','ftr','atm'],alt:[[0,320,'high']],s:'Extremist groups can target aviation with rockets, mortars, suicide attacks and possibly MANPADS. Pakistani cross-border air strikes add risk with little warning. Air traffic services are absent or limited across the country.'},
+ 'CZIB-2018-02R21':{t:['manpads','nsa','ftr','sam'],alt:[[0,260,'high']],s:'Armed groups in Khyber Pakhtunkhwa and Baluchistan have confirmed anti-aircraft weapons and MANPADS. Cross-border military activity along the Afghan border and tension over Kashmir add misidentification risk, particularly in the Lahore FIR.'},
+ 'CZIB-2017-01R21':{t:['manpads','sam','nsa'],alt:[[0,260,'high']],s:'Armed groups, especially in the north-east, likely hold MANPADS and surface-to-air missiles, creating both intentional and unintentional risk below FL260.'},
+ 'CZIB-2017-05R20':{t:['manpads','nsa','ftr'],alt:[[0,260,'high']],s:'Terrorist organisations with confirmed anti-aircraft weapons, possibly MANPADS, and ongoing military operations.'}
+};
 
 /* Geopolitical outlook: real drivers (facts checked 2 Dec 2026), Manukai judgements are illustrative for the demo */
 const GEO_META={checked:'2 Dec 2026',horizon:'next 30 days'};
@@ -1941,12 +1986,24 @@ function czibAt(lat,lon){const p=proj(lat,lon);const out=[];CZIBS.forEach((z,i)=
 let lastE='';function paintEasa(){const sel=selection().easa;const k=String(S.layers.easa)+(sel??'');if(k===lastE)return;lastE=k;$('#easa').style.display=S.layers.easa?'':'none';document.querySelectorAll('#easa .ez').forEach(e=>e.classList.toggle('on',sel!=null&&+e.dataset.id===sel))}
 const LEGE={};function legEasa(L){const key=L.f+L.t;if(LEGE[key])return LEGE[key];const hits=new Map();L.pts.forEach(p=>czibAt(p[0],p[1]).forEach(h=>hits.set(h.i,h)));return LEGE[key]=[...hits.values()]}
 function easaRoute(a){const legs=a.legs.filter(L=>L.dep<=72).map(L=>({L,h:legEasa(L)})).filter(x=>x.h.length);if(!legs.length)return'';
- return`<div class="sec">EASA conflict zones on route<em>CZIB, ${EASA_META.checked}</em></div><div class="list">${legs.map(({L,h})=>h.map(x=>`<button class="row" data-nav="easa:${x.i}"><span class="ez big" style="--c:${EASA_CAT[x.z.cat][1]}"></span><div class="m"><b>${L.f} → ${L.t} · ${esc(x.z.title)}</b><span>${esc(x.z.id)} · ${esc(EASA_CAT[x.z.cat][0].toLowerCase())}${x.where==='waters'?' · over the Gulf waters':''}</span></div>${IC.chev}</button>`).join('')).join('')}</div>`}
-function easaRows(cc){const zs=CZIBS.map((z,i)=>({z,i})).filter(x=>x.z.cc.includes(cc));if(!zs.length)return'';return`<div class="sec">EASA conflict zone advisory</div><div class="list">${zs.map(({z,i})=>`<button class="row" data-nav="easa:${i}"><span class="ez big" style="--c:${EASA_CAT[z.cat][1]}"></span><div class="m"><b>${esc(z.id)}</b><span>${esc(EASA_CAT[z.cat][0])}${z.valid?' · valid until '+z.valid:''}</span></div>${IC.chev}</button>`).join('')}</div>`}
+ return`<div class="sec">EASA conflict zones on route<em>EASA CZIB</em></div><div class="list">${legs.map(({L,h})=>h.map(x=>`<button class="row" data-nav="easa:${x.i}"><span class="ez big" style="--c:${EASA_CAT[x.z.cat][1]}"></span><div class="m"><b>${L.f} → ${L.t} · ${esc(x.z.title)}</b><span>${esc(EASA_CAT[x.z.cat][0])}${x.where==='waters'?' · over the Gulf waters':''}${thrShort(x.z)?' · '+esc(thrShort(x.z).toLowerCase()):''}</span></div>${IC.chev}</button>`).join('')).join('')}</div>`}
+function easaRows(cc){const zs=CZIBS.map((z,i)=>({z,i})).filter(x=>x.z.cc.includes(cc));if(!zs.length)return'';return`<div class="sec">EASA conflict zone advisory</div><div class="list">${zs.map(({z,i})=>`<button class="row" data-nav="easa:${i}"><span class="ez big" style="--c:${EASA_CAT[z.cat][1]}"></span><div class="m"><b>${esc(z.id)}</b><span>${esc(EASA_CAT[z.cat][0])}${thrShort(z)?' · '+esc(thrShort(z).toLowerCase()):''}</span></div>${IC.chev}</button>`).join('')}</div>`}
+
+/* threat picture (EASA) */
+const TIC={sam:'<path d="M12 2l3 7h-2v6h-2V9H9z"/><path d="M5 22h14v-2H5z"/><path d="M8 20l4-5 4 5z"/>',manpads:'<path d="M3 15l14-8 1.5 2.5-14 8z"/><path d="M18 5.5l3-1.5-.5 3z"/><circle cx="7" cy="19" r="1.8"/>',aaa:'<path d="M4 20h9v-3H4z"/><path d="M9 17l9-11 1.6 1.2-9 11z"/>',bm:'<path d="M12 2c2 2.5 3 5.2 3 8v6l2 3v2l-5-2-5 2v-2l2-3v-6c0-2.8 1-5.5 3-8z"/>',uas:'<circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 8l2 2M17 8l-2 2M7 16l2-2M17 16l-2-2" stroke="currentColor" stroke-width="1.6"/>',ftr:'<path d="M12 2l1.5 6 8 5v2l-8-2.5V18l3 2v1.5L12 20l-4.5 1.5V20l3-2v-5.5l-8 2.5v-2l8-5z"/>',gnd:'<path d="M3 20h18v-2H3z"/><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.3-5-2.6-5 2.6 1-5.3-4-3.9 5.6-.8z" opacity=".9"/>',debris:'<circle cx="7" cy="7" r="2"/><circle cx="16" cy="5" r="1.5"/><circle cx="12" cy="13" r="2.4"/><circle cx="6" cy="18" r="1.5"/><circle cx="18" cy="16" r="1.8"/>',gnss:'<circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 000 14M19 5a10 10 0 010 14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2"/>',nsa:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/>',atm:'<path d="M12 2l10 18H2z"/><path d="M11 9h2v5h-2zM11 16h2v2h-2z" fill="#0d1420"/>'};
+const ALTC={high:['High','#f0474a'],med:['Medium','#f5a524'],caution:['Caution','#f5c542']};
+const thrOf=z=>THREATS[z.id]||null;
+const thrShort=z=>{const T=thrOf(z);return T&&T.t.length?T.t.slice(0,3).map(k=>THREAT_TYPES[k][0]).join(', '):''};
+function altBar(T){const top=450;return`<div class="altb">${[...T.alt].reverse().map(([a,b,l])=>`<div class="ab" style="flex:${b-a};--c:${ALTC[l][1]}"><span>${T.alt.length===1?'All levels':a===0?'Surface to FL'+b:'Above FL'+a}</span><b>${ALTC[l][0]}</b></div>`).join('')}<div class="ab0">Surface</div></div>`}
+function threatHtml(z){const T=thrOf(z);if(!T)return'';
+ return`<div class="sec">Threat picture<em>from the bulletin</em></div><div class="card"><p class="m2">${esc(T.s)}</p>
+ ${T.t.length?`<div class="thr">${T.t.map(k=>`<div class="th"><span class="ti">${svgI(TIC[k])}</span><div><b>${THREAT_TYPES[k][0]}</b><small>${esc(THREAT_TYPES[k][1])}</small></div></div>`).join('')}</div>`:''}</div>
+ <div class="sec">Risk by altitude</div><div class="card altc">${altBar(T)}${T.an?`<p class="small" style="margin:8px 0 0">${esc(T.an)}</p>`:''}<p class="small muted" style="margin:8px 0 0">${T.alt.length>1?'The risk drops above the floor, but does not disappear: regional escalation can raise it at any level.':'EASA rates the risk the same at all levels: cruising altitude gives no protection here.'}</p></div>`}
 function vEasa(tv){const z=CZIBS[tv.id];const t=S.t;const c=EASA_CAT[z.cat];
  const legs=AC.flatMap(a=>a.legs.filter(L=>L.dep<=72&&legEasa(L).some(h=>h.i===tv.id)).map(L=>({a,L})));const cities=CITIES.filter(x=>z.cc.includes(x.cc));
  return`<div class="pills"><span class="pill">${z.sd?'EASA Safety Directive':'EASA CZIB'}</span><span class="pill">${esc(z.id)}</span></div><h2 class="t">${esc(z.title)}</h2><p class="sub">${esc(z.fir)}</p>
  <div class="card opsc" style="border-left-color:${c[1]};background:${c[1]}14"><div class="eyebrow" style="color:${c[1]}">${c[0]}</div><p style="margin-top:6px;font-size:16px">${esc(z.rec)}</p></div>
+ ${threatHtml(z)}
  ${z.valid?`<div class="tiles"><div class="tile"><div class="l">Revised</div><div class="v" style="font-size:19px">${z.rev}</div><div class="d">latest revision</div></div><div class="tile"><div class="l">Valid until</div><div class="v" style="font-size:19px">${z.valid}</div><div class="d">unless reviewed earlier</div></div></div>`:''}
  ${legs.length?`<div class="sec">${esc(CLIENT.short)} flights through this airspace<em>${legs.length}</em></div><div class="list">${legs.map(({a,L})=>`<button class="row" data-nav="ac:${a.tail}"><span class="ic" style="color:${c[1]}">${svgI(IC.plane)}</span><div class="m"><b>${a.tail} · ${L.f} → ${L.t}</b><span>${dayStr(L.dep)} ${hhmm(L.dep)} UTC (${plus(L.dep)}) · check flight level and routing</span></div>${IC.chev}</button>`).join('')}</div>`:`<div class="card" style="margin-top:10px"><p class="m2">No ${esc(CLIENT.short)} flights through this airspace in the next 72 hours.</p></div>`}
  ${cities.length?cityRows(cities,'City and airport profiles'):''}
