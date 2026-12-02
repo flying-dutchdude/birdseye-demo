@@ -1135,7 +1135,13 @@ function wep(p){return p<.075?'Remote chance':p<.225?'Highly unlikely':p<.375?'U
 const YARD=[['Remote',0,.075],['Highly unlikely',.075,.225],['Unlikely',.225,.375],['Realistic possibility',.375,.525],['Likely',.525,.775],['Highly likely',.775,.925],['Almost certain',.925,1]];
 
 /* ---------- time ---------- */
-const T0=(()=>{const d=new Date();d.setUTCHours(7,0,0,0);return d.getTime()})();
+/* Scenario hours are authored against 07:00 UTC; the demo runs on real time, so shift everything to the actual moment of opening. */
+const T0=(()=>{const d=new Date();d.setUTCSeconds(0,0);return d.getTime()})();
+const H0=(()=>{const a=new Date(T0);a.setUTCHours(7,0,0,0);let h=(T0-a.getTime())/3600e3;if(h<0)h+=24;return h})();
+(function shiftScenario(){const sh=kf=>kf.forEach(p=>p[0]-=H0);
+ FLEET.forEach(f=>f[3].forEach(L=>L[2]-=H0));
+ SITS.forEach(s=>{sh(s.score);s.win=s.win.map(x=>x===0||x===72?x:x-H0);(s.zones||[]).forEach(z=>sh(z.r));s.events.forEach(e=>e.t-=H0);Object.values(s.signals).forEach(g=>g.t-=H0)});
+ WATCH.forEach(w=>w.t-=H0)})();
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function dAt(h,off=0){return new Date(T0+(h+off)*3600e3)}
 function hhmm(h,off=0){const d=dAt(h,off);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
@@ -1174,7 +1180,7 @@ let nk=0;const nameOf=()=>{const k=nk++;return FIRST[(k*7+3)%FIRST.length]+' '+L
 for(const a of AC){const roles=['Captain','First Officer'];if(TYPES[a.type].cab)roles.push('Cabin Attendant');
  roles.forEach((r,i)=>{const c={id:'C'+(CREW.length+1),name:nameOf(),role:r,tail:a.tail,leak:LEAK.tails.includes(a.tail)||LEAK.extra.includes(a.tail+'#'+i)};CREW.push(c);a.crew.push(c.id)})}
 for(const[id,r,ap]of STANDBY){CREW.push({id,name:nameOf(),role:r,ap,standby:true,leak:LEAK.standby.includes(id)})}
-CREW.forEach((c,i)=>{CREWBY[c.id]=c;c.aware=true;c.chkH=.3+((i*37)%170)/20});
+CREW.forEach((c,i)=>{CREWBY[c.id]=c;c.aware=true;c.chkH=.3+((i*37)%170)/20+Math.min(H0,2)*.25});
 /* Aware: overdue check-ins, field reports from crew */
 const crewRef=r=>{if(r.includes('#')){const[t,i]=r.split('#');return CREWBY[ACBY[t].crew[+i]]}return CREWBY[r]};
 const OVERDUE=['S3','N712CV#1','9H-CVR#0'].map(crewRef);OVERDUE.forEach((c,i)=>c.chkH=[14.5,13.2,16.8][i]);
@@ -1183,6 +1189,7 @@ const REPORTS=[
  {id:'R2',sid:'S1',ev:'E1',gid:'G10',who:'9H-CVB#1',t:-5,cat:'Protest or crowd building',ll:[46.207,6.146],text:'Leaflets for a "day of action" at the crew hotel reception, naming the airport.'},
  {id:'R3',sid:'S4',ev:'E5',gid:'K6',who:'S2',t:-3,cat:'Being followed or watched',ll:[51.296,-0.752],text:'A caller asked hotel reception to confirm my name and room number. Reception refused.'},
  {id:'R4',sid:'S5',ev:'E1',gid:'L5',who:'N712CV#0',t:-35,cat:'Evacuation',ll:[40.85,-74.06],text:'FBO evacuated after an emailed threat; crew and passengers at the rally point, back inside after 50 minutes.'}];
+REPORTS.forEach(r=>r.t-=H0);
 for(const r of REPORTS){const c=crewRef(r.who);r.crew=c;const s=SITS.find(x=>x.id===r.sid);
  s.signals[r.gid]={kind:'Aware field report',src:`Aware report · ${c.role}${c.tail?', '+c.tail:', standby'}`,g:'B',c:r.id==='R3'?3:2,t:r.t,ex:'"'+r.text+'"',steps:[['Reporter verified through Aware account',1],['Location shared with the report',1],['Second independent source',r.id==='R4'?1:0]],rep:r.id};
  if(r.id==='R3')s.events.push({id:'E5',t:r.t,place:'London · crew hotel',ll:r.ll,title:'Caller tried to confirm a named crew member',ver:'Single source',sig:['K6','K3'],text:'A caller asked a crew hotel to confirm the name and room of a crew member who appears in the roster sample. Consistent with the roster being used to locate crew.'});
@@ -1381,8 +1388,14 @@ const TICKS=[0,12,24,36,48,60,72];
 $('#ticks').innerHTML=TICKS.map(h=>`<span style="left:${h/72*100}%">${h?'+'+h+'h':'Now'}</span>`).join('');
 $('#heat').innerHTML=HEAT.slice(0,72).map(v=>`<i style="background:${v>0?col(v):'rgba(255,255,255,.12)'};opacity:${v>0?.9:1}"></i>`).join('');
 $('#playBtn').innerHTML=IC.play;
+function liveUTC(){const d=new Date();return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+function liveLocal(){const d=new Date();const off=-d.getTimezoneOffset()/60;return`${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} · ${pad(d.getHours())}:${pad(d.getMinutes())} UTC${off>=0?'+':''}${off}`}
+setInterval(()=>{if(S.t<.5)drawTime()},10000);
+// re-anchor the scenario to real time after a long pause (iPad asleep, app in background)
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>20*60e3)location.reload()});
+if(Date.now()-T0>0)setInterval(()=>{if(Date.now()-T0>3*3600e3&&S.t<.5&&!document.querySelector('#modal.on'))location.reload()},60e3);
 function drawTime(){const t=S.t,fc=t>=.5;const pct=t/72*100;$('#thumb').style.left=pct+'%';$('#tfill').style.width=pct+'%';$('#tl').classList.toggle('fc',fc);$('#trange').value=Math.round(t);
- $('#readout').className='readout'+(fc?' fc':'');$('#readout').innerHTML=fc?`<em>FORECAST</em><b>+${Math.round(t)}h</b><span>${utc(t)}</span>`:`<em>NOW</em><b>${hhmm(0)} UTC</b><span>${dayStr(0)}</span>`;
+ $('#readout').className='readout'+(fc?' fc':'');$('#readout').innerHTML=fc?`<em>FORECAST</em><b>+${Math.round(t)}h</b><span>${utc(t)}</span>`:`<em>NOW · LIVE</em><b>${liveUTC()} UTC</b><span>${liveLocal()}</span>`;
  $('#nowBtn').disabled=!fc;drawLegend()}
 let lastPanelT=-1;
 function setT(t,fromPlay){S.t=clamp(t,0,72);drawTime();renderMap();drawTop();const it=Math.round(S.t);if(!fromPlay||it!==lastPanelT){lastPanelT=it;renderPanel(false)}}
@@ -1428,7 +1441,7 @@ function bigChart(s,t){const w=360,h=150,L=26,B=22,T=8,pw=w-L-6,ph=h-B-T;const X
  const conf=s.confWord==='High'?[.2,.008]:s.confWord==='Moderate'?[.3,.013]:[.45,.018];
  let up='',dn='',ln='';for(let i=0;i<=72;i++){const v=sitScore(s,i),u=conf[0]+conf[1]*i;up+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(Math.min(10,v+u)).toFixed(1);dn=`L${X(i).toFixed(1)} ${Y(Math.max(0,v-u)).toFixed(1)}`+dn;ln+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}
  let g='';[[4,'Moderate'],[6,'High'],[8,'Severe']].forEach(([v,n])=>{g+=`<line x1="${L}" x2="${w-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col(v+.01)}" stroke-opacity=".35" stroke-dasharray="2 4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
- const win=(s.win[0]>0||s.win[1]<72)?`<rect x="${X(s.win[0])}" y="${T}" width="${X(s.win[1])-X(s.win[0])}" height="${ph}" fill="rgba(255,74,121,.13)"/><text x="${(X(s.win[0])+X(s.win[1]))/2}" y="${T+ph-5}" text-anchor="middle" style="fill:#ff9bb7">window</text>`:'';
+ const win=(s.win[0]>0||s.win[1]<72)?`<rect x="${X(Math.max(0,s.win[0]))}" y="${T}" width="${Math.max(0,X(s.win[1])-X(Math.max(0,s.win[0])))}" height="${ph}" fill="rgba(255,74,121,.13)"/><text x="${(X(Math.max(0,s.win[0]))+X(s.win[1]))/2}" y="${T+ph-5}" text-anchor="middle" style="fill:#ff9bb7">window</text>`:'';
  const pk=s.peak;const tx=X(t),tv=sitScore(s,t);
  return`<svg class="chart" width="100%" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="bc${s.id}" x1="0" x2="1">${[0,12,24,36,48,60,72].map(i=>`<stop offset="${i/72}" stop-color="${col(sitScore(s,i))}"/>`).join('')}</linearGradient></defs>${win}${g}<path d="${up}${dn}Z" fill="rgba(255,255,255,.09)"/><path d="${ln}" fill="none" stroke="url(#bc${s.id})" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(pk.h)}" cy="${Y(pk.v)}" r="3.5" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${clamp(X(pk.h),L+20,w-30)}" y="${Y(pk.v)-8}" text-anchor="middle" style="fill:#fff;font-weight:700">peak ${f1(pk.v)}</text><line x1="${tx}" x2="${tx}" y1="${T}" y2="${T+ph}" stroke="#fff" stroke-width="1.5"/><circle cx="${tx}" cy="${Y(tv)}" r="5.5" fill="#fff"/>${[0,24,48,72].map(i=>`<text x="${X(i)}" y="${h-5}" text-anchor="${i===0?'start':i===72?'end':'middle'}">${i?'+'+i+'h':'Now'}</text>`).join('')}</svg>`}
 function strip(series,t){return`<div class="strip">${series.slice(0,72).map(e=>`<i style="background:${e.s>0?col(e.s):'rgba(255,255,255,.1)'}"></i>`).join('')}</div><div class="stripax"><span>Now</span><span>+24h</span><span>+48h</span><span>+72h</span></div>`}
@@ -1673,7 +1686,7 @@ addEventListener('offline',()=>toast('Offline: running from the stored copy'));a
 
 /* ---------- logo: triple tap resets ---------- */
 let taps=[];$('#logo').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(x=>n-x<700);taps.push(n);if(taps.length>=3){taps=[];resetAll()}});
-function resetAll(){stopPlay();closeModal();closeLayers();S.stack=[{v:'ov',tab:'sit'}];S.applied={};S.sent={};S.layers={ac:true,crew:true,sit:true,trk:true,ghost:true,cty:true,city:true,gnss:false,easa:false};S.lens='all';platTab='investor';apiFmt='stix';setT(0);renderPanel('back');const r=REGIONS.global[1];fitBox(bboxLL(r[0],r[1],r[2],r[3]));[...$('#regions').children].forEach((x,i)=>x.classList.toggle('on',i===0));toast('Demo reset')}
+function resetAll(){if(Date.now()-T0>10*60e3){location.reload();return}stopPlay();closeModal();closeLayers();S.stack=[{v:'ov',tab:'sit'}];S.applied={};S.sent={};S.layers={ac:true,crew:true,sit:true,trk:true,ghost:true,cty:true,city:true,gnss:false,easa:false};S.lens='all';platTab='investor';apiFmt='stix';setT(0);renderPanel('back');const r=REGIONS.global[1];fitBox(bboxLL(r[0],r[1],r[2],r[3]));[...$('#regions').children].forEach((x,i)=>x.classList.toggle('on',i===0));toast('Demo reset')}
 
 /* ---------- countries (from Aware) ---------- */
 const CBY=Object.fromEntries(CDATA.map(c=>[c.cc,c]));
