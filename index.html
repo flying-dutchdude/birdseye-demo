@@ -502,6 +502,16 @@ pre.code{border-radius:8px;background:#0b1220}
 #map .gh.on{stroke:#fff;stroke-width:2;stroke-opacity:1}
 .gx{display:inline-block;flex:none;width:14px;height:12px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 .gx.r2{background:#f0474a}.gx.y2{background:#f5c542}
+
+button.kpi{color:inherit;text-align:left;cursor:pointer}button.kpi:active{background:rgba(255,255,255,.06)}
+.list.grp+.list.grp{margin-top:8px}
+.row.sub{padding-left:28px;min-height:50px;background:rgba(255,255,255,.02)}
+.row.sub .ic{width:30px;height:30px}
+.row.note{min-height:36px;padding-top:6px;padding-bottom:6px}.row.note span{font-size:13.5px;color:var(--ink3)}
+.grph{display:flex;width:100%;align-items:center;gap:8px;text-align:left;margin:14px 2px 6px;min-height:36px}
+.grph b{font-weight:700;font-size:15px}.grph span{flex:1;color:var(--ink3);font-size:13.5px}
+.lat{border-top:1px solid var(--line2);padding-top:8px}.lat:first-child{border-top:0}.lat .pill{margin:0 12px}.lat .row{border-top:0}
+.row .m b .pill{display:inline-flex;margin:0 0 0 6px;height:22px;font-size:12px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -1233,7 +1243,7 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=lab
  for(const c of cl){if(c.x<-60||c.y<-60||c.x>MWd+60||c.y>MHd+60)continue;
   const segs=[];if(c.ac.length)segs.push(['plane',c.ac.length]);if(c.crew.length)segs.push(['person',c.crew.length]);
   let w=10;segs.forEach(([g,n])=>w+=16+4+textW(String(n),12.5)+8);w=Math.max(w,34);
-  const isSel=(sel.ac&&c.ac.includes(sel.ac))||(sel.crew&&c.crew.includes(sel.crew))||(sel.site&&c.keys.some(k=>k.slice(1)===sel.site));
+  const isSel=(sel.ac&&c.ac.includes(sel.ac))||(sel.crew&&c.crew.includes(sel.crew))||(sel.site&&c.keys.some(k=>sel.site.split(',').includes(k.slice(1))));
   const dim=selSitAssets&&!c.ac.concat(c.crew).some(id=>selSitAssets.has(id));
   let x0=-w/2+8,inner='';for(const[g,n]of segs){inner+=`<g transform="translate(${x0} -8) scale(.68)" fill="#fff">${IC[g]}</g><text x="${x0+19}" y="4.5">${n}</text>`;x0+=16+4+textW(String(n),12.5)+8}
   const one=c.keys.length===1?c.keys[0].slice(1):null;
@@ -1283,8 +1293,7 @@ function onMapTap(target,e){const g=target.closest&&target.closest('[data-k]');c
  if(k==='sit')openSit(id);
  else if(k==='sitc'){const ids=id.split(',');fitBox(bboxPts(ids.flatMap(i=>sitPts(SITBY[i]))))}
  else if(k==='ac')nav({v:'ac',id});
- else if(k==='site'){const ap=id;const st=siteContents(ap);if(st.ac.length===1&&st.crew.length===0)nav({v:'ac',id:st.ac[0]});else nav({v:'site',id:ap})}
- else if(k==='clu'){const pts=id.split(',').map(key=>proj(...(key[0]==='A'?apLL(key.slice(1)):hotelLL(key.slice(1)))));const b=bboxPts(pts);const pad=8;fitBox([b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad],true,40)}
+ else if(k==='site'||k==='clu'){const aps=[...new Set(id.split(',').map(x=>k==='clu'?x.slice(1):x))];const tv=cur();if(tv.v==='site')S.stack.pop();nav({v:'site',id:aps.join(',')})}
  else if(k==='evt'){const[sid,eid]=id.split(':');const tv=cur();if(tv.v==='evt')S.stack.pop();nav({v:'evt',sid,eid},true)}}
 function siteContents(ap){const t=S.t;const ac=AC.filter(a=>{const p=acAt(a,t);return!p.air&&p.ap===ap}).map(a=>a.tail);const crew=CREW.filter(c=>{const p=crewAt(c,t);return!p.air&&p.ap===ap}).map(c=>c.id);return{ac,crew}}
 function sitPts(s){const pts=[];if(s.zones)for(const z of s.zones){const c=zC(z);const r=Math.max(...z.r.map(x=>x[1]));if(r>0)pts.push(...circle(c[0],c[1],r,16))}
@@ -1329,7 +1338,7 @@ function drawTop(){const t=S.t;const air=AC.filter(a=>acAt(a,t).air).length;cons
  let ex=0;for(const a of AC)if(expo('ac',a.tail,t).s>=5)ex++;for(const c of CREW)if(expo('crew',c.id,t).s>=5)ex++;
  let ex72=0;const h0=Math.round(t);for(const k of['ac','crew'])for(const id in SER[k])if(SER[k][id].slice(h0).some(e=>e.s>=5))ex72++;
  const fc=t>=.5;
- $('#kpis').innerHTML=`<div class="kpi"><b>${AC.length}</b><span>Aircraft<i>${air} airborne</i></span></div><div class="kpi"><b>${CREW.length}</b><span>Crew<i>${duty} flying</i></span></div><div class="kpi"><b>${SITS.length}</b><span>Situations<i>${rising} rising</i></span></div><div class="kpi exp${fc?' fc':''}"><b>${ex}</b><span>${fc?'Exposed +'+Math.round(t)+'h':'Exposed now'}<i>${ex72} by +72h</i></span></div>`}
+ $('#kpis').innerHTML=`<button class="kpi" data-kpi="fleet"><b>${AC.length}</b><span>Aircraft<i>${air} airborne</i></span></button><button class="kpi" data-kpi="crew"><b>${CREW.length}</b><span>Crew<i>${duty} flying</i></span></button><button class="kpi" data-kpi="sit"><b>${SITS.length}</b><span>Situations<i>${rising} rising</i></span></button><button class="kpi exp${fc?' fc':''}" data-kpi="exp"><b>${ex}</b><span>${fc?'Exposed +'+Math.round(t)+'h':'Exposed now'}<i>${ex72} by +72h</i></span></button>`}
 
 /* ---------- panel ---------- */
 const PB=$('#pbody'),PH=$('#phead');
@@ -1344,7 +1353,7 @@ function onSelChange(toWorld){renderMap();const tv=cur();[...$('#regions').child
  else if(tv.v==='gnss'){const g=GNSS[tv.id];const p=proj(g.lat,g.lon);if(V.k<3)fitBox([p[0]-25,p[1]-25,p[0]+25,p[1]+25],true,6)}
  else if(tv.v==='city'){const c=CITYBY[tv.id];const p=proj(...c.ll);fitBox([p[0]-14,p[1]-14,p[0]+14,p[1]+14],true,8)}
  else if(tv.v==='cty'){const el=document.querySelector(`#ctys [data-id="${tv.id}"]`);if(el){const b=el.getBBox();const big=CBIG[tv.id];const bb=big||[b.x,b.y,b.x+b.width,b.y+b.height];const p=Math.max(6,(bb[2]-bb[0])*.08);fitBox([bb[0]-p,bb[1]-p,bb[2]+p,bb[3]+p],true,9)}}
- else if(tv.v==='site'){const p=proj(...apLL(tv.id));fitBox([p[0]-5,p[1]-5,p[0]+5,p[1]+5],true,24)}
+ else if(tv.v==='site'){const pts=tv.id.split(',').flatMap(ap=>[proj(...apLL(ap)),proj(...hotelLL(ap))]);const b=bboxPts(pts);fitBox([b[0]-5,b[1]-5,b[2]+5,b[3]+5],true,24)}
  else if(tv.v==='evt'){const ev=SITBY[tv.sid].events.find(e=>e.id===tv.eid);if(ev.ll&&V.k<4){const p=proj(...ev.ll);fitBox([p[0]-8,p[1]-8,p[0]+8,p[1]+8],true,12)}}
  else if(toWorld){const r=REGIONS.global[1];fitBox(bboxLL(r[0],r[1],r[2],r[3]))}}
 
@@ -1370,9 +1379,9 @@ function crewLine(c,t){const p=crewAt(c,t);if(p.air)return`Flying · ${p.tail}`;
 
 function renderPanel(anim){const tv=cur();const sc=anim?0:PB.scrollTop;let head='',body='';
  const prev=S.stack[S.stack.length-2];
- const prevName=prev?({ov:'Overview',sit:SITBY[prev.id]?.short,ac:prev.id,crew:CREWBY[prev.id]?.name,evt:'Event',sig:'Source',site:AP[prev.id]?.[0],cty:CBY[prev.id]?.name,city:CITYBY[prev.id]?.city,gnss:'GNSS cell'}[prev.v]||'Back'):'';
+ const prevName=prev?({ov:'Overview',sit:SITBY[prev.id]?.short,ac:prev.id,crew:CREWBY[prev.id]?.name,evt:'Event',sig:'Source',site:prev.id?.includes(',')?'Group':AP[prev.id]?.[0],cty:CBY[prev.id]?.name,exp:'Exposed',city:CITYBY[prev.id]?.city,gnss:'GNSS cell'}[prev.v]||'Back'):'';
  head=prev?`<button class="back" data-back>${IC.back}${esc(prevName)}</button><div class="ttl"></div><button class="x" data-home aria-label="Close">${IC.x}</button>`:`<div class="ttl">Global operations</div><span class="pill ${S.t>=.5?'fc':'cy'}" style="margin-right:4px">${S.t>=.5?'Forecast +'+Math.round(S.t)+'h':'Live picture'}</span>`;
- if(tv.v==='ov')body=vOverview(tv);else if(tv.v==='sit')body=vSit(tv);else if(tv.v==='evt')body=vEvt(tv);else if(tv.v==='sig')body=vSig(tv);else if(tv.v==='ac')body=vAc(tv);else if(tv.v==='crew')body=vCrew(tv);else if(tv.v==='site')body=vSite(tv);else if(tv.v==='cty')body=vCty(tv);else if(tv.v==='city')body=vCity(tv);else if(tv.v==='gnss')body=vGnss(tv);
+ if(tv.v==='ov')body=vOverview(tv);else if(tv.v==='sit')body=vSit(tv);else if(tv.v==='evt')body=vEvt(tv);else if(tv.v==='sig')body=vSig(tv);else if(tv.v==='ac')body=vAc(tv);else if(tv.v==='crew')body=vCrew(tv);else if(tv.v==='site')body=vSite(tv);else if(tv.v==='cty')body=vCty(tv);else if(tv.v==='exp')body=vExp(tv);else if(tv.v==='city')body=vCity(tv);else if(tv.v==='gnss')body=vGnss(tv);
  PH.innerHTML=head;PB.innerHTML=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${body}</div>`;PB.scrollTop=anim?0:sc}
 
 function vOverview(tv){const t=S.t;const mx=Math.max(...SITS.map(s=>sitScore(s,t)));
@@ -1388,13 +1397,12 @@ function vOverview(tv){const t=S.t;const mx=Math.max(...SITS.map(s=>sitScore(s,t
    const arrow=tr>.3?'↗':tr<-.3?'↘':'→';
    h+=`<button class="scard" data-nav="sit:${s.id}"><div class="hd">${dotRing(v)}<div style="flex:1"><h3>${esc(s.title)}</h3><div class="rg">${esc(s.cats[0])} · ${esc(s.region)}</div></div><div class="num"><b style="color:${col(v)}">${f1(v)}</b><span>${arrow} peak ${f1(s.peak.v)}</span></div></div>${meter(v,s.peak.v)}<div class="meta"><span class="pill ${trend[1]}">${trend[0]}</span><span class="pill">${s.events.length} events</span><span class="pill">${SITEXP[s.id].length} assets</span><span class="pill">${Math.round(s.lik.p*100)}% ${wep(s.lik.p).toLowerCase()}</span></div></button>`}
   h+=`<div class="sec">Watching, not linked<em>${WATCH.length}</em></div><div class="list">${WATCH.map(w=>`<div class="watchrow"><span class="dot" style="background:rgba(255,255,255,.3);margin-top:6px"></span><div><b>${esc(w.title)}</b><span>${esc(w.why)} · ${ago(w.t)}</span></div></div>`).join('')}</div>`}
- else if(tv.tab==='fleet'){const rows=AC.map(a=>({a,e:expo('ac',a.tail,t)})).sort((x,y)=>y.e.s-x.e.s);
-  for(const st of['act','watch','ok']){const g=rows.filter(r=>stOf(r.e.s)===st);if(!g.length)continue;
-   h+=`<div class="sec">${STW[st]}<em>${g.length}</em></div><div class="list">${g.map(({a,e})=>`<button class="row" data-nav="ac:${a.tail}"><span class="ic" style="color:${STC[st]}">${svgI(IC.plane)}</span><div class="m"><b>${a.tail} <span style="display:inline;color:var(--ink3);font-weight:500">${a.type}</span></b><span>${esc(acLine(a,t))}${e.by[0]?' · '+esc(e.by[0].sit.short):''}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`).join('')}</div>`}}
+ else if(tv.tab==='fleet'){const rows=AC.map(a=>({a,p:acAt(a,t),e:expo('ac',a.tail,t)})).sort((x,y)=>y.e.s-x.e.s);const air=rows.filter(r=>r.p.air),gnd=rows.filter(r=>!r.p.air);
+  h+=`<div class="sec">Airborne<em>${air.length}</em></div><div class="list">${air.map(r=>acRow(r.a,t)).join('')||'<div class="watchrow"><span>No aircraft airborne at this time</span></div>'}</div><div class="sec">On the ground<em>${gnd.length}</em></div><div class="list">${gnd.map(r=>acRow(r.a,t)).join('')}</div>`}
  else if(tv.tab==='cty'){h+=vCtyList(t)}
- else{const rows=CREW.map(c=>({c,e:expo('crew',c.id,t)})).sort((x,y)=>y.e.s-x.e.s);
-  for(const st of['act','watch','ok']){const g=rows.filter(r=>stOf(r.e.s)===st);if(!g.length)continue;
-   h+=`<div class="sec">${STW[st]}<em>${g.length}</em></div><div class="list">${g.map(({c,e})=>`<button class="row" data-nav="crew:${c.id}"><span class="ic" style="color:${STC[st]}">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}</b><span>${c.role} · ${esc(crewLine(c,t))}${e.by[0]?' · '+esc(e.by[0].sit.short):''}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`).join('')}</div>`}}
+ else{const rows=CREW.map(c=>({c,p:crewAt(c,t),e:expo('crew',c.id,t)})).sort((x,y)=>y.e.s-x.e.s);const fly=rows.filter(r=>r.p.air);const byLoc={};rows.filter(r=>!r.p.air).forEach(r=>{(byLoc[r.p.ap]=byLoc[r.p.ap]||[]).push(r)});
+  h+=`<div class="sec">Flying<em>${fly.length}</em></div><div class="list">${fly.map(r=>crewRow(r.c,t)).join('')||'<div class="watchrow"><span>No crew flying at this time</span></div>'}</div><div class="sec">On the ground<em>${rows.length-fly.length} at ${Object.keys(byLoc).length} locations</em></div>`;
+  for(const[ap,g]of Object.entries(byLoc).sort((a,b)=>Math.max(...b[1].map(r=>r.e.s))-Math.max(...a[1].map(r=>r.e.s)))){h+=`<button class="grph" data-nav="site:${ap}"><b>${esc(AP[ap][1])}</b><span>${ap} · ${g.length} crew</span>${IC.chev}</button><div class="list">${g.map(r=>crewRow(r.c,t)).join('')}</div>`}}
  return h}
 
 const STAB=[['assess','Analysis'],['events','Events'],['evidence','Sources'],['actor','Actor'],['expo','Impact']];
@@ -1469,10 +1477,25 @@ function vCrew(tv){const c=CREWBY[tv.id];const t=S.t;const e=expo('crew',c.id,t)
  if(c.tail)h+=`<div class="sec">Aircraft</div><div class="list"><button class="row" data-nav="ac:${c.tail}"><span class="ic">${svgI(IC.plane)}</span><div class="m"><b>${c.tail}</b><span>${esc(acLine(ACBY[c.tail],t))}</span></div>${IC.chev}</button></div>`;
  if(sits.length)h+=`<div class="sec">Situations</div><div class="list">${sits.map(s=>`<button class="row" data-nav="sit:${s.id}">${badge(sitScore(s,t),'sm')}<div class="m"><b>${esc(s.title)}</b><span>${esc(s.region)}</span></div>${IC.chev}</button>`).join('')}</div>`;
  h+=`<button class="bigbtn" data-alert="crew:${c.id}">${IC.bell}Send alert via Aware</button>`;return h}
-function vSite(tv){const ap=tv.id;const t=S.t;const sc=siteContents(ap);
- return`${cityRows(CITIES.filter(c=>c.ap.includes(ap)),'City and airport profile')}${ctyRow(AP_CC[ap],'Country')}<div class="pills"><span class="pill">${ap}</span><span class="pill">${esc(AP[ap][1])}</span></div><h2 class="t">${esc(AP[ap][0])}</h2><p class="sub">${sc.ac.length} aircraft on the ground · ${sc.crew.length} crew at hotels nearby</p>
- ${sc.ac.length?`<div class="sec">Aircraft</div><div class="list">${sc.ac.map(id=>{const a=ACBY[id];const e=expo('ac',id,t);return`<button class="row" data-nav="ac:${id}"><span class="ic" style="color:${STC[stOf(e.s)]}">${svgI(IC.plane)}</span><div class="m"><b>${id}</b><span>${esc(acLine(a,t))}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`}).join('')}</div>`:''}
- ${sc.crew.length?`<div class="sec">Crew</div><div class="list">${sc.crew.map(id=>{const c=CREWBY[id];const e=expo('crew',id,t);return`<button class="row" data-nav="crew:${id}"><span class="ic" style="color:${STC[stOf(e.s)]}">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}</b><span>${c.role}${c.tail?' · '+c.tail:' · standby'}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`}).join('')}</div>`:''}`}
+function acRow(a,t,extra=''){const e=expo('ac',a.tail,t);const st=stOf(e.s);return`<button class="row" data-nav="ac:${a.tail}"><span class="ic" style="color:${STC[st]}">${svgI(IC.plane)}</span><div class="m"><b>${a.tail} <span style="display:inline;color:var(--ink3);font-weight:500">${a.type}</span></b><span>${esc(acLine(a,t))}${e.by[0]?' · '+esc(e.by[0].sit.short):''}${extra}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`}
+function crewRow(c,t,sub=false){const e=expo('crew',c.id,t);const st=stOf(e.s);const od=c.chkH>12;return`<button class="row${sub?' sub':''}" data-nav="crew:${c.id}"><span class="ic" style="color:${STC[st]}">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}${od?' <span class="pill p-watch" style="vertical-align:2px">check-in overdue</span>':''}</b><span>${c.role}${sub?'':c.tail?' · '+c.tail:''} · ${(()=>{const p=crewAt(c,t);return p.air?'Flying':(c.standby?'Standby':'Rest')+' · '+esc(AP[p.ap][1])})()}${e.by[0]?' · '+esc(e.by[0].sit.short):''}</span></div>${e.s>0?badge(e.s,'sm'):''}${IC.chev}</button>`}
+function vSite(tv){const aps=tv.id.split(',');const t=S.t;const single=aps.length===1;let nA=0,nC=0;
+ let body='';for(const ap of aps){const sc=siteContents(ap);nA+=sc.ac.length;nC+=sc.crew.length;if(!sc.ac.length&&!sc.crew.length)continue;
+  const used=new Set();let blk='';
+  for(const id of sc.ac){const a=ACBY[id];const here=a.crew.filter(c=>sc.crew.includes(c));here.forEach(c=>used.add(c));const away=a.crew.filter(c=>!sc.crew.includes(c));
+   blk+=`<div class="list grp">${acRow(a,t)}${here.map(c=>crewRow(CREWBY[c],t,true)).join('')}${away.length?`<div class="row sub note"><span class="m"><span>${away.length} crew of ${a.tail} elsewhere</span></span></div>`:''}</div>`}
+  const rest=sc.crew.filter(c=>!used.has(c));
+  if(rest.length)blk+=`<div class="sec" style="margin-top:12px">Other crew at ${esc(AP[ap][1])}<em>${rest.length}</em></div><div class="list">${rest.map(c=>crewRow(CREWBY[c],t)).join('')}</div>`;
+  body+=`${single?'':`<div class="sec">${esc(AP[ap][0])} · ${ap}<em>${sc.ac.length} aircraft · ${sc.crew.length} crew</em></div>`}${blk}`}
+ const head=single?`<div class="pills"><span class="pill">${aps[0]}</span><span class="pill">${esc(AP[aps[0]][1])}</span></div><h2 class="t">${esc(AP[aps[0]][0])}</h2>`:`<div class="pills"><span class="pill">${aps.length} locations</span></div><h2 class="t">${aps.map(ap=>esc(AP[ap][1])).filter((v,i,x)=>x.indexOf(v)===i).join(', ')}</h2>`;
+ return`${head}<p class="sub">${nA} aircraft on the ground · ${nC} crew at hotels nearby${t>=.5?' · at +'+Math.round(t)+'h':''}</p>${body||'<div class="card"><p class="m2">No aircraft or crew here at this time.</p></div>'}${single?cityRows(CITIES.filter(c=>c.ap.includes(aps[0])),'City and airport profile')+ctyRow(AP_CC[aps[0]],'Country'):''}`}
+function vExp(){const t=S.t;const h0=Math.round(t);const now=[],later=[];
+ for(const k of['ac','crew'])for(const id in SER[k]){const e=expo(k,id,t);if(e.s>=5)now.push({k,id,e});else{const i=SER[k][id].findIndex((x,h)=>h>h0&&x.s>=5);if(i>0)later.push({k,id,h:i,e:SER[k][id][i]})}}
+ now.sort((a,b)=>b.e.s-a.e.s);later.sort((a,b)=>a.h-b.h);
+ const row=(x,extra)=>x.k==='ac'?acRow(ACBY[x.id],t,extra):crewRow(CREWBY[x.id],t);
+ return`<h2 class="t">Exposed assets</h2><p class="sub">Aircraft and crew at Watch or Act${t>=.5?' at +'+Math.round(t)+'h':' now'}, then those that will be within 72 hours.</p>
+ <div class="sec">${t>=.5?'At +'+Math.round(t)+'h':'Now'}<em>${now.length}</em></div><div class="list">${now.map(x=>row(x,'')).join('')||'<div class="watchrow"><span>None</span></div>'}</div>
+ <div class="sec">Later, by +72h<em>${later.length}</em></div><div class="list">${later.map(x=>`<div class="lat"><span class="pill fc">${plus(x.h)} · ${f1(x.e.s)} · ${esc(x.e.by[0].sit.short)}</span>${row(x,'')}</div>`).join('')}</div>`}
 
 /* panel events */
 PB.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-otab],[data-stab],[data-expl],[data-apply],[data-alert]');if(!b)return;
@@ -1484,6 +1507,9 @@ PB.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-otab]
  else if(b.dataset.alert)openAlert(b.dataset.alert)});
 PH.addEventListener('click',e=>{if(e.target.closest('[data-back]'))back();else if(e.target.closest('[data-home]'))home()});
 
+$('#kpis').addEventListener('click',e=>{const b=e.target.closest('[data-kpi]');if(!b)return;const k=b.dataset.kpi;closeModal();
+ if(k==='exp'){S.stack=[{v:'ov',tab:S.stack[0].tab||'sit'},{v:'exp'}];renderPanel('in');renderMap()}
+ else{S.stack=[{v:'ov',tab:k}];renderPanel('back');onSelChange(false);requestAnimationFrame(()=>{const tb=PB.querySelector('.tabs');if(tb)PB.scrollTop=tb.offsetTop-14})}});
 /* ---------- toast ---------- */
 let toastT=0;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
 
