@@ -512,6 +512,19 @@ button.kpi{color:inherit;text-align:left;cursor:pointer}button.kpi:active{backgr
 .grph b{font-weight:700;font-size:15px}.grph span{flex:1;color:var(--ink3);font-size:13.5px}
 .lat{border-top:1px solid var(--line2);padding-top:8px}.lat:first-child{border-top:0}.lat .pill{margin:0 12px}.lat .row{border-top:0}
 .row .m b .pill{display:inline-flex;margin:0 0 0 6px;height:22px;font-size:12px;vertical-align:2px}
+
+.idxc{padding:6px 14px}
+.idx{padding:10px 0;border-top:1px solid var(--line2)}.idx:first-child{border-top:0}
+.idx .ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.idx .ih b{font-weight:650;font-size:15px}.idx .ih span{font:700 15px var(--disp);text-align:right}
+.idx .it{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.09);margin:7px 0 5px}
+.idx .it i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--cyan)}
+.idx .it u{position:absolute;top:0;width:2px;height:5px;background:var(--bg2)}
+.idx small{display:block;font-size:13px;color:var(--ink3);line-height:1.3}
+.offbox{max-width:620px;padding:16px;border-radius:8px;background:var(--bg2);border:1px solid var(--line2)}
+.offbtn{background:var(--cyan);color:#06212c;margin:0}.offbtn.ok{background:rgba(60,207,145,.2);color:#7ee8c4}
+.offbar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:12px 0 8px;overflow:hidden}.offbar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .3s}
+#platBtn{position:relative}.offdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -1567,7 +1580,7 @@ function apiFor(s){return{situation:{id:s.code,title:s.title,region:s.region,cat
  actor:s.actor?{id:s.actor.id,name:s.actor.name,match:s.actor.match}:{attribution:'not assessed',pattern:s.pattern.id},events:s.events.map(e=>({id:e.id,title:e.title,verification:e.ver,signals:e.sig})),exposure:SITEXP[s.id].slice(0,6).map(x=>({type:x.kind==='ac'?'aircraft':'crew',id:x.kind==='ac'?x.id:CREWBY[x.id].id,peak:+f1(x.mx)})),recommended_actions:s.actions.map(a=>a.t)}}}
 function hiJSON(o){return esc(JSON.stringify(o,null,2)).replace(/(&quot;[^&]*?&quot;)(\s*:)/g,'<span class="k">$1</span>$2').replace(/: (&quot;.*?&quot;)/g,': <span class="s">$1</span>').replace(/: (-?\d+\.?\d*)/g,': <span class="n">$1</span>')}
 let platTab='investor',apiFmt='stix';
-function openPlatform(){const m=$('#modal');m.innerHTML=`<div class="mbox"><div class="mhead"><div class="ptabs" id="ptabs">${[['investor','Investor'],['government','Government'],['partner','Partner']].map(([k,n])=>`<button data-pt="${k}" class="${platTab===k?'on':''}">${n}</button>`).join('')}</div><h2></h2><button class="mclose" data-close aria-label="Close">${IC.x}</button></div><div class="mbody plat" id="platbody"></div></div>`;m.classList.add('on');drawPlat();
+function openPlatform(){const m=$('#modal');m.innerHTML=`<div class="mbox"><div class="mhead"><div class="ptabs" id="ptabs">${[['investor','Investor'],['government','Government'],['partner','Partner'],['demo','Demo and offline']].map(([k,n])=>`<button data-pt="${k}" class="${platTab===k?'on':''}">${n}</button>`).join('')}</div><h2></h2><button class="mclose" data-close aria-label="Close">${IC.x}</button></div><div class="mbody plat" id="platbody"></div></div>`;m.classList.add('on');drawPlat();
  $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;platTab=b.dataset.pt;[...$('#ptabs').children].forEach(x=>x.classList.toggle('on',x===b));drawPlat()})}
 function drawPlat(){const el=$('#platbody');const sel=selection();const s=SITBY[sel.sit||'S1'];
  if(platTab==='investor')el.innerHTML=`<div class="eyebrow">One platform</div><h3>Same engine, any operation. A new segment is configuration.</h3><p class="lead">What you just saw for a private jet operator runs on the same fusion engine, actor catalogue and models as maritime, energy or corporate security. Only the assets and the watch areas change.</p>
@@ -1576,9 +1589,36 @@ function drawPlat(){const el=$('#platbody');const sel=selection();const s=SITBY[
  else if(platTab==='government')el.innerHTML=`<div class="eyebrow">How it works</div><h3>From signal to decision, explainable at every step.</h3><p class="lead">Built to predict human-driven threats, physical and cyber, and to show why.</p>
   <div class="pipe">${[['01','Collect','Open, partner and client sources, graded on reliability and credibility.'],['02','Fuse','Signals become events; events that belong together become one situation.'],['03','Understand','Matched against the actor catalogue: motivation, methods, affiliation.'],['04','Predict','RiskScore over the next 72 hours, with likelihood, severity and uncertainty.'],['05','Deliver','Birdseye, Aware alerts and the API, with recommended actions.']].map(([n,a,b])=>`<div class="st${a==='Predict'?' pr':''}"><em>${n}</em><b>${a}</b><p>${b}</p></div>`).join('')}</div>
   <div class="princ"><div class="card"><b>Explainable</b><p>Every score traces back to events, signals and the checks behind them.</p></div><div class="card"><b>No profiling of individuals</b><p>The catalogue covers groups and methods, not personal profiles.</p></div><div class="card"><b>Built in Europe</b><p>Designed and hosted in Europe, without non-EU model dependencies.</p></div><div class="card"><b>Own trained models</b><p>Multiple models trained and tuned by Manukai for this task.</p></div></div>`;
+ else if(platTab==='demo'){el.innerHTML=demoHtml();bindOffline(el)}
  else{const obj=apiFmt==='stix'?stixFor(s):apiFor(s);el.innerHTML=`<div class="codehead"><div style="flex:1"><div class="eyebrow">Threat Intelligence API</div><h3 style="font-size:24px;margin:6px 0 0">${esc(s.title)}</h3></div><div class="ptabs" id="fmt"><button data-f="stix" class="${apiFmt==='stix'?'on':''}">STIX 2.1</button><button data-f="json" class="${apiFmt==='json'?'on':''}">JSON</button></div></div><p class="cap" style="margin:0 0 10px">The situation selected in Birdseye, as a partner system receives it. The cluster maps to a STIX grouping; scores and forecast travel as custom properties.</p><pre class="code">${hiJSON(obj)}</pre>`;
   $('#fmt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;apiFmt=b.dataset.f;drawPlat()})}}
 $('#platBtn').addEventListener('click',openPlatform);
+
+/* ---------- offline (as in Aware) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('be_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('be_'+k,JSON.stringify(v))}catch(e){}}};
+const OFF_FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+let OFF_BUSY=false;
+function offState(){const at=store.get('offlineAt',null);return at?`Last prepared ${new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} ${new Date(at).toTimeString().slice(0,5)}.`:'Not prepared on this device yet.'}
+function demoHtml(){return`<div class="eyebrow">This demo</div><h3>Works without a connection.</h3><p class="lead">Everything is inside the app: the world map, ${CDATA.length} country profiles, ${CITIES.length} city and airport profiles, the GNSS snapshot and the scenario. Prepare once with a connection, then it runs in flight mode.</p>
+ <div class="offbox"><button class="bigbtn offbtn" id="offPrep"><span>${store.get('offlineAt',null)?'Refresh offline data':'Prepare for offline demo'}</span></button><div class="offbar"><i id="offBar"></i></div><p class="small m2" id="offMsg">${offState()}</p></div>
+ <div class="princ" style="margin-top:18px"><div class="card"><b>1. Prepare</b><p>Tap the button with a connection. The app and its data are stored on this device.</p></div><div class="card"><b>2. Add to Home Screen</b><p>In Safari: Share, then Add to Home Screen. It opens full screen.</p></div><div class="card"><b>3. Test</b><p>Switch on flight mode and open the app from the Home Screen.</p></div><div class="card"><b>4. On the day</b><p>Open once with a connection to pick up the latest version.</p></div></div>
+ <p class="cap" style="margin-top:16px">Demonstration scenario: client, fleet, crew, situations and actors are fictional; RiskScores, confidence and forecasts are illustrative. Context draws on public reporting up to late November 2026. Country indices: ${esc(INDEX_SOURCES)}. GNSS layer: ${esc(GNSS_META.src)}, ${GNSS_META.from} to ${GNSS_META.date}. Map: Natural Earth. Font: Epilogue (SIL Open Font License).</p>`}
+function bindOffline(el){const b=el.querySelector('#offPrep');if(b)b.addEventListener('click',()=>prepOffline(b))}
+async function prepOffline(btn){if(OFF_BUSY)return;const msg=$('#offMsg'),bar=$('#offBar'),lab=btn.querySelector('span');
+ if(!('caches' in window)||location.protocol!=='https:'){msg.textContent='Offline storage is not available here. Open the app from its own address (flying-dutchdude.github.io/birdseye-demo) in Safari and try again.';return}
+ OFF_BUSY=true;lab.textContent='Preparing…';
+ try{try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()}catch(e){}
+  if('serviceWorker' in navigator&&window.top===window){try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}}
+  const cache=await caches.open('birdseye-offline');let done=0,bytes=0;
+  for(const u of OFF_FILES){const r=await fetch(u,{cache:'reload'});if(r.ok){const cp=r.clone();bytes+=(await r.blob()).size;await cache.put(u,cp)}done++;bar.style.width=(done/OFF_FILES.length*100)+'%';lab.textContent=`Downloading… ${Math.round(done/OFF_FILES.length*100)}%`}
+  store.set('offlineAt',Date.now());lab.textContent='Ready for offline use';btn.classList.add('ok');
+  let mb='';try{const e=await navigator.storage.estimate();mb=` About ${(e.usage/1048576).toFixed(1)} MB stored on this device.`}catch(e){}
+  msg.textContent=`${offState()} ${OFF_FILES.length} files, ${(bytes/1048576).toFixed(1)} MB of app and data.${mb}`;drawOffChip();toast('Ready for offline demo')}
+ catch(e){lab.textContent='Prepare for offline demo';msg.textContent='Download interrupted. Check the connection and try again.'}
+ OFF_BUSY=false}
+function drawOffChip(){const on=!!store.get('offlineAt',null);$('#platBtn').innerHTML=`Platform${on?'<i class="offdot" title="Offline ready"></i>':''}`}
+drawOffChip();
+addEventListener('offline',()=>toast('Offline: running from the stored copy'));addEventListener('online',()=>toast('Back online'));
 
 /* ---------- logo: triple tap resets ---------- */
 let taps=[];$('#logo').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(x=>n-x<700);taps.push(n);if(taps.length>=3){taps=[];resetAll()}});
@@ -1612,8 +1652,12 @@ function vCtyList(t){let h=`<div class="sec">Next 72 hours<em>country risk</em><
  <p class="cap">Profiles for ${CDATA.length} countries, the same as in Aware. Tap any country on the map. Shade the map by overall risk or by one risk type under Layers.</p>`;return h}
 function vCty(tv){const C=CBY[tv.id];const t=S.t;const v=C.score;const pn=presNow(C.cc,t);const sits=SITS.filter(s=>(s.zones||[]).some(z=>z.ap&&AP_CC[z.ap]===C.cc)||(s.id==='S4'&&['GB','US','AE','HK'].includes(C.cc))||(s.id==='S3'&&['LV','SE','PL','FI','LT','EE'].includes(C.cc)));
  const dims=[0,1,2,3,4,5,6,7];const adv=[0,3,2,1,6,4,5,7].filter(i=>C.s[i]>=(i===7?5:5.5)).slice(0,4);
- const idx=[];if(C.fh!=null)idx.push(['Freedom House',C.fh+' of 100',C.fhs||(C.fh>=70?'Free':C.fh>=35?'Partly free':'Not free')]);else if(C.fhs)idx.push(['Status',C.fhs,'']);
- if(C.eiu)idx.push(['EIU Democracy Index',C.eiu[0].toFixed(2),C.eiu[1]]);if(C.gpi)idx.push(['Global Peace Index','Rank '+C.gpi,'of 163 countries']);if(C.cpi)idx.push(['Corruption Perceptions',C.cpi+' of 100','higher is cleaner']);if(C.rb!=null)idx.push(['ILGA-Europe Rainbow Map',C.rb+'%','legal equality']);
+ const lg=C.rb!=null?C.rb+'%':/prosecuted/i.test(C.lgbt||'')?'Prosecuted':/criminalised/i.test(C.lgbt||'')?'Criminalised':'Legal';
+ const idx=[C.fh!=null?['Freedom House',C.fh+'/100',C.fh,'Freedom in the World 2026: political rights and civil liberties']:(C.fhs?['Status',C.fhs,null,'Freedom House status']:null),
+  C.eiu?['Democracy Index',C.eiu[0].toFixed(2)+' · '+C.eiu[1],C.eiu[0]*10,'EIU Democracy Index 2025, 0 to 10']:null,
+  C.gpi?['Global Peace Index','#'+C.gpi+' of 163',(163-C.gpi)/162*100,'IEP 2026. A lower rank is more peaceful']:null,
+  C.cpi!=null?['Corruption Perceptions',C.cpi+'/100',C.cpi,'Transparency International CPI 2025. Higher is cleaner']:null,
+  ['LGBTQ+ rights',lg,C.rb!=null?C.rb:null,(C.rb!=null?'ILGA-Europe Rainbow Map 2026. ':'')+(C.lgbt||'')]].filter(Boolean);
  let h=`<div class="pills"><span class="pill">${esc(C.region)}</span><span class="pill">Country profile</span></div><h2 class="t">${esc(C.name)}</h2>
  <div class="scorebox" style="--c:${col(v)};--ca:${colA(v,.09)};--cb:${colA(v,.35)}"><div class="eyebrow" style="color:${col(v)}">Country risk · overall</div><div class="srow"><div class="bigscore"><b>${f1(v)}</b><span><strong>${bandWord(v)}</strong>${trendI(C.trend)}</span></div>${gauge(v)}</div></div>
  <div class="card" style="margin-top:10px"><p style="font-size:16px">${esc(C.sit)}</p></div>
@@ -1624,8 +1668,8 @@ function vCty(tv){const C=CBY[tv.id];const t=S.t;const v=C.score;const pn=presNo
  <div class="sec">Risk by type<em>0 to 10</em></div><div class="card dims">${dims.map(i=>`<div class="dm${S.layers.cty&&S.lens===String(i)?' on':''}"><span>${DIMN[i]}</span><div class="meter2" style="margin:0"><i style="width:${C.s[i]*10}%;background:${col(C.s[i])}"></i><b style="left:40%"></b><b style="left:60%"></b></div><b style="color:${col(C.s[i])}">${f1(C.s[i])}</b></div>`).join('')}</div>
  <div class="sec">Key points for crew</div><div class="card"><ul class="b" style="margin:0">${C.keys.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  ${adv.length?`<div class="sec">Advice</div><div class="card"><ul class="steps" style="margin:0">${adv.map(i=>`<li><i class="y">✓</i><span><b>${DIMN[i]}.</b> ${esc(DIM_ADV[i])}</span></li>`).join('')}</ul></div>`:''}
- <div class="sec">Emergency</div><div class="card"><p style="font:700 18px var(--disp)">${esc(C.emer)}</p><p class="small muted" style="margin-top:4px">${esc(C.lgbt||'')}</p></div>
- ${idx.length?`<div class="sec">Indices</div><div class="list">${idx.map(([n,a,b])=>`<div class="row" style="min-height:48px"><div class="m"><b>${n}</b><span>${esc(b)}</span></div><b style="font:800 17px var(--disp)">${esc(a)}</b></div>`).join('')}</div>`:''}
+ <div class="sec">Emergency</div><div class="card"><p style="font:700 18px var(--disp)">${esc(C.emer)}</p></div>
+ ${idx.length?`<div class="sec">Democracy, rights and stability<em>0 to 100</em></div><div class="card idxc">${idx.map(([n,v,p,sub])=>`<div class="idx"><div class="ih"><b>${n}</b><span>${esc(v)}</span></div>${p!=null?`<div class="it"><i style="width:${clamp(p,2,100).toFixed(0)}%"></i><u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></div>`:''}<small>${esc(sub)}</small></div>`).join('')}</div>`:''}
  <p class="cap">Overall and per-type scores are Manukai assessments, shared with Aware (illustrative). Indices: ${esc(INDEX_SOURCES)}.</p>`;return h}
 $('#legend').addEventListener('click',e=>{if(e.target.closest('#lensBtn')){drawLayers();$('#laypop').classList.add('on')}});
 
