@@ -7,3 +7,5 @@ Live: https://flying-dutchdude.github.io/birdseye-demo/
 Fully offline after first load (service worker). On iPad: open in Safari, Share, Add to Home Screen. Triple-tap the logo to reset the demo.
 
 Epilogue font: SIL Open Font License, see OFL-Epilogue.txt. Map data: Natural Earth (public domain).
+
+GNSS interference layer: snapshot of GPSJAM (gpsjam.org, John Wiseman), daily data 2026-11-25 to 2026-12-01, derived from ADS-B data via airplanes.live and ADS-B Exchange. Each row: lat×10, lon×10, % of aircraft with low navigation accuracy on 2026-12-01, days (of 7) above 10%.
