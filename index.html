@@ -366,6 +366,106 @@ pre.code .k{color:#8fe6fb}pre.code .s{color:#ffd2de}pre.code .n{color:#ffe27a}
 @media (min-width:1300px){:root{--pw:420px}}
 
 .princ .card,.prod .card{margin-top:0}
+
+/* ===== Flat restyle (v2): Manukai portal look ===== */
+:root{--bg:#121a28;--bg2:#172131;--bg3:#1d2839;--deep:#0d1420;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.06);
+ --ink:#f2f5f8;--ink2:rgba(242,245,248,.78);--ink3:rgba(242,245,248,.55);--ink4:rgba(242,245,248,.34);
+ --r0:#3ccf91;--ok:#3ccf91;--watch:#f5a524;--act:#f0474a;--cyan:#5cd8f7;--rad:8px}
+html,body{background:var(--deep)}
+.glass{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#top{background:var(--bg);border-bottom:1px solid var(--line)}
+#logo b{font-weight:600;font-size:19px;color:var(--ink2)}
+.kpi{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 12px}
+.kpi:first-child{border-left:0}
+#platBtn{border-radius:6px;border:1px solid var(--line);color:var(--ink);background:var(--bg2)}
+#panel{background:var(--bg);border-right:1px solid var(--line)}
+#phead{border-bottom:1px solid var(--line)}
+#phead .back,#phead .x{border-radius:6px}
+.card,.list,.scard,.tile,.act,.compose,.funnel,.bluf{border-radius:var(--rad);background:var(--bg2);border:1px solid var(--line2)}
+.funnel div{background:none}.funnel div:last-child{background:rgba(92,216,247,.07)}
+.bluf{background:var(--bg2);border-left:3px solid var(--cyan)}
+.sec{letter-spacing:.12em;font-weight:700;font-size:13px;margin-top:20px}
+.eyebrow{letter-spacing:.12em}
+.pill{border-radius:4px;height:24px;padding:0 8px;font-size:13px;background:rgba(255,255,255,.07)}
+.badge{border-radius:6px;font-size:18px;min-width:46px;height:38px}
+.badge.sm{border-radius:5px;height:30px;font-size:15.5px}
+.ic{border-radius:6px;background:rgba(255,255,255,.05)}
+.grade{border-radius:5px}
+.tabs{border-radius:8px;padding:3px;background:var(--bg2);border:1px solid var(--line2);top:-14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs button{border-radius:6px;height:38px}
+.tabs button.on{background:#2a3548}
+.expl{border-radius:6px;background:rgba(92,216,247,.07)}
+.act .go,.bigbtn{border-radius:6px}
+.act .go.alert,.bigbtn{background:var(--act)}
+.chain .n{border-radius:6px}
+.excerpt{border-radius:0 6px 6px 0}
+/* situation rows */
+.scard{padding:14px 14px 12px}
+.scard .hd{align-items:center}
+.scard h3{font:700 17px/1.2 var(--disp)}
+.scard .num{text-align:right;flex:none}
+.scard .num b{display:block;font:800 30px/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.scard .num span{font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap}
+.dring{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;box-shadow:0 0 12px var(--c)}
+.dring i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.meter2{position:relative;height:4px;margin:12px 0 2px 38px;background:rgba(255,255,255,.09);border-radius:2px}
+.meter2 i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.meter2 b{position:absolute;top:-2px;width:2px;height:8px;background:var(--bg2)}
+.meter2 u{position:absolute;top:-4px;width:2px;height:12px;margin-left:-1px;background:#fff;opacity:.8}
+.scard .meta{margin-left:38px}
+/* score block */
+.scorebox{display:block;margin-top:12px;padding:14px 16px;border-radius:var(--rad);background:var(--ca);border:1px solid var(--cb)}
+.srow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.bigscore{width:auto;height:auto;border-radius:0;flex:1;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;color:var(--ink)}
+.bigscore b{font:800 64px/.9 var(--disp);color:var(--c);letter-spacing:-.04em}
+.bigscore span{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink2);margin:0;line-height:1.3}
+.bigscore span strong{display:block;font:700 22px/1.2 var(--disp);color:var(--ink)}
+.gauge{flex:none;width:96px;height:56px}
+.scoretxt{margin:8px 0 0;font-size:14.5px;color:var(--ink2)}
+/* map */
+#mapwrap{background:#0b1220}
+#map .land{fill:#1b2537;stroke:rgba(190,210,235,.16);stroke-width:.6}
+#map .grat{stroke:rgba(255,255,255,.035)}
+#map .zglow{filter:url(#blur);pointer-events:none}
+#map .zone{stroke-width:1.2}
+#map .zone.now{stroke:rgba(255,255,255,.6)}
+#map .cty{font:700 12px var(--ui);letter-spacing:.22em;fill:rgba(200,215,235,.32);pointer-events:none}
+#map .sea{font:italic 500 14px var(--ui);letter-spacing:.06em;fill:rgba(110,150,210,.55);pointer-events:none}
+.sm .ms{font:800 15px var(--disp);paint-order:stroke;stroke:rgba(11,18,32,.9);stroke-width:4px}
+.sm .ml{font:600 15px var(--ui);fill:#fff;paint-order:stroke;stroke:rgba(11,18,32,.9);stroke-width:4px}
+.sm circle.h{fill:transparent}
+.ev circle{fill:#fff;stroke:#0b1220}
+.ev text{fill:#0b1220}
+#legend,#mapctl .seg,#layBtn,#laypop{border-radius:8px}
+.seg{border-radius:8px;height:44px}.seg button{border-radius:6px}
+.seg button.on{background:#2a3548}
+#layBtn{border-radius:8px}
+#laypop button{border-radius:6px}
+/* time bar docked */
+#timebar{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0 0;background:var(--bg);box-shadow:none;padding:10px 16px 8px 12px}
+#playBtn{border-radius:6px;background:var(--bg3);color:#fff;border:1px solid var(--line)}
+#nowBtn{border-radius:6px}
+.tl .heat{height:8px;border-radius:2px}
+.tl .track{border-radius:2px;height:4px;top:23px}
+.tl .fill{border-radius:2px;height:4px;top:23px;background:linear-gradient(90deg,#3ccf91,#f5d34a)}
+.tl .thumb{width:18px;height:18px;margin-left:-9px;top:16px;border-width:0;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.tl.fc .thumb{background:var(--act);box-shadow:0 0 0 4px rgba(240,71,74,.3)}
+.tl .ticks span{letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.readout em{letter-spacing:.12em}
+.readout.fc b,.readout.fc em{color:#ff8a8c}
+.pill.fc{background:rgba(240,71,74,.14);color:#ff9a9c}
+.kpi.exp.fc{box-shadow:none}.kpi.exp.fc b{color:var(--act)}
+/* modal */
+#modal{background:rgba(5,9,16,.75);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mbox{border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.mclose{border-radius:6px}
+.ptabs{border-radius:8px;background:var(--bg2);border:1px solid var(--line2)}
+.ptabs button{border-radius:6px}.ptabs button.on{background:#2a3548}
+.pipe .st,.prod .card,.princ .card{border-radius:var(--rad)}
+pre.code{border-radius:8px;background:#0b1220}
+#toast{border-radius:8px}
+.notif{border-radius:16px}
+.bigscore b{flex:none}.bigscore span{flex:1}
 </style>
 </head>
 <body>
@@ -381,7 +481,7 @@ pre.code .k{color:#8fe6fb}pre.code .s{color:#ffd2de}pre.code .n{color:#ffe27a}
   <div id="pbody"></div>
  </aside>
  <main id="mapwrap">
-  <svg id="map" xmlns="http://www.w3.org/2000/svg">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gl"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset=".45" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
    <g id="wg"><path class="land" id="land"/><path class="grat" id="grat"/><g id="zones"></g><g id="trks"></g><g id="lnks"></g></g>
    <g id="ov"></g>
   </svg>
@@ -730,6 +830,7 @@ const f1=v=>(Math.round(v*10)/10).toFixed(1);
 const pad=n=>String(n).padStart(2,'0');
 const STOPS=[[0,[48,209,160]],[2.5,[155,225,93]],[5,[255,214,10]],[7,[255,159,10]],[8.8,[255,69,58]],[10,[255,40,70]]];
 function col(v){v=clamp(v,0,10);for(let i=1;i<STOPS.length;i++){if(v<=STOPS[i][0]){const[a,ca]=STOPS[i-1],[b,cb]=STOPS[i];const t=(v-a)/(b-a||1);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*t)).join(',')})`}}return'rgb(255,40,70)'}
+function colA(v,al){return col(v).replace('rgb(','rgba(').replace(')',','+al+')')}
 const bandWord=v=>v<2?'Minimal':v<4?'Low':v<6?'Moderate':v<8?'High':'Severe';
 const stOf=s=>s>=7?'act':s>=5?'watch':'ok';
 const STC={ok:'#30d1a0',watch:'#ff9f0a',act:'#ff453a'};
@@ -874,10 +975,14 @@ function zoneShape(c,rkm,attrs){const p0=proj(c[0],c[1]);const sp=toS(p0);const 
 function zonesHTML(sel,t){let zh='',gh='';if(!S.layers.sit)return'';
  for(const s of SITS){if(!s.zones)continue;const dim=sel.sit&&sel.sit!==s.id;const sc=sitScore(s,t);
   for(const z of s.zones){const r=interp(z.r,t),r0=interp(z.r,0),c=zC(z),v=sc*z.w;
-   if(r>0)zh+=zoneShape(c,r,`class="zone${dim?' dim':''}" data-k="sit" data-id="${s.id}" fill="${col(v)}" fill-opacity="${dim?.06:.26}" stroke="${col(v)}"`);
+   if(r>0){zh+=zoneShape(c,r*1.15,`class="zglow" fill="${col(v)}" fill-opacity="${dim?.08:.32}"`);zh+=zoneShape(c,r,`class="zone${dim?' dim':''}" data-k="sit" data-id="${s.id}" fill="${col(v)}" fill-opacity="${dim?.04:.12}" stroke="${col(v)}" stroke-opacity=".7"`)}
    if(S.layers.ghost&&t>=1&&r0>0&&Math.abs(r-r0)>.5&&!dim)gh+=zoneShape(c,r0,'class="zone now"')}}
  return zh+gh}
-function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=zonesHTML(sel,t);
+const SEAS=[['ATLANTIC OCEAN',30,-40,0],['PACIFIC OCEAN',15,-140,0],['INDIAN OCEAN',-18,78,0],['Arabian Sea',15,64,1.6],['North Sea',56,3,2.2],['Baltic Sea',57.5,19.2,2.6],['Mediterranean Sea',35.2,18,1.6],['Gulf of Mexico',24.5,-91,1.6],['Caribbean Sea',15,-75,1.6],['South China Sea',13,114,1.6],['Bay of Biscay',45.3,-5,3.5],['Black Sea',43.2,34.5,2.2]];
+const COUNTRIES=[['UNITED STATES',39,-100,.9],['MEXICO',24,-103,1.6],['BRAZIL',-10,-52,.9],['RUSSIA',61,90,.6],['CHINA',35,103,.9],['INDIA',22,79,1.2],['SAUDI ARABIA',23.5,45,1.6],['FRANCE',46.6,2.4,3],['GERMANY',51,10.3,3.2],['SPAIN',40,-3.7,3],['UNITED KINGDOM',53.5,-2,3.6],['NORWAY',61.5,8.5,3],['SWEDEN',63,15.5,3],['FINLAND',63.5,26,3],['POLAND',52,19,3.2],['TURKEY',39,35,2],['SOUTH AFRICA',-30,24,1.6],['JAPAN',37,138.5,2],['AUSTRALIA',-25,134,.9]];
+function labelsHTML(k){let h='';for(const[n,la,lo,mk]of COUNTRIES){if(k<mk||k>mk*9)continue;const p=toS(proj(la,lo));h+=`<text class="cty" x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}" text-anchor="middle">${n}</text>`}
+ for(const[n,la,lo,mk]of SEAS){if(k<mk||k>(mk||.5)*12)continue;const p=toS(proj(la,lo));h+=`<text class="sea" x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}" text-anchor="middle">${n}</text>`}return h}
+function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=labelsHTML(k)+zonesHTML(sel,t);
  // ground sites: aircraft on ground by airport, crew on ground by hotel
  const sites={};const add=(key,ll,kind,id,st)=>{const s=sites[key]||(sites[key]={key,ll,ac:[],crew:[],st:'ok'});s[kind].push(id);if(st==='act'||(st==='watch'&&s.st==='ok'))s.st=st};
  const air=[];
@@ -897,19 +1002,19 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=zon
   let x0=-w/2+8,inner='';for(const[g,n]of segs){inner+=`<g transform="translate(${x0} -8) scale(.68)" fill="#fff">${IC[g]}</g><text x="${x0+19}" y="4.5">${n}</text>`;x0+=16+4+textW(String(n),12.5)+8}
   const one=c.keys.length===1?c.keys[0].slice(1):null;
   const lab=(k>2.2&&one)?`<text class="apl" x="0" y="27" text-anchor="middle">${esc(c.keys[0][0]==='A'?AP[one][0]:AP[one][1]+' hotels')}</text>`:'';
-  h+=`<g class="cl mk" data-k="${c.keys.length>1?'clu':'site'}" data-id="${c.keys.length>1?c.keys.join(','):one}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" opacity="${dim?.35:1}"><circle class="h" r="24"/>${isSel?`<rect class="sel-ring" x="${-w/2-5}" y="-17" width="${w+10}" height="34" rx="17"/>`:''}<rect x="${-w/2}" y="-12.5" width="${w}" height="25" rx="12.5" fill="rgba(6,33,44,.92)" stroke="${STC[c.st]}" stroke-width="2.2"/>${inner}${lab}</g>`}
+  h+=`<g class="cl mk" data-k="${c.keys.length>1?'clu':'site'}" data-id="${c.keys.length>1?c.keys.join(','):one}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})" opacity="${dim?.35:1}"><circle class="h" r="24"/>${isSel?`<rect class="sel-ring" x="${-w/2-5}" y="-17" width="${w+10}" height="34" rx="7"/>`:''}<rect x="${-w/2}" y="-12.5" width="${w}" height="25" rx="5" fill="rgba(13,20,33,.94)" stroke="${STC[c.st]}" stroke-width="2.2"/>${inner}${lab}</g>`}
  // airborne aircraft
  for(const{a,e,st}of air){const p=toS(proj(e.pos.lat,e.pos.lon)),q=toS(proj(e.pos.q[0],e.pos.q[1]));if(p[0]<-30||p[1]<-30||p[0]>MWd+30||p[1]>MHd+30)continue;
   const ang=Math.atan2(q[0]-p[0],-(q[1]-p[1]))/RAD;const isSel=sel.ac===a.tail;const dim=(selSitAssets&&!selSitAssets.has(a.tail))||(sel.ac&&!isSel);
   const lab=(k>2.4||isSel)?`<g class="acl"><text x="15" y="4">${a.tail}</text></g>`:'';
   h+=`<g class="ac mk" data-k="ac" data-id="${a.tail}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" opacity="${dim?.35:1}"><circle class="h" r="20"/>${isSel?'<circle class="sel-ring" r="17"/>':''}<g transform="rotate(${ang.toFixed(0)}) translate(-11 -11) scale(.92)" fill="${STC[st]}">${IC.plane.replace('<path','<path')}</g>${lab}</g>`}
  // situation badges
- if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,13.5)+16;bs.push({s,sc,x:p[0],y:p[1],w:46+lw,members:[s]})}
+ if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,15)+10;bs.push({s,sc,x:p[0],y:p[1],w:60+lw*2,members:[s]})}
   bs.sort((a,b)=>b.sc-a.sc);const placed=[];
   for(const b of bs){if(sel.sit&&b.s.id===sel.sit){placed.push(b);continue}const o=placed.find(p=>!(sel.sit&&p.s.id===sel.sit)&&Math.abs(p.x-b.x)<(p.w+b.w)/2+6&&Math.abs(p.y-b.y)<36);if(o){o.members.push(b.s)}else placed.push(b)}
   for(const b of placed){const isSel=sel.sit===b.s.id;const dim=sel.sit&&!isSel;const multi=b.members.length>1;
-   const label=multi?(compact?'+'+(b.members.length-1):b.members.length+' situations'):((compact&&!isSel)?'':b.s.short);const w=label?44+textW(label,13.5)+16:46;
-   h+=`<g class="sb mk${isSel?' sel':''}" data-k="${multi?'sitc':'sit'}" data-id="${multi?b.members.map(m=>m.id).join(','):b.s.id}" transform="translate(${(b.x-(label?w/2:23)).toFixed(1)} ${(b.y-15).toFixed(1)})" opacity="${dim?.45:1}"><circle class="h" cx="${w/2}" cy="15" r="24"/><rect class="bg" width="${w}" height="30" rx="10"/><rect x="3" y="3" width="40" height="24" rx="7" fill="${col(b.sc)}"/><text class="s" x="23" y="20.5" text-anchor="middle">${f1(b.sc)}</text>${label?`<text class="l" x="52" y="20">${esc(label)}</text>`:''}</g>`}}
+   const label=multi?(compact?'+'+(b.members.length-1):b.members.length+' situations'):((compact&&!isSel)?'':b.s.short);const c=col(b.sc);
+   h+=`<g class="sm mk${isSel?' sel':''}" data-k="${multi?'sitc':'sit'}" data-id="${multi?b.members.map(m=>m.id).join(','):b.s.id}" transform="translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})" opacity="${dim?.4:1}"><circle r="34" fill="url(#gl)" style="color:${c}" opacity=".55"/><circle class="h" r="22"/><circle r="12" fill="rgba(10,16,28,.85)" stroke="${c}" stroke-width="2.2"/><circle r="6" fill="${c}"/>${isSel?`<circle r="17" fill="none" stroke="#fff" stroke-width="1.5"/>`:''}<text class="ms" x="20" y="5" fill="${c}">${f1(b.sc)}</text>${label?`<text class="ml" x="${24+textW(f1(b.sc),15)}" y="5">${esc(label)}</text>`:''}</g>`}}
  // event pins
  if(sel.sit){const s=SITBY[sel.sit];const heads=[];s.events.forEach((ev,i)=>{if(!ev.ll)return;const p=toS(proj(...ev.ll));const on=sel.evt===ev.id;let dx=0;while(heads.some(q=>Math.hypot(q[0]-(p[0]+dx),q[1]-p[1])<27))dx+=28;heads.push([p[0]+dx,p[1]]);
   h+=`<g class="ev mk" data-k="evt" data-id="${s.id}:${ev.id}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="h" cx="${dx}" cy="-26" r="20" style="fill:transparent;stroke:none"/><line x2="${dx}" y1="0" y2="-14" stroke="#5cd8f7" stroke-width="2"/><circle r="3.5" style="stroke-width:1.5"/>${on?`<circle class="sel-ring" cx="${dx}" cy="-26" r="17" style="fill:none;stroke:#fff"/>`:''}<circle cx="${dx}" cy="-26" r="12.5"/><text x="${dx}" y="-21.5" text-anchor="middle">${i+1}</text></g>`})}
@@ -1011,7 +1116,10 @@ function bigChart(s,t){const w=360,h=150,L=26,B=22,T=8,pw=w-L-6,ph=h-B-T;const X
 function strip(series,t){return`<div class="strip">${series.slice(0,72).map(e=>`<i style="background:${e.s>0?col(e.s):'rgba(255,255,255,.1)'}"></i>`).join('')}</div><div class="stripax"><span>Now</span><span>+24h</span><span>+48h</span><span>+72h</span></div>`}
 const vpill=v=>`<span class="pill ${v==='Verified'?'p-ok':v==='Corroborated'?'cy':v==='Single source'?'p-watch':'p-act'}">${v}</span>`;
 const stpill=st=>`<span class="pill p-${st}">${STW[st]}</span>`;
-const badge=(v,cls='')=>`<span class="badge ${cls}" style="background:${col(v)}">${f1(v)}</span>`;
+const badge=(v,cls='')=>`<span class="badge ${cls}" style="color:${col(v)};background:${colA(v,.15)}">${f1(v)}</span>`;
+const dotRing=v=>`<span class="dring" style="--c:${col(v)}"><i></i></span>`;
+function meter(v,pk){return`<div class="meter2"><i style="width:${v*10}%;background:${col(v)}"></i><b style="left:40%"></b><b style="left:60%"></b>${pk!=null?`<u style="left:${pk*10}%"></u>`:''}</div>`}
+function gauge(v){const r=46,c=Math.PI*r,f=v/10;return`<svg class="gauge" viewBox="0 0 112 64"><path d="M10 58A46 46 0 0 1 102 58" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><path d="M10 58A46 46 0 0 1 102 58" fill="none" stroke="${col(v)}" stroke-width="9" stroke-dasharray="${(c*f).toFixed(1)} 999"/></svg>`}
 function acLine(a,t){const p=acAt(a,t);if(p.air)return`Airborne · ${p.leg.f} to ${p.leg.t} · ${Math.round(p.f*100)}%`;const nx=a.legs.find(L=>L.dep>t);return`On ground · ${AP[p.ap][0]}${nx?' · next '+plus(nx.dep):''}`}
 function crewLine(c,t){const p=crewAt(c,t);if(p.air)return`Flying · ${p.tail}`;return`${c.standby?'Standby':'Rest'} · ${AP[p.ap][1]}`}
 
@@ -1029,9 +1137,10 @@ function vOverview(tv){const t=S.t;const mx=Math.max(...SITS.map(s=>sitScore(s,t
  <p class="cap">Screened in the ${FUNNEL.window}. Events that belong together are clustered into one situation, so you see six things to manage, not forty-six.</p></div>`;
  h+=`<div class="tabs">${[['sit','Situations',SITS.length],['fleet','Fleet',AC.length],['crew','Crew',CREW.length]].map(([k,n,c])=>`<button data-otab="${k}" class="${tv.tab===k?'on':''}">${n}<i>${c}</i></button>`).join('')}</div>`;
  if(tv.tab==='sit'){const list=[...SITS].sort((a,b)=>b.peak.v-a.peak.v);
-  h+=`<div class="sec">Ranked by peak in 72h<em>score at ${plus(t)}</em></div>`;
+  h+=`<div class="sec">By 72h peak<em>RiskScore at ${plus(t)}</em></div>`;
   for(const s of list){const v=sitScore(s,t);const tr=sitScore(s,Math.min(72,t+12))-v;const trend=tr>.3?['Rising','p-act']:tr<-.3?['Easing','p-ok']:['Stable',''];const nEx=SITEXP[s.id].filter(x=>x.mx>=5).length;
-   h+=`<button class="scard" data-nav="sit:${s.id}"><div class="hd">${badge(v)}<div style="flex:1"><h3>${esc(s.title)}</h3><div class="rg">${esc(s.region)}</div></div></div><div class="ft">${spark(s,250,34,t)}<span class="small m2" style="white-space:nowrap">peak <b>${f1(s.peak.v)}</b> ${plus(s.peak.h)}</span></div><div class="meta"><span class="pill ${trend[1]}">${trend[0]}</span><span class="pill">${s.events.length} events</span><span class="pill">${SITEXP[s.id].length} assets affected</span><span class="pill">${Math.round(s.lik.p*100)}% ${wep(s.lik.p).toLowerCase()}</span></div></button>`}
+   const arrow=tr>.3?'↗':tr<-.3?'↘':'→';
+   h+=`<button class="scard" data-nav="sit:${s.id}"><div class="hd">${dotRing(v)}<div style="flex:1"><h3>${esc(s.title)}</h3><div class="rg">${esc(s.cats[0])} · ${esc(s.region)}</div></div><div class="num"><b style="color:${col(v)}">${f1(v)}</b><span>${arrow} peak ${f1(s.peak.v)}</span></div></div>${meter(v,s.peak.v)}<div class="meta"><span class="pill ${trend[1]}">${trend[0]}</span><span class="pill">${s.events.length} events</span><span class="pill">${SITEXP[s.id].length} assets</span><span class="pill">${Math.round(s.lik.p*100)}% ${wep(s.lik.p).toLowerCase()}</span></div></button>`}
   h+=`<div class="sec">Watching, not linked<em>${WATCH.length}</em></div><div class="list">${WATCH.map(w=>`<div class="watchrow"><span class="dot" style="background:rgba(255,255,255,.3);margin-top:6px"></span><div><b>${esc(w.title)}</b><span>${esc(w.why)} · ${ago(w.t)}</span></div></div>`).join('')}</div>`}
  else if(tv.tab==='fleet'){const rows=AC.map(a=>({a,e:expo('ac',a.tail,t)})).sort((x,y)=>y.e.s-x.e.s);
   for(const st of['act','watch','ok']){const g=rows.filter(r=>stOf(r.e.s)===st);if(!g.length)continue;
@@ -1044,7 +1153,7 @@ function vOverview(tv){const t=S.t;const mx=Math.max(...SITS.map(s=>sitScore(s,t
 const STAB=[['assess','Analysis'],['events','Events'],['evidence','Sources'],['actor','Actor'],['expo','Impact']];
 function vSit(tv){const s=SITBY[tv.id];const t=S.t;const v=sitScore(s,t);const ex=SITEXP[s.id];const nEx=ex.filter(x=>x.mx>=5).length;
  let h=`<div class="shead"><div class="code"><span class="pill">${s.code}</span>${s.cats.map(c=>`<span class="pill ${c==='Cyber'?'fc':''}">${c}</span>`).join('')}</div><h2 class="t">${esc(s.title)}</h2><p class="sub">${esc(s.region)}</p></div>
- <div class="scorebox"><div class="bigscore" style="background:${col(v)}"><b>${f1(v)}</b><span>${bandWord(v)}</span></div><div class="txt">RiskScore at <b>${t>=.5?'+'+Math.round(t)+'h':'now'}</b>.<br>Now <b>${f1(sitScore(s,0))}</b>, peak <b>${f1(s.peak.v)}</b> at ${plus(s.peak.h)}<br><span class="muted">${utc(s.peak.h)}</span></div></div>
+ <div class="scorebox" style="--c:${col(v)};--ca:${colA(v,.09)};--cb:${colA(v,.35)}"><div class="eyebrow" style="color:${col(v)}">Predicted RiskScore · ${t>=.5?'+'+Math.round(t)+'h':'now'}</div><div class="srow"><div class="bigscore"><b>${f1(v)}</b><span><strong>${bandWord(v)}</strong>Now ${f1(sitScore(s,0))} · peak ${f1(s.peak.v)} at ${plus(s.peak.h)}</span></div>${gauge(v)}</div><p class="scoretxt">Peak expected ${utc(s.peak.h)}.</p></div>
  ${bigChart(s,t)}
  <div class="tiles">
   <div class="tile"><div class="l">Likelihood</div><div class="v">${Math.round(s.lik.p*100)}%</div><div class="d"><b>${wep(s.lik.p)}</b>. ${esc(s.lik.what)}${s.lik.p2!=null?`. <span class="muted">${esc(s.lik.what2)}: ${s.lik.p2<.05?'under 5%':Math.round(s.lik.p2*100)+'%'}, ${wep(s.lik.p2).toLowerCase()}.</span>`:''}</div></div>
