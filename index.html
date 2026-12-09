@@ -2689,8 +2689,8 @@ function ovList(tab){const t=S.t;const q=(OVQ[tab]||'').trim().toLowerCase();con
   r.sort(so==='az'?(x,y)=>x.c.name.localeCompare(y.c.name):(x,y)=>y.e.s-x.e.s||x.c.name.localeCompare(y.c.name));rows=r.map(x=>crewRow(x.c,t));empty='No crew match your search'}
  else{let r=allLegs().filter(x=>x.L.arr>=t).map(x=>({...x,m:legMax(x.a,x.L)})).filter(x=>hit([x.a.tail,x.a.type,x.L.f,x.L.t,AP[x.L.f][1],AP[x.L.t][1]].join(' ')));
   r.sort(so==='az'?(x,y)=>x.a.tail.localeCompare(y.a.tail)||x.L.dep-y.L.dep:so==='dep'?(x,y)=>x.L.dep-y.L.dep:(x,y)=>y.m-x.m||x.L.dep-y.L.dep);
-  rows=r.map(({a,L,m})=>{const st=L.dep<=t?'Airborne':'Departs';const fl=legFlags(a,L);
-   return`<button class="row" data-nav="ac:${a.tail}">${m>0?badge(m,'sm'):'<span class="pill p-ok">Clear</span>'}<div class="m"><b>${L.f} → ${L.t} <span class="tl">${a.tail}</span></b><span>${st} ${dayStr(L.dep)} ${hhmm(L.dep)} · arrives ${hhmm(L.arr)} UTC</span>${fl.length?`<span class="flg">${fl.map(([n,c])=>`<i style="color:${c};background:color-mix(in srgb,${c} 16%,transparent)">${n}</i>`).join('')}</span>`:''}</div>${IC.chev}</button>`});
+  rows=r.map(({a,L,m})=>{const st=L.dep<=t?'Airborne · ':'';const fl=legFlags(a,L);
+   return`<button class="row" data-nav="ac:${a.tail}">${m>0?badge(m,'sm'):'<span class="pill p-ok">Clear</span>'}<div class="m"><b>${L.f} → ${L.t} <span class="tl">${a.tail}</span></b><span>${st}${dayStr(L.dep)} · ${hhmm(L.dep)}–${hhmm(L.arr)} UTC</span>${fl.length?`<span class="flg">${fl.map(([n,c])=>`<i style="color:${c};background:color-mix(in srgb,${c} 16%,transparent)">${n}</i>`).join('')}</span>`:''}</div>${IC.chev}</button>`});
   empty=allLegs().some(x=>x.L.arr>=t)?'No flights match your search':'No upcoming flights. Use Manage to add or import flights.'}
  return rows.length?`<div class="list">${rows.join('')}</div>`:`<div class="oempty">${empty}</div>`}
 function ovOps(tv){const tab=ovTab(tv);const t=S.t;
