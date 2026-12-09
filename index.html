@@ -717,6 +717,10 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 #ovlist .row .m .tl{display:inline;color:var(--ink3);font-weight:500;margin-left:4px}
 #ovlist .row .m .flg{display:flex;gap:4px;margin-top:4px}
 #ovlist .row .badge,#ovlist .row .pill{flex:none}
+.omg{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:13px;color:var(--ink3)}
+.omg select#ov_sort{height:28px;max-width:none;font-size:13px;padding:0 4px}
+.omg .mng{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--cyan);padding:4px 2px}
+.omg .mng .chev{width:7px;height:11px}
 </style>
 </head>
 <body>
@@ -2329,7 +2333,7 @@ function monLoc(m){if(m.kind==='country'){const C=CBY[m.ref];return C?{lat:C.lat
 function alertsFor(m){const L=monLoc(m);if(!L)return[];const out=[];const add=(sev,title,why,nav,src)=>{if(!out.some(o=>o.title===title))out.push({sev,title,why,nav,src,m})};const t0=Math.max(0,Math.floor(S.t));
  if(m.kind!=='country'){
   for(const s of SITS){if(!s.zones)continue;let best=null;for(const z of s.zones){const c=zC(z);const d=hav(L.lat,L.lon,c[0],c[1]);for(let h=t0;h<=72;h++){const r=interp(z.r,h);if(r>0&&d<=r+L.r){const v=sitScore(s,h)*z.w;if(!best||v>best.v)best={v,h}}}}
-   if(best)add(best.v>=7?'act':best.v>=5?'watch':'info',`${s.short}: ${L.label} inside the zone`,`RiskScore ${f1(best.v)} at ${plus(best.h).toLowerCase()} · ${s.code}`,'sit:'+s.id,'Situation')}
+   if(best)add(best.v>=7?'act':best.v>=5?'watch':'info',`${s.short}: ${L.label} inside the zone`,`RiskScore ${f1(best.v)} at ${plus(best.h).toLowerCase()} · ${s.code}`,'sit:'+s.id,'Situation');if(best){const o=out.find(x=>x.nav==='sit:'+s.id);if(o)o.v=best.v}}
   const key=L.ap&&AP[L.ap][7];if(m.kind==='hotel'&&key&&LEAK_CITIES[key])add('watch',`Crew roster on sale names ${LEAK_CITIES[key]} hotels`,'Roster sample lists hotel cities for the next five days · SIT-2617','sit:S4','Situation');
   REPORTS.forEach(r=>{if(hav(L.lat,L.lon,r.ll[0],r.ll[1])<=Math.max(5,L.r))add('watch',`Crew field report: ${r.cat.toLowerCase()}`,`${ago(r.t)} · "${r.text}"`,`sig:${r.sid}:${r.gid}`,'Aware')});
   czibAt(L.lat,L.lon).forEach(h=>add(h.z.cat==='no'?'act':'watch',`EASA: ${h.z.title}`,EASA_CAT[h.z.cat][0],'easa:'+h.i,'EASA'));
@@ -2661,7 +2665,8 @@ function bootOps(){$('#app').classList.toggle('wide',WIDE);if(WIDE){resize();app
    v3.1: left pane in sections, operations lists, collapsible right pane
    ===================================================================== */
 const OVTABS=[['loc','Locations'],['ac','Aircraft'],['crew','Crew'],['fl','Flights']];
-const OVSORT={loc:[['risk','Risk, high to low'],['az','A to Z']],ac:[['risk','Risk, high to low'],['az','A to Z']],crew:[['risk','Risk, high to low'],['az','A to Z']],fl:[['risk','Risk, high to low'],['dep','Departure time'],['az','Aircraft A to Z']]};
+const OVSORT={loc:[['risk','Risk ↓'],['az','A to Z']],ac:[['risk','Risk ↓'],['az','A to Z']],crew:[['risk','Risk ↓'],['az','A to Z']],fl:[['risk','Risk ↓'],['dep','Departure'],['az','Aircraft A to Z']]};
+const OVMN={loc:'Manage locations',ac:'Manage fleet',crew:'Manage crew',fl:'Manage flights'};
 const OVMNG={loc:'monitor',ac:'fleet',crew:'crew',fl:'flights'};
 const OVQ={},OVS={};
 const OSEC_DEF={sit:1,ops:1,duty:0,cty:0,geo:0,scr:0};
@@ -2670,7 +2675,7 @@ function osecSet(k,v){const o={...OSEC_DEF,...((OPS.display&&OPS.display.osec)||
 const ovTab=tv=>OVTABS.some(x=>x[0]===tv.tab)?tv.tab:(tv.tab==='fleet'?'ac':tv.tab==='crew'?'crew':'loc');
 function osec(k,title,count,sum,body){const on=osecOpen(k);return`<section class="osec${on?' on':''}" id="os_${k}"><button class="osh" data-osec="${k}">${IC.chev}<b>${title}</b>${count!=null?`<em>${count}</em>`:''}<span class="osm">${sum||''}</span></button>${on?`<div class="osb">${body()}</div>`:''}</section>`}
 function locRisk(m){const L=monLoc(m);const al=alertsFor(m);const a=al.filter(x=>x.sev==='act').length,w=al.filter(x=>x.sev==='watch').length;
- const base=!L?0:L.city&&CITYBY[L.city]?CITYBY[L.city].score:CBY[L.cc]?CBY[L.cc].score:0;return{m,L,al,a,w,base,k:a*100+w*10+base}}
+ const b0=!L?0:L.city&&CITYBY[L.city]?CITYBY[L.city].score:CBY[L.cc]?CBY[L.cc].score:0;const base=Math.max(b0,...al.map(x=>x.v||0));return{m,L,al,a,w,base,k:base*1000+a*10+w}}
 function locIcon(m){return m.kind==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):m.kind==='hotel'?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}
 function ovList(tab){const t=S.t;const q=(OVQ[tab]||'').trim().toLowerCase();const so=OVS[tab]||'risk';const hit=s=>!q||s.toLowerCase().includes(q);let rows=[],empty='';
  if(tab==='loc'){let r=MONS().map(locRisk).filter(x=>hit([x.L?x.L.label:'',MONK[x.m.kind],x.L&&CBY[x.L.cc]?CBY[x.L.cc].name:''].join(' ')));
@@ -2692,7 +2697,7 @@ function ovOps(tv){const tab=ovTab(tv);const t=S.t;
  const cnt={loc:MONS().length,ac:AC.length,crew:CREW.length,fl:allLegs().filter(x=>x.L.arr>=t).length};
  const nAct=MONS().map(locRisk).filter(x=>x.a).length;
  return`<div class="tabs otabs">${OVTABS.map(([k,n])=>`<button data-otab="${k}" class="${tab===k?'on':''}">${n}<i${k==='loc'&&nAct?' class="hot"':''}>${cnt[k]}</i></button>`).join('')}</div>
- <div class="otool"><label class="oq">${svgI('<path d="M10.5 4a6.5 6.5 0 015.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1110.5 4zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>')}<input id="ov_q" type="search" placeholder="Search ${OVTABS.find(x=>x[0]===tab)[1].toLowerCase()}" value="${esc(OVQ[tab]||'')}" autocomplete="off"></label><select id="ov_sort" aria-label="Sort">${OVSORT[tab].map(([k,n])=>`<option value="${k}"${(OVS[tab]||'risk')===k?' selected':''}>${n}</option>`).join('')}</select><button class="btn sm gh" data-x="set:${OVMNG[tab]}">Manage</button></div>
+ <div class="omg"><span>Sorted by</span><select id="ov_sort" aria-label="Sort">${OVSORT[tab].map(([k,n])=>`<option value="${k}"${(OVS[tab]||'risk')===k?' selected':''}>${n}</option>`).join('')}</select><button class="mng" data-x="set:${OVMNG[tab]}">${OVMN[tab]}${IC.chev}</button></div><div class="otool"><label class="oq">${svgI('<path d="M10.5 4a6.5 6.5 0 015.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1110.5 4zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>')}<input id="ov_q" type="search" placeholder="Search ${OVTABS.find(x=>x[0]===tab)[1].toLowerCase()}" value="${esc(OVQ[tab]||'')}" autocomplete="off"></label></div>
  <div id="ovlist">${ovList(tab)}</div>`}
 function ovSits(){const t=S.t;const list=[...SITS].sort((a,b)=>b.peak.v-a.peak.v);let h='';
  for(const s of list){const v=sitScore(s,t);const tr=sitScore(s,Math.min(72,t+12))-v;const trend=tr>.3?['Rising','p-act']:tr<-.3?['Easing','p-ok']:['Stable',''];const arrow=tr>.3?'↗':tr<-.3?'↘':'→';
@@ -2705,7 +2710,7 @@ vOverview=function(tv){const t=S.t;const sc=SITS.map(s=>({s,v:sitScore(s,t)})).s
  let h=`<div class="card ovtop"><div class="stat">${badge(mx)}<div><h3>${bandWord(mx)} overall${t>=.5?' at +'+Math.round(t)+'h':''}</h3><p>Highest RiskScore across ${SITS.length} situations</p></div></div>
  <div class="ovhi">${(hi.length?hi:sc.slice(0,1)).map(({s,v})=>`<button class="ovsit" data-nav="sit:${s.id}">${dotRing(v)}<span class="m"><b>${esc(s.short)}</b><span>${esc(s.region)}</span></span><b class="v" style="color:${col(v)}">${f1(v)}</b>${IC.chev}</button>`).join('')}${hi.length?'':'<p class="small m2">No situation is high or severe. The highest is shown above.</p>'}</div>
  <div class="ovk"><button data-nav="exp"><b style="color:${ex?'var(--watch)':'inherit'}">${ex}</b><span>assets at watch or act</span></button><button data-osj="ops:loc"><b style="color:${la?'var(--act)':lw?'var(--watch)':'inherit'}">${la+lw}</b><span>location alerts</span></button><button data-osj="duty"><b style="color:${od?'var(--watch)':'inherit'}">${od}</b><span>check-ins overdue</span></button></div></div>`;
- h+=osec('sit','Situations',SITS.length,hi.length?`${hi.length} high or severe`:'',ovSits);
+ h+=osec('sit','Situations',SITS.length,`${hi.length?hi.length+' high or severe · ':''}by 72h peak`,ovSits);
  h+=osec('ops','Operations',null,'',()=>ovOps(tv));
  h+=osec('duty','Duty of care',null,od?`${od} overdue`:'all checked in',dutyCard);
  h+=osec('cty','Countries',PRES.length,'where you operate',()=>vCtyList(t));
