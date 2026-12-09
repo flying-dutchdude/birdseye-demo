@@ -681,46 +681,67 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 #app.wide.dcol #dbar span{display:block}
 #app.wide.dnone{grid-template-columns:var(--pw) 1fr 0}
 #app.wide.dnone #dpane{display:none}
-/* v3.1 left pane sections */
-.ovtop{padding:14px 14px 10px}
-.ovtop .stat{margin-bottom:8px}
-.ovhi{margin:0 -6px}
-.ovsit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 6px;border-radius:10px}
-.ovsit:hover{background:rgba(255,255,255,.05)}
-.ovsit .m{flex:1;min-width:0}.ovsit .m b{display:block;font-size:15.5px;font-weight:650}.ovsit .m span{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ovsit .v{font:800 19px/1 var(--disp)}
-.ovsit .chev,.row .chev{width:8px;height:13px;color:var(--ink4);flex:none}
-.ovhi p{margin:2px 6px 4px}
-.ovk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding-top:10px;border-top:.5px solid var(--line2)}
-.ovk button{text-align:left;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
-.ovk button:hover{background:rgba(255,255,255,.08)}
-.ovk b{display:block;font:800 19px/1.1 var(--disp)}.ovk span{display:block;font-size:12px;line-height:1.2;color:var(--ink3);margin-top:2px}
-.osec{margin-top:10px;border-top:.5px solid var(--line)}
-.osh{display:flex;align-items:center;gap:8px;width:100%;padding:13px 2px 9px;text-align:left;color:var(--ink3)}
-.osh:hover{color:var(--ink)}
-.osh .chev{width:8px;height:13px;flex:none;transition:transform .15s}
-.osec.on .osh .chev{transform:rotate(90deg)}
-.osh b{font:700 13px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.osh em{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:9px;background:rgba(255,255,255,.08);color:var(--ink2)}
-.osh .osm{margin-left:auto;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.osb{padding-bottom:6px}
-.osb>.tabs:first-child{margin-top:2px}
-.otabs button i.hot{background:var(--act);color:#fff;padding:1px 6px;border-radius:8px}
-.otool{display:flex;gap:6px;align-items:center;margin:8px 0 8px}
-.oq{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid var(--line2)}
+/* v3.2 top bar */
+#app{grid-template-rows:var(--th) 44px 1fr}
+#sbar{grid-column:1/-1;display:flex;align-items:stretch;gap:2px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;z-index:19}
+#sbar::-webkit-scrollbar{display:none}
+#sbar button{flex:none;display:flex;align-items:baseline;gap:6px;padding:12px 12px 0;border-bottom:2px solid transparent;color:var(--ink3);white-space:nowrap}
+#sbar button:hover{color:var(--ink)}
+#sbar button.on{color:var(--ink);border-bottom-color:var(--cyan)}
+#sbar .l{font-size:14px;font-weight:650}
+#sbar b{font:800 16px/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
+#sbar b small{font-size:12px;color:var(--ink3);font-weight:700}
+#sbar b.w{color:var(--watch)}
+#sbar i{font-style:normal;font-size:12.5px;color:var(--ink3)}
+@media (max-width:1300px){#sbar i{display:none}#sbar button{padding:12px 9px 0}}
+.kpis{justify-content:flex-start;align-items:center;gap:10px;padding-left:18px}
+.tsc{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 8px;border-radius:12px;background:rgba(255,255,255,.05);border:.5px solid var(--line2);text-align:left;min-width:0}
+.tsc .badge{font-size:20px;padding:6px 9px}
+.tsc b{display:block;font-size:16px;font-weight:750;white-space:nowrap}
+.tsc i{display:block;font-style:normal;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.tat{display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.05);border:.5px solid var(--line2);white-space:nowrap}
+.tat .n{min-width:26px;height:26px;padding:0 7px;border-radius:13px;display:grid;place-items:center;font:800 15px/1 var(--disp)}
+.tat .n.a{background:var(--act);color:#fff}.tat .n.w{background:var(--watch);color:#1a1200}
+.tat .w b{font-size:14px;color:var(--ink2);font-weight:650;margin-right:4px}
+.tat i{font-style:normal;font-size:13px;color:var(--ink3)}
+.tmode{flex:none}
+.tsc:hover,.tat:hover{background:rgba(255,255,255,.09)}
+@media (max-width:1300px){.tat i,.tsc i{display:none}}
+/* v3.2 left pane */
+#phead .btn.sm{margin-left:auto;margin-right:2px}
+.bsum .stat{margin-bottom:10px}
+.bsum p .lnk{color:var(--cyan);font-weight:650;padding:0}
+.bexp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.bexp:hover{background:rgba(255,255,255,.09)}
+.bexp>b{font:800 20px/1 var(--disp);color:var(--watch)}.bexp span{flex:1;font-size:14px;color:var(--ink2)}
+.bexp .chev,.row .chev,.bgh .chev{width:8px;height:13px;color:var(--ink4);flex:none}
+.bgh{display:flex;align-items:center;gap:8px;margin:20px 2px 8px}
+.bgh b{font:700 13px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.bgh em{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:9px;background:rgba(255,255,255,.08);color:var(--ink2)}
+.bgh button{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--cyan)}
+.bgh button .chev{color:var(--cyan);width:7px;height:11px}
+.bnone{padding:6px 4px;color:var(--ink3);font-size:14px}
+.row .sv{width:10px;height:10px;border-radius:5px;flex:none;margin:0 4px}
+.otool{display:flex;gap:6px;align-items:center;margin:0 0 10px;position:sticky;top:-14px;z-index:5;background:var(--bg);padding:6px 0}
+.oq{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid var(--line2)}
 .oq svg{width:16px;height:16px;flex:none;color:var(--ink3)}
 .oq input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:14.5px}
-#ov_sort{height:36px;max-width:118px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid var(--line2);color:var(--ink);font:inherit;font-size:13.5px;padding:0 6px}
-.otool .btn.sm{height:36px;flex:none}
-.oempty{padding:18px 6px;color:var(--ink3);font-size:14.5px}
+#ov_sort{height:38px;border-radius:10px;background:rgba(255,255,255,.06);border:.5px solid var(--line2);color:var(--ink);font:inherit;font-size:13.5px;padding:0 6px}
+.oempty{padding:14px 6px;color:var(--ink3);font-size:14.5px}
 #ovlist .row .m span.top{color:var(--ink2);font-size:13px}
-#ovlist .row .m .tl{display:inline;color:var(--ink3);font-weight:500;margin-left:4px}
-#ovlist .row .m .flg{display:flex;gap:4px;margin-top:4px}
-#ovlist .row .badge,#ovlist .row .pill{flex:none}
-.omg{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:13px;color:var(--ink3)}
-.omg select#ov_sort{height:28px;max-width:none;font-size:13px;padding:0 4px}
-.omg .mng{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--cyan);padding:4px 2px}
-.omg .mng .chev{width:7px;height:11px}
+.row .m .tl{display:inline;color:var(--ink3);font-weight:500;margin-left:4px}
+.row .m .flg{display:flex;gap:4px;margin-top:4px}
+.row .badge,.row .pill{flex:none}
+.addloc{width:100%;height:40px;border-radius:10px;border:1px dashed var(--line);color:var(--cyan);font-weight:650;margin-bottom:10px}
+.addloc.on{border-style:solid;color:var(--ink2)}
+.find{margin-bottom:14px}
+.fres{margin-top:6px}
+.frow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 8px;border-radius:10px}
+.frow:hover{background:rgba(255,255,255,.06)}.frow:disabled{opacity:.5}
+.frow .ic{color:var(--cyan);flex:none}.frow .ic svg{width:18px;height:18px}
+.frow .m{flex:1;min-width:0}.frow .m b{display:block;font-size:15px;font-weight:650}.frow .m span{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .ty{flex:none;font-size:12px;font-weight:700;color:var(--ink2);padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
+.set .find{max-width:640px}
 </style>
 </head>
 <body>
@@ -731,6 +752,7 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
   <div class="kpis" id="kpis"></div>
   <button id="monBtn" aria-label="Monitored locations"></button><button id="platBtn" aria-label="Settings"></button>
  </header>
+ <nav id="sbar"></nav>
  <aside id="panel">
   <div id="phead"></div>
   <div id="pbody"></div>
@@ -2554,14 +2576,14 @@ function parseCSV(txt){const lines=txt.split(/\r?\n/).map(l=>l.trim()).filter(Bo
  return body.map(l=>{const c=l.split(/[;,\t]/).map(s=>s.trim());const tail=(c[it]||'').toUpperCase(),f=(c[iff]||'').toUpperCase(),t=(c[itt]||'').toUpperCase();let ds=c[id]||'';if(/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d/.test(ds)&&!/Z|[+-]\d\d:?\d\d$/.test(ds))ds+='Z';const dep=Date.parse(ds.replace(' ','T'));
   const why=!ACBY[tail]?'Unknown aircraft':!AP[f]?'Unknown airport '+f:!AP[t]?'Unknown airport '+t:!isFinite(dep)?'No valid time':'';return{tail,f,t,dep,ok:!why,why}})}
 /* --- monitored locations --- */
-function sMonitor(){const ms=MONS();const k=(SED&&SED.mk)||'city';
+function sMonitor(){const ms=MONS();const k=(SED&&SED.mk)||'find';
  const cityOpts=[`<optgroup label="City profiles">${[...CITIES].sort((a,b)=>a.city.localeCompare(b.city)).map(c=>`<option value="C:${c.id}">${esc(c.city)} (${c.iata})</option>`).join('')}</optgroup>`,`<optgroup label="Operating airports">${Object.keys(AP).sort((a,b)=>AP[a][1].localeCompare(AP[b][1])).map(a=>`<option value="A:${a}">${esc(AP[a][1])} · ${esc(AP[a][0])}</option>`).join('')}</optgroup>`];
  return`<p class="lead">Locations you want to be alerted about, whether or not an aircraft or crew member is there. Alerts combine Manukai situations, crew reports, official travel advice, EASA, FAA, GNSS interference and your own advisories, for the next 72 hours.</p>
- <div class="tbar">${[['city','City'],['hotel','Crew hotel'],['country','Country']].map(([x,n])=>`<button class="btn ${k===x?'pri':'gh'}" data-s="mk:${x}">${n}</button>`).join('')}</div>
- <div class="frm">${k==='city'?fld('m_city','City',`<select id="m_city">${cityOpts.join('')}</select>`)+fld('m_r','Radius, km',inp('m_r','30','inputmode="numeric" maxlength="3"')):k==='hotel'?fld('m_ap','Near airport',sel('m_ap',[apOpts('EGLF')],''))+fld('m_name','Hotel name',inp('m_name','','placeholder="For example: Hilton Farnborough"'))+fld('m_lat','Latitude (optional)',inp('m_lat','','inputmode="decimal" placeholder="crew hotel area if empty"'))+fld('m_lon','Longitude (optional)',inp('m_lon','','inputmode="decimal"')):fld('m_cc','Country',sel('m_cc',[...CDATA].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.cc,c.name]),'NL'))}</div>
- <div class="btns"><button class="btn pri" data-s="addmon">Monitor this ${k==='hotel'?'hotel':k}</button></div>
+ <div class="tbar">${[['find','Search worldwide'],['city','City profile'],['hotel','Hotel near an airport'],['country','Country']].map(([x,n])=>`<button class="btn ${k===x?'pri':'gh'}" data-s="mk:${x}">${n}</button>`).join('')}</div>
+ ${k==='find'?findHtml('sm'):`<div class="frm">${k==='city'?fld('m_city','City',`<select id="m_city">${cityOpts.join('')}</select>`)+fld('m_r','Radius, km',inp('m_r','30','inputmode="numeric" maxlength="3"')):k==='hotel'?fld('m_ap','Near airport',sel('m_ap',[apOpts('EGLF')],''))+fld('m_name','Hotel name',inp('m_name','','placeholder="For example: Hilton Farnborough"'))+fld('m_lat','Latitude (optional)',inp('m_lat','','inputmode="decimal" placeholder="crew hotel area if empty"'))+fld('m_lon','Longitude (optional)',inp('m_lon','','inputmode="decimal"')):fld('m_cc','Country',sel('m_cc',[...CDATA].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.cc,c.name]),'NL'))}</div>
+ <div class="btns"><button class="btn pri" data-s="addmon">Monitor this ${k==='hotel'?'hotel':k}</button></div>`}
  <div class="sec" style="margin-top:26px">Monitored now<em>${ms.length}</em></div>
- ${ms.length?`<table class="tbl"><thead><tr><th>Location</th><th>Type</th><th>Alerts</th><th></th></tr></thead><tbody>${ms.map(m=>{const L=monLoc(m);const al=alertsFor(m);const a=al.filter(x=>x.sev==='act').length,w=al.filter(x=>x.sev==='watch').length;return`<tr><td><b>${esc(L?L.label:m.ref)}</b><span class="s">${L&&L.cc&&CBY[L.cc]?esc(CBY[L.cc].name):''}${m.kind==='city'?' · '+(m.r||30)+' km':''}</span></td><td>${MONK[m.kind]}</td><td>${a?`<span class="pill p-act">${a} act</span> `:''}${w?`<span class="pill p-watch">${w} watch</span> `:''}${!a&&!w?`<span class="pill">${al.length} info</span>`:''}</td><td class="r"><button class="btn sm gh" data-s="showmon:${m.id}">Show</button> <button class="btn sm dng" data-s="delmon:${m.id}">Remove</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Nothing monitored yet.</div>'}`}
+ ${ms.length?`<table class="tbl"><thead><tr><th>Location</th><th>Type</th><th>Alerts</th><th></th></tr></thead><tbody>${ms.map(m=>{const L=monLoc(m);const al=alertsFor(m);const a=al.filter(x=>x.sev==='act').length,w=al.filter(x=>x.sev==='watch').length;return`<tr><td><b>${esc(L?L.label:m.ref)}</b><span class="s">${L&&L.cc&&CBY[L.cc]?esc(CBY[L.cc].name):''}${m.kind==='city'?' · '+(m.r||30)+' km':''}</span></td><td>${monKind(m)}</td><td>${a?`<span class="pill p-act">${a} act</span> `:''}${w?`<span class="pill p-watch">${w} watch</span> `:''}${!a&&!w?`<span class="pill">${al.length} info</span>`:''}</td><td class="r"><button class="btn sm gh" data-s="showmon:${m.id}">Show</button> <button class="btn sm dng" data-s="delmon:${m.id}">Remove</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Nothing monitored yet.</div>'}`}
 /* --- own advisories --- */
 function sAdv(){if(SED&&SED.kind==='adv')return advForm();
  return`<p class="lead">Advisories written by your own security team. They appear on the map, in route checks for every flight and in the alerts for monitored locations.</p><div class="tbar"><button class="btn pri" data-s="addadv">New advisory</button></div>
@@ -2661,27 +2683,65 @@ function bootOps(){$('#app').classList.toggle('wide',WIDE);if(WIDE){resize();app
  if(ro){openSettings(ro.sec);if(ro.msg)setTimeout(()=>toast(ro.msg),300)}
  if('requestIdleCallback'in window)requestIdleCallback(loadBasemap,{timeout:1500});else setTimeout(loadBasemap,800)}
 
+
 /* =====================================================================
-   v3.1: left pane in sections, operations lists, collapsible right pane
+   v3.2: ops-manager layout. Top bar = overall risk and what needs attention.
+   Status bar = live counts that also choose what the left pane shows.
    ===================================================================== */
-const OVTABS=[['loc','Locations'],['ac','Aircraft'],['crew','Crew'],['fl','Flights']];
+MONK.place='Place';
+const PCAT={hotel:'Hotel',airport:'Airport',city:'City',place:'Place',country:'Country'};
+const monKind=m=>m.kind==='place'?(PCAT[m.cat]||'Place'):MONK[m.kind];
+{const _ml=monLoc;monLoc=function(m){if(m.kind!=='place')return _ml(m);const lat=+m.lat,lon=+m.lon;if(!isFinite(lat)||!isFinite(lon))return null;
+ let city=null,bd=1e9;for(const c of CITIES){const d=hav(lat,lon,c.ll[0],c.ll[1]);if(d<bd){bd=d;city=c}}
+ let ap=null,ad=1e9;for(const k in AP){const d=hav(lat,lon,AP[k][2],AP[k][3]);if(d<ad){ad=d;ap=k}}
+ return{lat,lon,cc:m.cc||(ap&&ad<=150?AP_CC[ap]:''),label:m.name,r:m.r||3,city:bd<=60?city.id:null,ap:ad<=60?ap:null}}}
+{const _vm=vMon;vMon=function(tv){let h=_vm(tv);if(tv.id){const m=MONS().find(x=>x.id===tv.id);if(m&&m.kind==='place'){h=h.replace(`<span class="pill">${MONK.place}</span>`,`<span class="pill">${monKind(m)}</span>`);if(m.addr)h=h.replace('</h2>',`</h2><p class="sub">${esc(m.addr)}</p>`)}}return h}}
+
+/* ---------- worldwide place and hotel search (OpenStreetMap via Photon, Nominatim as fallback) ---------- */
+const FIND={q:'',res:null,busy:false,err:'',seq:0};let findT=0;
+const findIcon=svgI('<path d="M10.5 4a6.5 6.5 0 015.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1110.5 4zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>');
+function findHtml(pfx){return`<div class="find"><label class="oq">${findIcon}<input id="${pfx}_fq" type="search" placeholder="Search any hotel, address or place worldwide" value="${esc(FIND.q)}" autocomplete="off"></label><div id="${pfx}_fr" class="fres">${findRes()}</div><p class="cap">Live search in OpenStreetMap. Needs an internet connection; hotel names and addresses are as mapped in OpenStreetMap.</p></div>`}
+function findRes(){if(!navigator.onLine)return'<div class="oempty">Offline. Search needs an internet connection; you can still pick a city profile or airport.</div>';
+ if(FIND.busy)return'<div class="oempty">Searching…</div>';if(FIND.err)return`<div class="oempty">${esc(FIND.err)}</div>`;if(!FIND.res)return'';if(!FIND.res.length)return'<div class="oempty">No places found. Try adding the city name.</div>';
+ return FIND.res.map((r,i)=>{const on=MONS().some(m=>m.kind==='place'&&Math.abs(m.lat-r.lat)<1e-4&&Math.abs(m.lon-r.lon)<1e-4);return`<button class="frow" data-fadd="${i}"${on?' disabled':''}><span class="ic">${locIcon({kind:'place',cat:r.cat})}</span><span class="m"><b>${esc(r.name)}</b><span>${esc(r.addr||'')}</span></span><span class="ty">${esc(on?'Monitored':r.typ)}</span></button>`}).join('')}
+const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1).replace(/_/g,' '):'';
+function catOf(key,val){if(key==='tourism'&&['hotel','motel','guest_house','hostel','apartment','chalet'].includes(val))return'hotel';if(key==='aeroway'&&['aerodrome','terminal','heliport'].includes(val))return'airport';if(key==='place'&&val==='country')return'country';if(key==='place'&&['city','town','village','municipality','suburb','borough'].includes(val))return'city';if(key==='boundary'&&val==='administrative')return'city';return'place'}
+function fromPhoton(f){const p=f.properties||{};const st=[p.street,p.housenumber].filter(Boolean).join(' ');const loc=[p.postcode,p.city||p.town||p.village||p.district].filter(Boolean).join(' ');const name=p.name||st||loc||p.country||'';
+ const cat=p.type==='country'?'country':catOf(p.osm_key,p.osm_value);return{name,addr:[st,loc,p.state&&p.state!==p.city?p.state:'',p.country].filter(x=>x&&x!==name).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],cc:(p.countrycode||'').toUpperCase(),cat,typ:cat==='place'?cap1(p.osm_value):PCAT[cat]}}
+function fromNom(r){const a=r.address||{};const st=[a.road,a.house_number].filter(Boolean).join(' ');const loc=[a.postcode,a.city||a.town||a.village].filter(Boolean).join(' ');const name=r.name||st||(r.display_name||'').split(',')[0];
+ const cat=r.addresstype==='country'?'country':catOf(r.category,r.type);return{name,addr:[st,loc,a.country].filter(x=>x&&x!==name).join(', '),lat:+r.lat,lon:+r.lon,cc:(a.country_code||'').toUpperCase(),cat,typ:cat==='place'?cap1(r.type):PCAT[cat]}}
+async function getJSON(url,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(tm)}}
+async function doFind(q,explicit){const n=++FIND.seq;FIND.q=q;if(q.trim().length<3){FIND.res=null;FIND.err='';FIND.busy=false;paintFind();return}
+ FIND.busy=true;FIND.err='';paintFind();let res=null,err='';
+ try{const j=await getJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en`,9000);res=(j.features||[]).map(fromPhoton).filter(r=>r.name&&isFinite(r.lat))}
+ catch(e){err='The search service did not answer.'}
+ if(!res&&explicit){try{const j=await getJSON(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&accept-language=en&q=${encodeURIComponent(q)}`,9000);res=j.map(fromNom).filter(r=>r.name);err=''}catch(e){err='The search services did not answer. Check the connection and try again.'}}
+ else if(!res)err+=' Press Enter to try again.';
+ if(n!==FIND.seq)return;FIND.busy=false;FIND.res=res;FIND.err=res?'':err;paintFind()}
+function paintFind(){document.querySelectorAll('.fres').forEach(el=>el.innerHTML=findRes())}
+function addFound(i,inModal){const r=FIND.res&&FIND.res[i];if(!r)return;let m;
+ if(r.cat==='country'&&CBY[r.cc]){if(isMon('country',r.cc)){toast('Already monitored');return}m={id:uid('M'),kind:'country',ref:r.cc}}
+ else m={id:uid('M'),kind:'place',cat:r.cat,name:r.name,addr:r.addr,lat:+r.lat.toFixed(6),lon:+r.lon.toFixed(6),cc:r.cc,r:r.cat==='city'?25:r.cat==='airport'?10:r.cat==='hotel'?2:3};
+ OPS.watch.push(m);saveOps();toast(`Monitoring ${r.name}`);refreshAll();
+ if(inModal){drawSettings();return}S.stack=[{v:'ov',tab:'loc'},{v:'mon',id:m.id}];renderPanel('in');onSelChange()}
+document.addEventListener('input',e=>{const el=e.target;if(!el.id||!el.id.endsWith('_fq'))return;clearTimeout(findT);const q=el.value;FIND.q=q;findT=setTimeout(()=>doFind(q,false),450)});
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||!el.id||!el.id.endsWith('_fq'))return;e.preventDefault();clearTimeout(findT);doFind(el.value,true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd]');if(!b)return;e.stopPropagation();addFound(+b.dataset.fadd,!!b.closest('#modal'))},true);
+
+/* ---------- lists ---------- */
+const OVN={brief:'Briefing',sit:'Situations',fl:'Flights',ac:'Aircraft',crew:'Crew',loc:'Locations',duty:'Duty of care',cty:'Countries',geo:'Outlook'};
 const OVSORT={loc:[['risk','Risk ↓'],['az','A to Z']],ac:[['risk','Risk ↓'],['az','A to Z']],crew:[['risk','Risk ↓'],['az','A to Z']],fl:[['risk','Risk ↓'],['dep','Departure'],['az','Aircraft A to Z']]};
-const OVMN={loc:'Manage locations',ac:'Manage fleet',crew:'Manage crew',fl:'Manage flights'};
 const OVMNG={loc:'monitor',ac:'fleet',crew:'crew',fl:'flights'};
-const OVQ={},OVS={};
-const OSEC_DEF={sit:1,ops:1,duty:0,cty:0,geo:0,scr:0};
-const osecOpen=k=>{const o=(OPS.display&&OPS.display.osec)||{};return k in o?!!o[k]:!!OSEC_DEF[k]};
-function osecSet(k,v){const o={...OSEC_DEF,...((OPS.display&&OPS.display.osec)||{})};o[k]=v?1:0;OPS.display={...(OPS.display||{}),osec:o};saveOps()}
-const ovTab=tv=>OVTABS.some(x=>x[0]===tv.tab)?tv.tab:(tv.tab==='fleet'?'ac':tv.tab==='crew'?'crew':'loc');
-function osec(k,title,count,sum,body){const on=osecOpen(k);return`<section class="osec${on?' on':''}" id="os_${k}"><button class="osh" data-osec="${k}">${IC.chev}<b>${title}</b>${count!=null?`<em>${count}</em>`:''}<span class="osm">${sum||''}</span></button>${on?`<div class="osb">${body()}</div>`:''}</section>`}
+const OVQ={},OVS={};let LOCADD=false;
+const ovTab=tv=>tv.tab in OVN?tv.tab:tv.tab==='fleet'?'ac':'brief';
 function locRisk(m){const L=monLoc(m);const al=alertsFor(m);const a=al.filter(x=>x.sev==='act').length,w=al.filter(x=>x.sev==='watch').length;
  const b0=!L?0:L.city&&CITYBY[L.city]?CITYBY[L.city].score:CBY[L.cc]?CBY[L.cc].score:0;const base=Math.max(b0,...al.map(x=>x.v||0));return{m,L,al,a,w,base,k:base*1000+a*10+w}}
-function locIcon(m){return m.kind==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):m.kind==='hotel'?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}
+function locIcon(m){return m.kind==='country'||m.cat==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):(m.kind==='hotel'||m.cat==='hotel')?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}
 function ovList(tab){const t=S.t;const q=(OVQ[tab]||'').trim().toLowerCase();const so=OVS[tab]||'risk';const hit=s=>!q||s.toLowerCase().includes(q);let rows=[],empty='';
- if(tab==='loc'){let r=MONS().map(locRisk).filter(x=>hit([x.L?x.L.label:'',MONK[x.m.kind],x.L&&CBY[x.L.cc]?CBY[x.L.cc].name:''].join(' ')));
+ if(tab==='loc'){let r=MONS().map(locRisk).filter(x=>hit([x.L?x.L.label:'',monKind(x.m),x.L&&CBY[x.L.cc]?CBY[x.L.cc].name:''].join(' ')));
   r.sort(so==='az'?(x,y)=>(x.L?x.L.label:'').localeCompare(y.L?y.L.label:''):(x,y)=>y.k-x.k);
   rows=r.map(x=>{const top=x.al.find(a=>a.sev!=='info');const c=x.a?STC.act:x.w?STC.watch:STC.ok;
-   return`<button class="row" data-nav="mon:${x.m.id}"><span class="ic" style="color:${c}">${locIcon(x.m)}</span><div class="m"><b>${esc(x.L?x.L.label:x.m.ref)}</b><span>${MONK[x.m.kind]}${x.m.kind!=='country'&&x.L&&CBY[x.L.cc]?' · '+esc(CBY[x.L.cc].name):''} · ${x.a||x.w?[x.a?x.a+' act':'',x.w?x.w+' watch':''].filter(Boolean).join(', '):'no alerts'}</span>${top?`<span class="top">${esc(top.title)}</span>`:''}</div>${x.base?badge(x.base,'sm'):''}${IC.chev}</button>`});
+   return`<button class="row" data-nav="mon:${x.m.id}"><span class="ic" style="color:${c}">${locIcon(x.m)}</span><div class="m"><b>${esc(x.L?x.L.label:x.m.ref)}</b><span>${monKind(x.m)}${x.m.kind!=='country'&&x.L&&CBY[x.L.cc]?' · '+esc(CBY[x.L.cc].name):''} · ${x.a||x.w?[x.a?x.a+' act':'',x.w?x.w+' watch':''].filter(Boolean).join(', '):'no alerts'}</span>${top?`<span class="top">${esc(top.title)}</span>`:''}</div>${x.base?badge(x.base,'sm'):''}${IC.chev}</button>`});
   empty=MONS().length?'No locations match your search':'No locations monitored yet. Use Manage to add cities, crew hotels or countries.'}
  else if(tab==='ac'){let r=AC.map(a=>({a,e:expo('ac',a.tail,t)})).filter(x=>hit([x.a.tail,x.a.type,acLine(x.a,t)].join(' ')));
   r.sort(so==='az'?(x,y)=>x.a.tail.localeCompare(y.a.tail):(x,y)=>y.e.s-x.e.s||x.a.tail.localeCompare(y.a.tail));rows=r.map(x=>acRow(x.a,t));empty='No aircraft match your search'}
@@ -2693,40 +2753,63 @@ function ovList(tab){const t=S.t;const q=(OVQ[tab]||'').trim().toLowerCase();con
    return`<button class="row" data-nav="ac:${a.tail}">${m>0?badge(m,'sm'):'<span class="pill p-ok">Clear</span>'}<div class="m"><b>${L.f} → ${L.t} <span class="tl">${a.tail}</span></b><span>${st}${dayStr(L.dep)} · ${hhmm(L.dep)}–${hhmm(L.arr)} UTC</span>${fl.length?`<span class="flg">${fl.map(([n,c])=>`<i style="color:${c};background:color-mix(in srgb,${c} 16%,transparent)">${n}</i>`).join('')}</span>`:''}</div>${IC.chev}</button>`});
   empty=allLegs().some(x=>x.L.arr>=t)?'No flights match your search':'No upcoming flights. Use Manage to add or import flights.'}
  return rows.length?`<div class="list">${rows.join('')}</div>`:`<div class="oempty">${empty}</div>`}
-function ovOps(tv){const tab=ovTab(tv);const t=S.t;
- const cnt={loc:MONS().length,ac:AC.length,crew:CREW.length,fl:allLegs().filter(x=>x.L.arr>=t).length};
- const nAct=MONS().map(locRisk).filter(x=>x.a).length;
- return`<div class="tabs otabs">${OVTABS.map(([k,n])=>`<button data-otab="${k}" class="${tab===k?'on':''}">${n}<i${k==='loc'&&nAct?' class="hot"':''}>${cnt[k]}</i></button>`).join('')}</div>
- <div class="omg"><span>Sorted by</span><select id="ov_sort" aria-label="Sort">${OVSORT[tab].map(([k,n])=>`<option value="${k}"${(OVS[tab]||'risk')===k?' selected':''}>${n}</option>`).join('')}</select><button class="mng" data-x="set:${OVMNG[tab]}">${OVMN[tab]}${IC.chev}</button></div><div class="otool"><label class="oq">${svgI('<path d="M10.5 4a6.5 6.5 0 015.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1110.5 4zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>')}<input id="ov_q" type="search" placeholder="Search ${OVTABS.find(x=>x[0]===tab)[1].toLowerCase()}" value="${esc(OVQ[tab]||'')}" autocomplete="off"></label></div>
- <div id="ovlist">${ovList(tab)}</div>`}
 function ovSits(){const t=S.t;const list=[...SITS].sort((a,b)=>b.peak.v-a.peak.v);let h='';
  for(const s of list){const v=sitScore(s,t);const tr=sitScore(s,Math.min(72,t+12))-v;const trend=tr>.3?['Rising','p-act']:tr<-.3?['Easing','p-ok']:['Stable',''];const arrow=tr>.3?'↗':tr<-.3?'↘':'→';
   h+=`<button class="scard" data-nav="sit:${s.id}"><div class="hd">${dotRing(v)}<div style="flex:1"><h3>${esc(s.title)}</h3><div class="rg">${esc(s.cats[0])} · ${esc(s.region)}</div></div><div class="num"><b style="color:${col(v)}">${f1(v)}</b><span>${arrow} peak ${f1(s.peak.v)}</span></div></div>${meter(v,s.peak.v)}<div class="meta"><span class="pill ${trend[1]}">${trend[0]}</span><span class="pill">${s.events.length} events</span><span class="pill">${SITEXP[s.id].length} assets</span><span class="pill">${Math.round(s.lik.p*100)}% ${wep(s.lik.p).toLowerCase()}</span></div></button>`}
  h+=`<div class="sec">Watching, not linked<em>${WATCH.length}</em></div><div class="list">${WATCH.map(w=>`<div class="watchrow"><span class="dot" style="background:rgba(255,255,255,.3);margin-top:6px"></span><div><b>${esc(w.title)}</b><span>${esc(w.why)} · ${ago(w.t)}</span></div></div>`).join('')}</div>`;return h}
-vOverview=function(tv){const t=S.t;const sc=SITS.map(s=>({s,v:sitScore(s,t)})).sort((a,b)=>b.v-a.v);const mx=sc[0].v;
- let ex=0;for(const a of AC)if(expo('ac',a.tail,t).s>=5)ex++;for(const c of CREW)if(expo('crew',c.id,t).s>=5)ex++;
- const hi=sc.filter(x=>x.v>=6);const al=ALL_AL();const la=al.filter(x=>x.sev==='act').length,lw=al.filter(x=>x.sev==='watch').length;
- const od=CREW.filter(c=>c.chkH>12).length;
- let h=`<div class="card ovtop"><div class="stat">${badge(mx)}<div><h3>${bandWord(mx)} overall${t>=.5?' at +'+Math.round(t)+'h':''}</h3><p>Highest RiskScore across ${SITS.length} situations</p></div></div>
- <div class="ovhi">${(hi.length?hi:sc.slice(0,1)).map(({s,v})=>`<button class="ovsit" data-nav="sit:${s.id}">${dotRing(v)}<span class="m"><b>${esc(s.short)}</b><span>${esc(s.region)}</span></span><b class="v" style="color:${col(v)}">${f1(v)}</b>${IC.chev}</button>`).join('')}${hi.length?'':'<p class="small m2">No situation is high or severe. The highest is shown above.</p>'}</div>
- <div class="ovk"><button data-nav="exp"><b style="color:${ex?'var(--watch)':'inherit'}">${ex}</b><span>assets at watch or act</span></button><button data-osj="ops:loc"><b style="color:${la?'var(--act)':lw?'var(--watch)':'inherit'}">${la+lw}</b><span>location alerts</span></button><button data-osj="duty"><b style="color:${od?'var(--watch)':'inherit'}">${od}</b><span>check-ins overdue</span></button></div></div>`;
- h+=osec('sit','Situations',SITS.length,`${hi.length?hi.length+' high or severe · ':''}by 72h peak`,ovSits);
- h+=osec('ops','Operations',null,'',()=>ovOps(tv));
- h+=osec('duty','Duty of care',null,od?`${od} overdue`:'all checked in',dutyCard);
- h+=osec('cty','Countries',PRES.length,'where you operate',()=>vCtyList(t));
- h+=osec('geo','Outlook',GEO.length,'',vGeoList);
- h+=osec('scr','Screening',null,`${FUNNEL.signals.toLocaleString('en-GB')} signals`,()=>`<div class="funnel"><div><b>${FUNNEL.signals.toLocaleString('en-GB')}</b><span>signals</span></div><div><b>${FUNNEL.events}</b><span>events</span></div><div><b>${FUNNEL.sits}</b><span>situations</span></div></div><p class="cap">Screened in the ${FUNNEL.window}. Events that belong together are clustered into one situation, so you see six things to manage, not forty-six.</p>`);
- return h};
-function ovJump(sec,tab){osecSet(sec,true);if(tab)S.stack[0].tab=tab;if(S.stack.length>1){S.stack=[S.stack[0]];renderPanel('back');onSelChange(false)}else renderPanel(false);
- requestAnimationFrame(()=>{const el=document.getElementById('os_'+sec);if(el)PB.scrollTop=el.offsetTop-8})}
-PB.addEventListener('click',e=>{const s=e.target.closest('[data-osec]');if(s){e.stopPropagation();const k=s.dataset.osec;osecSet(k,!osecOpen(k));renderPanel(false);return}
- const j=e.target.closest('[data-osj]');if(j){e.stopPropagation();const[k,tb]=j.dataset.osj.split(':');ovJump(k,tb)}},true);
+function flRow(a,L,m){const t=S.t;const fl=legFlags(a,L);return`<button class="row" data-nav="ac:${a.tail}">${m>0?badge(m,'sm'):'<span class="pill p-ok">Clear</span>'}<div class="m"><b>${L.f} → ${L.t} <span class="tl">${a.tail}</span></b><span>${L.dep<=t?'Airborne · ':''}${dayStr(L.dep)} · ${hhmm(L.dep)}–${hhmm(L.arr)} UTC</span>${fl.length?`<span class="flg">${fl.map(([n,c])=>`<i style="color:${c};background:color-mix(in srgb,${c} 16%,transparent)">${n}</i>`).join('')}</span>`:''}</div>${IC.chev}</button>`}
+function attItems(){const t=S.t;const it=[];
+ SITS.forEach(s=>{const v=sitScore(s,t);const st=stOf(v);if(st!=='ok')it.push({k:'sit',st,v,s})});
+ allLegs().forEach(({a,L})=>{if(L.arr<t||L.dep>t+24)return;const m=legMax(a,L);const st=stOf(m);if(st!=='ok')it.push({k:'fl',st,v:m,a,L})});
+ ALL_AL().forEach(x=>{if(x.sev!=='info')it.push({k:'loc',st:x.sev,v:x.sev==='act'?7:5,x})});
+ CREW.filter(c=>c.chkH>12).forEach(c=>it.push({k:'chk',st:'watch',v:5,c}));return it}
+function expoCounts(){const t=S.t;let now=0;for(const a of AC)if(expo('ac',a.tail,t).s>=5)now++;for(const c of CREW)if(expo('crew',c.id,t).s>=5)now++;
+ let h72=0;const h0=Math.round(t);for(const k of['ac','crew'])for(const id in SER[k])if(SER[k][id].slice(h0).some(e=>e.s>=5))h72++;return{now,h72}}
+const topSit=()=>{const t=S.t;return SITS.map(s=>({s,v:sitScore(s,t)})).sort((a,b)=>b.v-a.v)[0]};
+const SVCOL={act:STC.act,watch:STC.watch};
+function bGroup(title,tab,rows,none){return`<div class="bgh"><b>${title}</b><em>${rows.length}</em>${tab?`<button data-sb="${tab}">All ${IC.chev}</button>`:''}</div>${rows.length?`<div class="list">${rows.join('')}</div>`:`<div class="bnone">${none}</div>`}`}
+function vBrief(){const t=S.t;const T=topSit();const it=attItems();const ec=expoCounts();
+ const sits=it.filter(x=>x.k==='sit').sort((a,b)=>b.v-a.v),fls=it.filter(x=>x.k==='fl').sort((a,b)=>b.v-a.v||a.L.dep-b.L.dep),locs=it.filter(x=>x.k==='loc').sort((a,b)=>b.v-a.v),chk=it.filter(x=>x.k==='chk');
+ let h=`<div class="card bsum"><div class="stat">${badge(T.v)}<div><h3>${bandWord(T.v)} overall${t>=.5?' at +'+Math.round(t)+'h':''}</h3><p>Driven by <button class="lnk" data-nav="sit:${T.s.id}">${esc(T.s.short)}</button>, peak ${f1(T.s.peak.v)} ${plus(T.s.peak.h).toLowerCase()}.</p></div></div>
+ <button class="bexp" data-nav="exp"><b>${ec.now}</b><span>aircraft and crew exposed now, <b>${ec.h72}</b> by +72h</span>${IC.chev}</button></div>`;
+ h+=bGroup('Situations at watch or act','sit',sits.map(({s,v})=>`<button class="row" data-nav="sit:${s.id}">${badge(v,'sm')}<div class="m"><b>${esc(s.short)}</b><span>${esc(s.region)} · ${SITEXP[s.id].length} of your assets</span></div>${IC.chev}</button>`),'No situation at watch or act');
+ h+=bGroup('Flights at risk, next 24 hours','fl',fls.map(x=>flRow(x.a,x.L,x.v)),'All flights in the next 24 hours are clear');
+ h+=bGroup('Alerts at monitored locations','loc',locs.slice(0,8).map(({x})=>{const L=monLoc(x.m);return`<button class="row" data-nav="${x.nav}"><span class="sv" style="background:${SVCOL[x.sev]}"></span><div class="m"><b>${esc(x.title)}</b><span>${esc(L?L.label:'')} · ${esc(x.src)}</span></div>${IC.chev}</button>`}),'No alerts at monitored locations');
+ h+=bGroup('Crew check-ins overdue','duty',chk.map(({c})=>`<button class="row" data-nav="crew:${c.id}"><span class="ic" style="color:var(--watch)">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}</b><span>${c.role}${c.tail?' · '+c.tail:' · standby'} · last check-in ${ago(-c.chkH)}</span></div>${IC.chev}</button>`),'All crew checked in within 12 hours');
+ return h}
+function listTool(tab){return`<div class="otool"><label class="oq">${findIcon}<input id="ov_q" type="search" placeholder="Filter ${OVN[tab].toLowerCase()}" value="${esc(OVQ[tab]||'')}" autocomplete="off"></label><select id="ov_sort" aria-label="Sort">${OVSORT[tab].map(([k,n])=>`<option value="${k}"${(OVS[tab]||'risk')===k?' selected':''}>${n}</option>`).join('')}</select></div>`}
+vOverview=function(tv){const tab=ovTab(tv);const t=S.t;
+ if(tab==='brief')return vBrief();
+ if(tab==='sit')return ovSits()+`<p class="cap">${FUNNEL.signals.toLocaleString('en-GB')} signals screened in the ${FUNNEL.window}, clustered into ${FUNNEL.events} events and ${FUNNEL.sits} situations. Sorted by 72-hour peak.</p>`;
+ if(tab==='duty')return dutyCard();if(tab==='cty')return vCtyList(t);if(tab==='geo')return vGeoList();
+ let h=listTool(tab);if(tab==='loc')h=`<button class="addloc${LOCADD?' on':''}" data-locadd>${LOCADD?'Close search':'+ Add a place or hotel'}</button>${LOCADD?findHtml('lp'):''}`+h;
+ return h+`<div id="ovlist">${ovList(tab)}</div>`};
+{const _pp=panelParts;panelParts=function(stack,anim){const r=_pp(stack,anim);const tab=ovTab(stack[0]);
+ if(stack.length===1)r.head=`<div class="ttl">${OVN[tab]}</div>${OVMNG[tab]?`<button class="btn sm gh" data-x="set:${OVMNG[tab]}">Manage</button>`:''}`;
+ else if(stack.length===2)r.head=r.head.replace(/Overview<\/button>/,OVN[tab]+'</button>');return r}}
+PH.addEventListener('click',onX,true);
 PB.addEventListener('input',e=>{if(e.target.id!=='ov_q')return;const tab=ovTab(S.stack[0]);OVQ[tab]=e.target.value;const L=$('#ovlist');if(L)L.innerHTML=ovList(tab)});
 PB.addEventListener('change',e=>{if(e.target.id!=='ov_sort')return;const tab=ovTab(S.stack[0]);OVS[tab]=e.target.value;const L=$('#ovlist');if(L)L.innerHTML=ovList(tab)});
-/* top bar counters open the matching section */
-$('#top').addEventListener('click',e=>{const b=e.target.closest('[data-kpi]');if(!b)return;const k=b.dataset.kpi;if(k==='exp')return;e.stopPropagation();closeModal();
- if(k==='sit')ovJump('sit');else ovJump('ops',k==='fleet'?'ac':'crew')},true);
+PB.addEventListener('click',e=>{if(e.target.closest('[data-locadd]')){e.stopPropagation();LOCADD=!LOCADD;renderPanel(false);if(LOCADD)setTimeout(()=>{const i=$('#lp_fq');if(i)i.focus()},30)}},true);
 
+/* ---------- top bar and status bar ---------- */
+function showTab(k){closeModal();if(k==='exp'){S.stack=[S.stack[0],{v:'exp'}];renderPanel('in');renderMap();drawSbar();return}
+ S.stack=[{v:'ov',tab:k}];PB.scrollTop=0;renderPanel('back');onSelChange(false);drawSbar()}
+function drawTop2(){const t=S.t;const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;
+ $('#kpis').innerHTML=`<button class="tsc" data-tb="risk" title="Open the situation that drives the overall score">${badge(T.v)}<span><b>${bandWord(T.v)} overall</b><i>Driven by ${esc(T.s.short)}</i></span></button>
+ <button class="tat" data-tb="brief" title="Open the briefing"><span class="n a">${na}</span><span class="w"><b>act</b></span><span class="n w">${nw}</span><span class="w"><b>watch</b></span><i>needs attention</i></button>
+ <span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast +'+Math.round(t)+'h':'Live picture'}</span>`;drawSbar()}
+function drawSbar(){const el=$('#sbar');if(!el)return;const t=S.t;const tab=S.stack.length>1&&cur().v==='exp'?'exp':ovTab(S.stack[0]);
+ const air=AC.filter(a=>acAt(a,t).air).length,fly=CREW.filter(c=>crewAt(c,t).air).length,rising=SITS.filter(s=>sitScore(s,Math.min(72,t+12))>sitScore(s,t)+.3).length;
+ const it=attItems();const flr=it.filter(x=>x.k==='fl').length;const nfl=allLegs().filter(x=>x.L.arr>=t&&x.L.dep<=t+24).length;
+ const la=ALL_AL().filter(x=>x.sev!=='info').length;const od=CREW.filter(c=>c.chkH>12).length;const ec=expoCounts();
+ const I=[['brief','Briefing','',''],['sit','Situations',SITS.length,`${rising} rising`],['fl','Flights',nfl,`next 24h · ${flr} at risk`,flr?'w':''],['ac','Aircraft',`${air}<small>/${AC.length}</small>`,'airborne'],['crew','Crew',`${fly}<small>/${CREW.length}</small>`,'flying'],['exp','Exposed',ec.now,`${ec.h72} by +72h`,ec.now?'w':''],['loc','Locations',MONS().length,`${la} alert${la===1?'':'s'}`,la?'w':''],['duty','Duty of care',od,'overdue',od?'w':''],['cty','Countries',PRES.length,''],['geo','Outlook',GEO.length,'']];
+ el.innerHTML=I.map(([k,n,v,s,c])=>`<button data-sb="${k}" class="${tab===k?'on':''}"><span class="l">${n}</span>${v!==''?`<b class="${c||''}">${v}</b>`:''}${s?`<i>${s}</i>`:''}</button>`).join('')}
+{const _dt=drawTop;drawTop=function(){_dt();drawTop2()}}
+{const _rp=renderPanel;renderPanel=function(a){_rp(a);drawSbar()}}
+$('#top').addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;e.stopPropagation();if(b.dataset.tb==='risk')openSit(topSit().s.id);else showTab('brief')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(!b)return;e.stopPropagation();showTab(b.dataset.sb)},true);
+S.stack[0].tab='brief';
 /* right pane: closed without a selection, collapsible by the bar, reopens on a new selection */
 let DCOL=false,DKEY='',DST=null;
 const selKey=()=>{if(S.stack.length<2)return'';const v=S.stack[S.stack.length-1];return[v.v,v.id,v.sid,v.eid,v.gid].join(':')};
