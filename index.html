@@ -663,6 +663,7 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 @media (max-width:1060px){.set .snav{width:176px}.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #map.bmon .zglow{display:none}#map.bmon .zone:not(.now){fill-opacity:.05}
 #app.wide{--pw:360px}
+.monh .mt{display:block;font-size:16px;font-weight:650;color:var(--ink);line-height:1.25}.monh .ms{display:block;font-size:13.5px;color:var(--ink3);margin-top:2px}
 </style>
 </head>
 <body>
@@ -2299,7 +2300,7 @@ function monCard(){const ms=MONS();if(!ms.length)return`<div class="card"><div c
  const al=ALL_AL().filter(a=>a.sev!=='info');const na=al.filter(a=>a.sev==='act').length;
  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Monitored locations · ${ms.length}</span>${al.length?`<span class="pill ${na?'p-act':'p-watch'}">${al.length} alert${al.length===1?'':'s'}</span>`:'<span class="pill p-ok">No alerts</span>'}</div>
  <div style="margin:6px -12px -4px">${al.slice(0,3).map(alRow).join('')}</div><button class="btn2" data-nav="mon">All monitored locations</button></div>`}
-function monHead(m,n){const L=monLoc(m);return`<button class="monh" data-nav="mon:${m.id}"><span class="ic">${m.kind==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):m.kind==='hotel'?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}</span><span class="m" style="flex:1"><b style="display:block;font-weight:650">${esc(L?L.label:m.ref)}</b><span style="font-size:13.5px;color:var(--ink3)">${MONK[m.kind]}${m.kind==='city'&&L?' · '+L.r+' km':''}${n!=null?' · '+n:''}</span></span>${IC.chev}</button>`}
+function monHead(m,n){const L=monLoc(m);return`<button class="monh" data-nav="mon:${m.id}"><span class="ic">${m.kind==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):m.kind==='hotel'?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}</span><span style="flex:1"><span class="mt">${esc(L?L.label:m.ref)}</span><span class="ms">${MONK[m.kind]}${m.kind==='city'&&L?' · '+L.r+' km':''}${n!=null?' · '+n:''}</span></span>${IC.chev}</button>`}
 function vMon(tv){if(tv.id){const m=MONS().find(x=>x.id===tv.id);if(!m)return'<div class="card"><p class="m2">No longer monitored.</p></div>';const L=monLoc(m);const al=alertsFor(m);
   return`<div class="pills"><span class="pill cy">Monitored</span><span class="pill">${MONK[m.kind]}</span>${L&&L.cc&&CBY[L.cc]&&m.kind!=='country'?`<span class="pill">${esc(CBY[L.cc].name)}</span>`:''}</div><h2 class="t">${esc(L?L.label:'')}</h2><p class="sub">${al.length?`${al.filter(a=>a.sev==='act').length} act · ${al.filter(a=>a.sev==='watch').length} watch · ${al.filter(a=>a.sev==='info').length} for information`:'No alerts in the next 72 hours'}</p>
   <div class="list">${al.map(alRow).join('')||'<div class="watchrow"><span>Nothing on this location from situations, official advice, EASA, FAA, GNSS or own advisories.</span></div>'}</div>
