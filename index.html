@@ -743,6 +743,33 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 .frow .ty{flex:none;font-size:12px;font-weight:700;color:var(--ink2);padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
 .set .find{max-width:640px}
 .fbar{display:flex;gap:6px;align-items:center}.fbar .fgo{height:38px;flex:none}
+/* v3.3 */
+#platBtn{width:44px;padding:0;justify-content:center}
+#panel{grid-row:2/4;grid-column:1}
+#sbar{grid-row:2;grid-column:2/-1}
+#mapwrap{grid-row:3;grid-column:2}
+#app.wide #dpane{grid-row:3;grid-column:3}
+.kpis{justify-content:flex-end;padding-left:12px}
+.tat{padding:0 4px;gap:2px}
+.tat button{display:flex;align-items:center;gap:7px;height:40px;padding:0 10px;border-radius:9px}
+.tat button:hover{background:rgba(255,255,255,.08)}
+.tat button b{font-size:14px;font-weight:650;color:var(--ink2)}
+#pnav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px 6px;border-bottom:1px solid var(--line);flex:none}
+#pnav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 7px;border-radius:10px;color:var(--ink3);font-size:12.5px;font-weight:650}
+#pnav button svg{width:22px;height:22px}
+#pnav button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+#pnav button.on{background:rgba(92,216,247,.13);color:var(--cyan)}
+.mngb{margin-left:auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(92,216,247,.5);background:rgba(92,216,247,.1);color:var(--cyan);font-size:14px;font-weight:700;white-space:nowrap}
+.mngb:hover{background:rgba(92,216,247,.2)}
+.mngb svg{width:16px;height:16px}
+.bnote{margin:10px 2px 0}
+.bsev{display:flex;align-items:center;gap:8px;margin:22px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.bsev .dot{width:10px;height:10px;border-radius:5px}
+.bsev.act .dot{background:var(--act)}.bsev.watch .dot{background:var(--watch)}
+.bsev b{font-size:16px;font-weight:750}
+.bsev em{font-style:normal;margin-left:auto;font:800 16px/1 var(--disp)}
+.bsev.act em{color:var(--act)}.bsev.watch em{color:var(--watch)}
+.bsev+.bgh{margin-top:12px}
 </style>
 </head>
 <body>
@@ -755,6 +782,7 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
  </header>
  <nav id="sbar"></nav>
  <aside id="panel">
+  <nav id="pnav"></nav>
   <div id="phead"></div>
   <div id="pbody"></div>
  </aside>
@@ -2054,7 +2082,7 @@ async function prepOffline(btn){if(OFF_BUSY)return;const msg=$('#offMsg'),bar=$(
   msg.textContent=`${offState()} ${OFF_FILES.length} files, ${(bytes/1048576).toFixed(1)} MB of app and data.${mb}`;drawOffChip();toast('Ready for offline demo')}
  catch(e){lab.textContent='Prepare for offline demo';msg.textContent='Download interrupted. Check the connection and try again.'}
  OFF_BUSY=false}
-function drawOffChip(){const on=!!store.get('offlineAt',null);$('#platBtn').innerHTML=`${IC.gear}<span>Settings</span>${on?'<i class="offdot" title="Offline ready"></i>':''}`}
+function drawOffChip(){const on=!!store.get('offlineAt',null);$('#platBtn').innerHTML=`${IC.gear}${on?'<i class="offdot" title="Offline ready"></i>':''}`}
 drawOffChip();
 addEventListener('offline',()=>toast('Offline: running from the stored copy'));addEventListener('online',()=>toast('Back online'));
 
@@ -2341,7 +2369,7 @@ function vAdv(tv){const a=ADVS.find(x=>x.id===tv.id);if(!a)return'<div class="ca
  ${a.text?`<div class="card" style="margin-top:10px"><p>${esc(a.text)}</p></div>`:''}
  <div class="sec">${esc(CLIENT.short)} flights affected<em>${fl.length}</em></div><div class="list">${fl.map(({ac,L,h})=>`<button class="row" data-nav="ac:${ac.tail}"><span class="ic">${svgI(IC.plane)}</span><div class="m"><b>${ac.tail} · ${L.f} → ${L.t}</b><span>${h.map(x=>x.dir).join(', ')} · ${dayStr(L.dep)} ${hhmm(L.dep)} UTC</span></div>${IC.chev}</button>`).join('')||'<div class="watchrow"><span>No flights in the area during the validity</span></div>'}</div>
  <div class="sec">Crew in the area now<em>${crew.length}</em></div><div class="list">${crew.map(c=>crewRow(c,S.t)).join('')||'<div class="watchrow"><span>None at this time</span></div>'}</div>
- ${mon.length?`<div class="sec">Monitored locations covered</div><div class="list">${mon.map(m=>`<button class="row" data-nav="mon:${m.id}"><span class="ic" style="color:var(--cyan)">${IC.eye}</span><div class="m"><b>${esc(monLoc(m).label)}</b><span>${MONK[m.kind]}</span></div>${IC.chev}</button>`).join('')}</div>`:''}
+ ${mon.length?`<div class="sec">Monitored places covered</div><div class="list">${mon.map(m=>`<button class="row" data-nav="mon:${m.id}"><span class="ic" style="color:var(--cyan)">${IC.eye}</span><div class="m"><b>${esc(monLoc(m).label)}</b><span>${MONK[m.kind]}</span></div>${IC.chev}</button>`).join('')}</div>`:''}
  <div class="btns"><button class="btn" data-x="editadv:${a.id}">Edit advisory</button>${crew.length?`<button class="btn pri" data-x="advsend:${a.id}">${IC.bell} Send to ${crew.length} crew via Aware</button>`:''}</div>
  <p class="cap">Own advisories are written by ${esc(CLIENT.short)}'s security team. They feed the route checks, the monitored locations and the map, next to Manukai's own assessments.</p>`}
 
@@ -2376,24 +2404,24 @@ function alertsFor(m){const L=monLoc(m);if(!L)return[];const out=[];const add=(s
 const ALL_AL=()=>MONS().flatMap(alertsFor);
 const SVC={act:'var(--act)',watch:'var(--watch)',info:'rgba(255,255,255,.35)'};
 const alRow=x=>`<button class="al" data-nav="${x.nav}"><span class="sv" style="background:${SVC[x.sev]}"></span><span class="m"><b>${esc(x.title)}</b><span>${esc(x.why)}</span></span><span class="src">${esc(x.src)}</span></button>`;
-function monCard(){const ms=MONS();if(!ms.length)return`<div class="card"><div class="eyebrow">Monitored locations</div><p class="small m2" style="margin-top:8px">No locations monitored. Add cities, crew hotels or countries under Settings.</p><button class="btn2" data-x="set:monitor">Add a location</button></div>`;
+function monCard(){const ms=MONS();if(!ms.length)return`<div class="card"><div class="eyebrow">Monitored places</div><p class="small m2" style="margin-top:8px">No locations monitored. Add cities, crew hotels or countries under Settings.</p><button class="btn2" data-x="set:monitor">Add a location</button></div>`;
  const al=ALL_AL().filter(a=>a.sev!=='info');const na=al.filter(a=>a.sev==='act').length;
- return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Monitored locations · ${ms.length}</span>${al.length?`<span class="pill ${na?'p-act':'p-watch'}">${al.length} alert${al.length===1?'':'s'}</span>`:'<span class="pill p-ok">No alerts</span>'}</div>
+ return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Monitored places · ${ms.length}</span>${al.length?`<span class="pill ${na?'p-act':'p-watch'}">${al.length} alert${al.length===1?'':'s'}</span>`:'<span class="pill p-ok">No alerts</span>'}</div>
  <div style="margin:6px -12px -4px">${al.slice(0,3).map(alRow).join('')}</div><button class="btn2" data-nav="mon">All monitored locations</button></div>`}
 function monHead(m,n){const L=monLoc(m);return`<button class="monh" data-nav="mon:${m.id}"><span class="ic">${m.kind==='country'?svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>'):m.kind==='hotel'?svgI('<path d="M3 20V6h2v8h14a2 2 0 012 2v4h-2v-2H5v2zm4-8a2 2 0 110-4 2 2 0 010 4zm4 0V9h6a2 2 0 012 2v1z"/>'):IC.eye}</span><span style="flex:1"><span class="mt">${esc(L?L.label:m.ref)}</span><span class="ms">${MONK[m.kind]}${m.kind==='city'&&L?' · '+L.r+' km':''}${n!=null?' · '+n:''}</span></span>${IC.chev}</button>`}
 function vMon(tv){if(tv.id){const m=MONS().find(x=>x.id===tv.id);if(!m)return'<div class="card"><p class="m2">No longer monitored.</p></div>';const L=monLoc(m);const al=alertsFor(m);
   return`<div class="pills"><span class="pill cy">Monitored</span><span class="pill">${MONK[m.kind]}</span>${L&&L.cc&&CBY[L.cc]&&m.kind!=='country'?`<span class="pill">${esc(CBY[L.cc].name)}</span>`:''}</div><h2 class="t">${esc(L?L.label:'')}</h2><p class="sub">${al.length?`${al.filter(a=>a.sev==='act').length} act · ${al.filter(a=>a.sev==='watch').length} watch · ${al.filter(a=>a.sev==='info').length} for information`:'No alerts in the next 72 hours'}</p>
   <div class="list">${al.map(alRow).join('')||'<div class="watchrow"><span>Nothing on this location from situations, official advice, EASA, FAA, GNSS or own advisories.</span></div>'}</div>
   ${L&&L.city?`<div class="sec">Profile</div><div class="list"><button class="row" data-nav="city:${L.city}">${badge(CITYBY[L.city].score,'sm')}<div class="m"><b>${esc(CITYBY[L.city].city)}</b><span>City and airport profile</span></div>${IC.chev}</button></div>`:''}${L?ctyRow(L.cc,'Country'):''}
-  <div class="btns"><button class="btn gh" data-x="unmon:${m.id}">Stop monitoring</button><button class="btn gh" data-x="set:monitor">Manage locations</button></div>
+  <div class="btns"><button class="btn gh" data-x="unmon:${m.id}">Stop monitoring</button><button class="btn gh" data-x="set:monitor">Manage places</button></div>
   <p class="cap">Alerts combine Manukai situations, crew reports, official travel advice, EASA conflict zones, FAA restrictions, GNSS interference and your own advisories, for the next 72 hours.</p>`}
  const ms=MONS();const all=ALL_AL();
- return`<h2 class="t">Monitored locations</h2><p class="sub">${ms.length} locations · ${all.filter(a=>a.sev==='act').length} act · ${all.filter(a=>a.sev==='watch').length} watch</p>
+ return`<h2 class="t">Monitored places</h2><p class="sub">${ms.length} locations · ${all.filter(a=>a.sev==='act').length} act · ${all.filter(a=>a.sev==='watch').length} watch</p>
  ${['city','hotel','country'].map(k=>{const g=ms.filter(m=>m.kind===k);if(!g.length)return'';return`<div class="sec">${MONK[k]==='City'?'Cities':MONK[k]==='Country'?'Countries':'Crew hotels'}<em>${g.length}</em></div>${g.map(m=>{const al=alertsFor(m);const top=al.filter(a=>a.sev!=='info');return`<div class="list grp">${monHead(m,al.length?al.length+' alert'+(al.length===1?'':'s'):'no alerts')}${top.slice(0,3).map(alRow).join('')}</div>`}).join('')}`}).join('')}
  <div class="btns"><button class="btn pri" data-x="set:monitor">Add or remove locations</button></div>`}
 function isMon(kind,ref){return MONS().find(m=>kind==='hotel'?m.kind==='hotel'&&m.ap===ref&&!m.lat:m.kind===kind&&m.ref===ref)}
 function monBtn(kind,ref,label){const on=isMon(kind,ref);return`<div class="monbar"><button class="chip${on?' on':''}" data-x="mon:${kind}:${ref}">${IC.eye}${on?'Monitored':label}</button></div>`}
-function toggleMon(kind,ref){const m=isMon(kind,ref);if(m)OPS.watch.splice(OPS.watch.indexOf(m),1);else OPS.watch.push(kind==='hotel'?{id:uid('M'),kind,ap:ref,name:'Crew hotel, '+AP[ref][1]}:{id:uid('M'),kind,ref,r:30});saveOps();toast(m?'No longer monitored':'Monitoring on: alerts appear under Operations, Locations');refreshAll()}
+function toggleMon(kind,ref){const m=isMon(kind,ref);if(m)OPS.watch.splice(OPS.watch.indexOf(m),1);else OPS.watch.push(kind==='hotel'?{id:uid('M'),kind,ap:ref,name:'Crew hotel, '+AP[ref][1]}:{id:uid('M'),kind,ref,r:30});saveOps();toast(m?'No longer monitored':'Monitoring on: alerts appear under Places');refreshAll()}
 
 /* wrap existing views with monitoring and crew contact details */
 {const _vCity=vCity;vCity=tv=>monBtn('city','C:'+tv.id,'Monitor this city')+_vCity(tv);
@@ -2427,7 +2455,7 @@ $('#monBtn').addEventListener('click',()=>{closeModal();S.stack=[S.stack[0],{v:'
 const _drawTop=drawTop;drawTop=function(){_drawTop();drawMonBtn()};
 
 /* ---------- map: own advisories and monitored locations ---------- */
-LAYN.adv='Own advisories';LAYN.mon='Monitored locations';
+LAYN.adv='Own advisories';LAYN.mon='Monitored places';
 let lastAZ='';function paintAdvz(){const sel=selection();const key=S.layers.adv+'|'+S.layers.mon+'|'+Math.round(S.t)+'|'+(sel.adv||'')+'|'+ADVS.map(a=>a.id+a.cc+a.scope+a.sev+a.from+a.to).join()+'|'+MONS().map(m=>m.kind+m.ref).join();if(key===lastAZ)return;lastAZ=key;let h='';
  if(S.layers.mon)MONS().forEach(m=>{if(m.kind==='country'&&CGEO[m.ref])h+=`<path class="monc" d="${CGEO[m.ref]}"/>`});
  if(S.layers.adv)ADVS.forEach(a=>{if(a.scope!=='country'||!CGEO[a.cc])return;if(!advLive(a)&&sel.adv!==a.id)return;const c=SEVC[a.sev];h+=`<path class="advz" data-k="adv" data-id="${a.id}" d="${CGEO[a.cc]}" fill="${c}" stroke="${c}"${advOn(a,S.t)?'':' style="fill-opacity:.04"'}/>`});
@@ -2476,7 +2504,7 @@ addEventListener('resize',()=>{if(BM.map)BM.map.resize()});
    Settings
    ===================================================================== */
 let SEC='profile',SED=null;/* SED: open editor {kind,id} */
-const SECS=[['g','Operator'],['profile','Operator profile'],['fleet','Fleet'],['crew','Crew'],['flights','Flight schedule'],['g','Monitoring'],['monitor','Monitored locations'],['adv','Own advisories'],['g','App'],['display','Display'],['demo','Demo and offline'],['g','Platform'],['investor','Investor view'],['government','How it works'],['partner','Threat Intelligence API']];
+const SECS=[['g','Operator'],['profile','Operator profile'],['fleet','Fleet'],['crew','Crew'],['flights','Flight schedule'],['g','Monitoring'],['monitor','Monitored places'],['adv','Own advisories'],['g','App'],['display','Display'],['demo','Demo and offline'],['g','Platform'],['investor','Investor view'],['government','How it works'],['partner','Threat Intelligence API']];
 function openSettings(sec){if(sec)SEC=sec;SED=null;closeLayers();const m=$('#modal');
  m.innerHTML=`<div class="mbox set"><nav class="snav" id="snav"></nav><div class="smain"><div class="mhead"><h2 id="stitle"></h2><button class="mclose" data-close aria-label="Close">${IC.x}</button></div><div class="mbody" id="sbody"></div></div></div>`;m.classList.add('on');drawSettings()}
 function secCount(k){return k==='fleet'?AC.length:k==='crew'?CREW.length:k==='flights'?AC.reduce((n,a)=>n+a.legs.length,0):k==='monitor'?MONS().length:k==='adv'?ADVS.length:''}
@@ -2729,9 +2757,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fgo]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd]');if(!b)return;e.stopPropagation();addFound(+b.dataset.fadd,!!b.closest('#modal'))},true);
 
 /* ---------- lists ---------- */
-const OVN={brief:'Briefing',sit:'Situations',fl:'Flights',ac:'Aircraft',crew:'Crew',loc:'Locations',duty:'Duty of care',cty:'Countries',geo:'Outlook'};
+const OVN={brief:'SitRep',sit:'Situations',fl:'Flights',ac:'Aircraft',crew:'Crew',loc:'Places',duty:'Duty of care',cty:'Countries',geo:'Outlook'};
 const OVSORT={loc:[['risk','Risk ↓'],['az','A to Z']],ac:[['risk','Risk ↓'],['az','A to Z']],crew:[['risk','Risk ↓'],['az','A to Z']],fl:[['risk','Risk ↓'],['dep','Departure'],['az','Aircraft A to Z']]};
 const OVMNG={loc:'monitor',ac:'fleet',crew:'crew',fl:'flights'};
+const OVMNL={loc:'Manage places',ac:'Manage fleet',crew:'Manage crew',fl:'Manage flights'};
 const OVQ={},OVS={};let LOCADD=false;
 const ovTab=tv=>tv.tab in OVN?tv.tab:tv.tab==='fleet'?'ac':'brief';
 function locRisk(m){const L=monLoc(m);const al=alertsFor(m);const a=al.filter(x=>x.sev==='act').length,w=al.filter(x=>x.sev==='watch').length;
@@ -2761,21 +2790,28 @@ function flRow(a,L,m){const t=S.t;const fl=legFlags(a,L);return`<button class="r
 function attItems(){const t=S.t;const it=[];
  SITS.forEach(s=>{const v=sitScore(s,t);const st=stOf(v);if(st!=='ok')it.push({k:'sit',st,v,s})});
  allLegs().forEach(({a,L})=>{if(L.arr<t||L.dep>t+24)return;const m=legMax(a,L);const st=stOf(m);if(st!=='ok')it.push({k:'fl',st,v:m,a,L})});
- ALL_AL().forEach(x=>{if(x.sev!=='info')it.push({k:'loc',st:x.sev,v:x.sev==='act'?7:5,x})});
+ const seen=new Set();ALL_AL().forEach(x=>{if(x.sev==='info')return;const key=x.title+'|'+x.nav;if(seen.has(key))return;seen.add(key);it.push({k:'loc',st:x.sev,v:x.sev==='act'?7:5,x})});
  CREW.filter(c=>c.chkH>12).forEach(c=>it.push({k:'chk',st:'watch',v:5,c}));return it}
 function expoCounts(){const t=S.t;let now=0;for(const a of AC)if(expo('ac',a.tail,t).s>=5)now++;for(const c of CREW)if(expo('crew',c.id,t).s>=5)now++;
  let h72=0;const h0=Math.round(t);for(const k of['ac','crew'])for(const id in SER[k])if(SER[k][id].slice(h0).some(e=>e.s>=5))h72++;return{now,h72}}
 const topSit=()=>{const t=S.t;return SITS.map(s=>({s,v:sitScore(s,t)})).sort((a,b)=>b.v-a.v)[0]};
 const SVCOL={act:STC.act,watch:STC.watch};
 function bGroup(title,tab,rows,none){return`<div class="bgh"><b>${title}</b><em>${rows.length}</em>${tab?`<button data-sb="${tab}">All ${IC.chev}</button>`:''}</div>${rows.length?`<div class="list">${rows.join('')}</div>`:`<div class="bnone">${none}</div>`}`}
+const BKN={sit:'Situations',fl:'Flights, next 24 hours',loc:'Places',chk:'Crew check-ins overdue'};
+function bRow(x){if(x.k==='sit')return`<button class="row" data-nav="sit:${x.s.id}">${badge(x.v,'sm')}<div class="m"><b>${esc(x.s.short)}</b><span>${esc(x.s.region)} · ${SITEXP[x.s.id].length} of your assets</span></div>${IC.chev}</button>`;
+ if(x.k==='fl')return flRow(x.a,x.L,x.v);
+ if(x.k==='loc'){const L=monLoc(x.x.m);return`<button class="row" data-nav="${x.x.nav}"><span class="sv" style="background:${SVCOL[x.st]}"></span><div class="m"><b>${esc(x.x.title)}</b><span>${esc(L?L.label:'')} · ${esc(x.x.src)}</span></div>${IC.chev}</button>`}
+ return`<button class="row" data-nav="crew:${x.c.id}"><span class="ic" style="color:var(--watch)">${svgI(IC.person)}</span><div class="m"><b>${esc(x.c.name)}</b><span>${x.c.role}${x.c.tail?' · '+x.c.tail:' · standby'} · last check-in ${ago(-x.c.chkH)}</span></div>${IC.chev}</button>`}
+function bSev(st,title,items,none){const tabOf={sit:'sit',fl:'fl',loc:'loc',chk:'duty'};
+ let h=`<div class="bsev ${st}" id="br_${st}"><span class="dot"></span><b>${title}</b><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
+ for(const k of['sit','fl','loc','chk']){const g=items.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||(a.L&&b.L?a.L.dep-b.L.dep:0));if(!g.length)continue;
+  h+=`<div class="bgh"><b>${BKN[k]}</b><em>${g.length}</em><button data-sb="${tabOf[k]}">All ${IC.chev}</button></div><div class="list">${g.map(bRow).join('')}</div>`}return h}
 function vBrief(){const t=S.t;const T=topSit();const it=attItems();const ec=expoCounts();
- const sits=it.filter(x=>x.k==='sit').sort((a,b)=>b.v-a.v),fls=it.filter(x=>x.k==='fl').sort((a,b)=>b.v-a.v||a.L.dep-b.L.dep),locs=it.filter(x=>x.k==='loc').sort((a,b)=>b.v-a.v),chk=it.filter(x=>x.k==='chk');
  let h=`<div class="card bsum"><div class="stat">${badge(T.v)}<div><h3>${bandWord(T.v)} overall${t>=.5?' at +'+Math.round(t)+'h':''}</h3><p>Driven by <button class="lnk" data-nav="sit:${T.s.id}">${esc(T.s.short)}</button>, peak ${f1(T.s.peak.v)} ${plus(T.s.peak.h).toLowerCase()}.</p></div></div>
- <button class="bexp" data-nav="exp"><b>${ec.now}</b><span>aircraft and crew exposed now, <b>${ec.h72}</b> by +72h</span>${IC.chev}</button></div>`;
- h+=bGroup('Situations at watch or act','sit',sits.map(({s,v})=>`<button class="row" data-nav="sit:${s.id}">${badge(v,'sm')}<div class="m"><b>${esc(s.short)}</b><span>${esc(s.region)} · ${SITEXP[s.id].length} of your assets</span></div>${IC.chev}</button>`),'No situation at watch or act');
- h+=bGroup('Flights at risk, next 24 hours','fl',fls.map(x=>flRow(x.a,x.L,x.v)),'All flights in the next 24 hours are clear');
- h+=bGroup('Alerts at monitored locations','loc',locs.slice(0,8).map(({x})=>{const L=monLoc(x.m);return`<button class="row" data-nav="${x.nav}"><span class="sv" style="background:${SVCOL[x.sev]}"></span><div class="m"><b>${esc(x.title)}</b><span>${esc(L?L.label:'')} · ${esc(x.src)}</span></div>${IC.chev}</button>`}),'No alerts at monitored locations');
- h+=bGroup('Crew check-ins overdue','duty',chk.map(({c})=>`<button class="row" data-nav="crew:${c.id}"><span class="ic" style="color:var(--watch)">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}</b><span>${c.role}${c.tail?' · '+c.tail:' · standby'} · last check-in ${ago(-c.chkH)}</span></div>${IC.chev}</button>`),'All crew checked in within 12 hours');
+ <button class="bexp" data-nav="exp"><b>${ec.now}</b><span>aircraft and crew exposed now, <b>${ec.h72}</b> by +72h</span>${IC.chev}</button>
+ <p class="small m2 bnote">Act: RiskScore 7 or higher, or an official no-fly or do-not-travel level. Watch: 5 to 7, or an alert to keep an eye on.</p></div>`;
+ h+=bSev('act','Act now',it.filter(x=>x.st==='act'),'Nothing at act level');
+ h+=bSev('watch','Watch',it.filter(x=>x.st==='watch'),'Nothing at watch level');
  return h}
 function listTool(tab){return`<div class="otool"><label class="oq">${findIcon}<input id="ov_q" type="search" placeholder="Filter ${OVN[tab].toLowerCase()}" value="${esc(OVQ[tab]||'')}" autocomplete="off"></label><select id="ov_sort" aria-label="Sort">${OVSORT[tab].map(([k,n])=>`<option value="${k}"${(OVS[tab]||'risk')===k?' selected':''}>${n}</option>`).join('')}</select></div>`}
 vOverview=function(tv){const tab=ovTab(tv);const t=S.t;
@@ -2785,7 +2821,7 @@ vOverview=function(tv){const tab=ovTab(tv);const t=S.t;
  let h=listTool(tab);if(tab==='loc')h=`<button class="addloc${LOCADD?' on':''}" data-locadd>${LOCADD?'Close search':'+ Add a place or hotel'}</button>${LOCADD?findHtml('lp'):''}`+h;
  return h+`<div id="ovlist">${ovList(tab)}</div>`};
 {const _pp=panelParts;panelParts=function(stack,anim){const r=_pp(stack,anim);const tab=ovTab(stack[0]);
- if(stack.length===1)r.head=`<div class="ttl">${OVN[tab]}</div>${OVMNG[tab]?`<button class="btn sm gh" data-x="set:${OVMNG[tab]}">Manage</button>`:''}`;
+ if(stack.length===1)r.head=`<div class="ttl">${OVN[tab]}</div>${OVMNG[tab]?`<button class="mngb" data-x="set:${OVMNG[tab]}">${svgI('<path d="M4 17.3V20h2.7l8-8-2.7-2.7-8 8zM18.7 8a.7.7 0 000-1l-1.7-1.7a.7.7 0 00-1 0l-1.3 1.3 2.7 2.7z"/>')}${OVMNL[tab]}</button>`:''}`;
  else if(stack.length===2)r.head=r.head.replace(/Overview<\/button>/,OVN[tab]+'</button>');return r}}
 PH.addEventListener('click',onX,true);
 PB.addEventListener('input',e=>{if(e.target.id!=='ov_q')return;const tab=ovTab(S.stack[0]);OVQ[tab]=e.target.value;const L=$('#ovlist');if(L)L.innerHTML=ovList(tab)});
@@ -2796,18 +2832,21 @@ PB.addEventListener('click',e=>{if(e.target.closest('[data-locadd]')){e.stopProp
 function showTab(k){closeModal();if(k==='exp'){S.stack=[S.stack[0],{v:'exp'}];renderPanel('in');renderMap();drawSbar();return}
  S.stack=[{v:'ov',tab:k}];PB.scrollTop=0;renderPanel('back');onSelChange(false);drawSbar()}
 function drawTop2(){const t=S.t;const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;
- $('#kpis').innerHTML=`<button class="tsc" data-tb="risk" title="Open the situation that drives the overall score">${badge(T.v)}<span><b>${bandWord(T.v)} overall</b><i>Driven by ${esc(T.s.short)}</i></span></button>
- <button class="tat" data-tb="brief" title="Open the briefing"><span class="n a">${na}</span><span class="w"><b>act</b></span><span class="n w">${nw}</span><span class="w"><b>watch</b></span><i>needs attention</i></button>
- <span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast +'+Math.round(t)+'h':'Live picture'}</span>`;drawSbar()}
+ $('#kpis').innerHTML=`<span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast +'+Math.round(t)+'h':'Live picture'}</span>
+ <button class="tsc" data-tb="risk" title="Open the situation that drives the overall score">${badge(T.v)}<span><b>${bandWord(T.v)} overall</b><i>Driven by ${esc(T.s.short)}</i></span></button>
+ <div class="tat"><button data-tb="act" title="Show the items at act level"><span class="n a">${na}</span><b>Act</b></button><button data-tb="watch" title="Show the items at watch level"><span class="n w">${nw}</span><b>Watch</b></button></div>`;drawSbar()}
+const PNAV=[['brief','SitRep','<path d="M3 13h4l2.2-6 4.3 12 2.4-6H21v-2h-3.7l-2.6-6.4-4.2 11.7L8.4 10.5 6.6 11H3z"/>'],['fl','Flights','<path d="M2.5 19h19v2h-19zM22 9.6c-.2-.8-1-1.3-1.8-1.1L14.9 9.9 8 3.5l-1.9.5 4.1 7.1-5 1.3-2-1.5-1.4.4 2.6 4.5 16.3-4.4c.9-.2 1.4-1 1.3-1.8z"/>'],['ac','Aircraft',null],['crew','Crew',null],['loc','Places','<path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>']];
+function drawPnav(){const el=$('#pnav');if(!el)return;const tab=ovTab(S.stack[0]);const det=S.stack.length>1&&!WIDE;
+ el.innerHTML=PNAV.map(([k,n,p])=>`<button data-sb="${k}" class="${tab===k&&!det?'on':''}">${svgI(p||(k==='ac'?IC.plane:IC.person))}<span>${n}</span></button>`).join('')}
 function drawSbar(){const el=$('#sbar');if(!el)return;const t=S.t;const tab=S.stack.length>1&&cur().v==='exp'?'exp':ovTab(S.stack[0]);
  const air=AC.filter(a=>acAt(a,t).air).length,fly=CREW.filter(c=>crewAt(c,t).air).length,rising=SITS.filter(s=>sitScore(s,Math.min(72,t+12))>sitScore(s,t)+.3).length;
  const it=attItems();const flr=it.filter(x=>x.k==='fl').length;const nfl=allLegs().filter(x=>x.L.arr>=t&&x.L.dep<=t+24).length;
  const la=ALL_AL().filter(x=>x.sev!=='info').length;const od=CREW.filter(c=>c.chkH>12).length;const ec=expoCounts();
- const I=[['brief','Briefing','',''],['sit','Situations',SITS.length,`${rising} rising`],['fl','Flights',nfl,`next 24h · ${flr} at risk`,flr?'w':''],['ac','Aircraft',`${air}<small>/${AC.length}</small>`,'airborne'],['crew','Crew',`${fly}<small>/${CREW.length}</small>`,'flying'],['exp','Exposed',ec.now,`${ec.h72} by +72h`,ec.now?'w':''],['loc','Locations',MONS().length,`${la} alert${la===1?'':'s'}`,la?'w':''],['duty','Duty of care',od,'overdue',od?'w':''],['cty','Countries',PRES.length,''],['geo','Outlook',GEO.length,'']];
- el.innerHTML=I.map(([k,n,v,s,c])=>`<button data-sb="${k}" class="${tab===k?'on':''}"><span class="l">${n}</span>${v!==''?`<b class="${c||''}">${v}</b>`:''}${s?`<i>${s}</i>`:''}</button>`).join('')}
+ const I=[['sit','Situations',SITS.length,`${rising} rising`],['fl','Flights',nfl,`next 24h · ${flr} at risk`,flr?'w':''],['ac','Aircraft',`${air}<small>/${AC.length}</small>`,'airborne'],['crew','Crew',`${fly}<small>/${CREW.length}</small>`,'flying'],['exp','Exposed',ec.now,`${ec.h72} by +72h`,ec.now?'w':''],['loc','Places',MONS().length,`${la} alert${la===1?'':'s'}`,la?'w':''],['duty','Duty of care',od,'overdue',od?'w':''],['cty','Countries',PRES.length,''],['geo','Outlook',GEO.length,'']];
+ drawPnav();el.innerHTML=I.map(([k,n,v,s,c])=>`<button data-sb="${k}" class="${tab===k?'on':''}"><span class="l">${n}</span>${v!==''?`<b class="${c||''}">${v}</b>`:''}${s?`<i>${s}</i>`:''}</button>`).join('')}
 {const _dt=drawTop;drawTop=function(){_dt();drawTop2()}}
 {const _rp=renderPanel;renderPanel=function(a){_rp(a);drawSbar()}}
-$('#top').addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;e.stopPropagation();if(b.dataset.tb==='risk')openSit(topSit().s.id);else showTab('brief')},true);
+$('#top').addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;e.stopPropagation();const k=b.dataset.tb;if(k==='risk'){openSit(topSit().s.id);return}showTab('brief');requestAnimationFrame(()=>{const el=document.getElementById('br_'+k);if(el)PB.scrollTop=el.offsetTop-10})},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(!b)return;e.stopPropagation();showTab(b.dataset.sb)},true);
 S.stack[0].tab='brief';
 /* right pane: closed without a selection, collapsible by the bar, reopens on a new selection */
