@@ -742,6 +742,7 @@ span.tz.big{width:20px;height:20px;margin:0 4px}
 .frow .m{flex:1;min-width:0}.frow .m b{display:block;font-size:15px;font-weight:650}.frow .m span{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frow .ty{flex:none;font-size:12px;font-weight:700;color:var(--ink2);padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
 .set .find{max-width:640px}
+.fbar{display:flex;gap:6px;align-items:center}.fbar .fgo{height:38px;flex:none}
 </style>
 </head>
 <body>
@@ -2700,7 +2701,7 @@ const monKind=m=>m.kind==='place'?(PCAT[m.cat]||'Place'):MONK[m.kind];
 /* ---------- worldwide place and hotel search (OpenStreetMap via Photon, Nominatim as fallback) ---------- */
 const FIND={q:'',res:null,busy:false,err:'',seq:0};let findT=0;
 const findIcon=svgI('<path d="M10.5 4a6.5 6.5 0 015.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1110.5 4zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>');
-function findHtml(pfx){return`<div class="find"><label class="oq">${findIcon}<input id="${pfx}_fq" type="search" placeholder="Search any hotel, address or place worldwide" value="${esc(FIND.q)}" autocomplete="off"></label><div id="${pfx}_fr" class="fres">${findRes()}</div><p class="cap">Live search in OpenStreetMap. Needs an internet connection; hotel names and addresses are as mapped in OpenStreetMap.</p></div>`}
+function findHtml(pfx){return`<div class="find"><div class="fbar"><label class="oq">${findIcon}<input id="${pfx}_fq" type="search" placeholder="Search any hotel, address or place worldwide" value="${esc(FIND.q)}" autocomplete="off"></label><button class="btn pri sm fgo" data-fgo="${pfx}">Search</button></div><div id="${pfx}_fr" class="fres">${findRes()}</div><p class="cap">Searches OpenStreetMap when you press Enter or Search. Needs an internet connection; hotel names and addresses are as mapped in OpenStreetMap.</p></div>`}
 function findRes(){if(!navigator.onLine)return'<div class="oempty">Offline. Search needs an internet connection; you can still pick a city profile or airport.</div>';
  if(FIND.busy)return'<div class="oempty">Searching…</div>';if(FIND.err)return`<div class="oempty">${esc(FIND.err)}</div>`;if(!FIND.res)return'';if(!FIND.res.length)return'<div class="oempty">No places found. Try adding the city name.</div>';
  return FIND.res.map((r,i)=>{const on=MONS().some(m=>m.kind==='place'&&Math.abs(m.lat-r.lat)<1e-4&&Math.abs(m.lon-r.lon)<1e-4);return`<button class="frow" data-fadd="${i}"${on?' disabled':''}><span class="ic">${locIcon({kind:'place',cat:r.cat})}</span><span class="m"><b>${esc(r.name)}</b><span>${esc(r.addr||'')}</span></span><span class="ty">${esc(on?'Monitored':r.typ)}</span></button>`}).join('')}
@@ -2711,12 +2712,10 @@ function fromPhoton(f){const p=f.properties||{};const st=[p.street,p.housenumber
 function fromNom(r){const a=r.address||{};const st=[a.road,a.house_number].filter(Boolean).join(' ');const loc=[a.postcode,a.city||a.town||a.village].filter(Boolean).join(' ');const name=r.name||st||(r.display_name||'').split(',')[0];
  const cat=r.addresstype==='country'?'country':catOf(r.category,r.type);return{name,addr:[st,loc,a.country].filter(x=>x&&x!==name).join(', '),lat:+r.lat,lon:+r.lon,cc:(a.country_code||'').toUpperCase(),cat,typ:cat==='place'?cap1(r.type):PCAT[cat]}}
 async function getJSON(url,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(tm)}}
-async function doFind(q,explicit){const n=++FIND.seq;FIND.q=q;if(q.trim().length<3){FIND.res=null;FIND.err='';FIND.busy=false;paintFind();return}
+async function doFind(q){const n=++FIND.seq;FIND.q=q;if(q.trim().length<3){FIND.res=null;FIND.err='Type at least three characters.';FIND.busy=false;paintFind();return}
  FIND.busy=true;FIND.err='';paintFind();let res=null,err='';
- try{const j=await getJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en`,9000);res=(j.features||[]).map(fromPhoton).filter(r=>r.name&&isFinite(r.lat))}
- catch(e){err='The search service did not answer.'}
- if(!res&&explicit){try{const j=await getJSON(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&accept-language=en&q=${encodeURIComponent(q)}`,9000);res=j.map(fromNom).filter(r=>r.name);err=''}catch(e){err='The search services did not answer. Check the connection and try again.'}}
- else if(!res)err+=' Press Enter to try again.';
+ try{const j=await getJSON(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&accept-language=en&q=${encodeURIComponent(q)}`,8000);res=j.map(fromNom).filter(r=>r.name)}catch(e){}
+ if(!res){try{const j=await getJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en`,12000);res=(j.features||[]).map(fromPhoton).filter(r=>r.name&&isFinite(r.lat))}catch(e){err='The search services did not answer. Check the connection and try again.'}}
  if(n!==FIND.seq)return;FIND.busy=false;FIND.res=res;FIND.err=res?'':err;paintFind()}
 function paintFind(){document.querySelectorAll('.fres').forEach(el=>el.innerHTML=findRes())}
 function addFound(i,inModal){const r=FIND.res&&FIND.res[i];if(!r)return;let m;
@@ -2724,8 +2723,9 @@ function addFound(i,inModal){const r=FIND.res&&FIND.res[i];if(!r)return;let m;
  else m={id:uid('M'),kind:'place',cat:r.cat,name:r.name,addr:r.addr,lat:+r.lat.toFixed(6),lon:+r.lon.toFixed(6),cc:r.cc,r:r.cat==='city'?25:r.cat==='airport'?10:r.cat==='hotel'?2:3};
  OPS.watch.push(m);saveOps();toast(`Monitoring ${r.name}`);refreshAll();
  if(inModal){drawSettings();return}S.stack=[{v:'ov',tab:'loc'},{v:'mon',id:m.id}];renderPanel('in');onSelChange()}
-document.addEventListener('input',e=>{const el=e.target;if(!el.id||!el.id.endsWith('_fq'))return;clearTimeout(findT);const q=el.value;FIND.q=q;findT=setTimeout(()=>doFind(q,false),450)});
-document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||!el.id||!el.id.endsWith('_fq'))return;e.preventDefault();clearTimeout(findT);doFind(el.value,true)});
+document.addEventListener('input',e=>{const el=e.target;if(!el.id||!el.id.endsWith('_fq'))return;FIND.q=el.value});
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||!el.id||!el.id.endsWith('_fq'))return;e.preventDefault();doFind(el.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fgo]');if(!b)return;e.stopPropagation();const i=document.getElementById(b.dataset.fgo+'_fq');if(i)doFind(i.value)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd]');if(!b)return;e.stopPropagation();addFound(+b.dataset.fadd,!!b.closest('#modal'))},true);
 
 /* ---------- lists ---------- */
