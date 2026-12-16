@@ -916,6 +916,44 @@ button.rdim{cursor:pointer}button.rdim:hover{background:rgba(255,255,255,.05)}
 #tevtip.on{display:flex}#tevtip b{font-size:13.5px;line-height:1.3}#tevtip span{font-size:12.5px;color:var(--ink3)}#tevtip em{font-style:normal;font-size:12px;color:var(--cyan)}
 .tb3{flex:none}.tb3>*,.tb3 .hz button,.t3>*{flex:none}
 .t3.sc i{max-width:180px}
+/* v4.3 top bar */
+.tb3{gap:4px;padding:4px}
+.tb3 .hz button{width:40px;padding:0;text-align:center}
+.t3{height:38px;border-radius:10px;border:0}
+.t3.c{border-left:0;margin-left:0;border-radius:10px;padding:0 10px}
+.t3.c b{min-width:3ch;text-align:right}
+.t3.c i.d{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.t3.c.a::before,.t3.c.w::before{display:none}
+.t3.sc{padding:0 10px 0 6px;gap:10px}
+.t3.sc .badge,.t3.sc>span:first-child{flex:none}
+.t3.sc b{font-size:15px}
+.tsep{width:1px;height:26px;background:var(--line);margin:0 2px;flex:none}
+.trd{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;flex:none}
+.trd svg{width:16px;height:16px}
+.trd.up{color:var(--act);background:rgba(255,69,58,.14)}.trd.down{color:var(--ok);background:rgba(48,209,160,.14)}.trd.flat{color:#5ab8ff;background:rgba(90,184,255,.14)}
+/* legend info button */
+#legend .lgh{justify-content:center;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--ink3);margin:-2px}
+#legend .lgh i{font:italic 700 15px/1 Georgia,"Times New Roman",serif;color:var(--ink2);letter-spacing:0;text-transform:none}
+#legend.col{padding:6px}
+#legend:not(.col) .lgh{margin-bottom:4px}
+/* layer rail */
+#lrail{position:absolute;right:12px;top:12px;z-index:7;display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:12px;width:46px;max-height:calc(100% - 140px);overflow-y:auto;overflow-x:visible;scrollbar-width:none;transition:width .18s}
+#lrail::-webkit-scrollbar{display:none}
+#lrail.ex{width:238px}
+#lrail .lr{position:relative;display:flex;align-items:center;gap:9px;height:34px;padding:0 5px;border-radius:8px;color:var(--ink4);text-align:left;flex:none}
+#lrail .lr .li{width:26px;height:26px;display:grid;place-items:center;flex:none;border-radius:7px}
+#lrail .lr .li svg{width:18px;height:18px}
+#lrail .lr .ln{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+#lrail.ex .lr .ln{display:block}
+#lrail .lr:hover{background:rgba(255,255,255,.07);color:var(--ink2)}
+#lrail .lr.on{color:var(--cyan)}#lrail .lr.on .li{background:rgba(92,216,247,.14)}
+#lrail .lr.on .ln{color:var(--ink)}
+#lrail .lr.all .li b{font:800 10px/1 var(--ui);letter-spacing:.04em}
+#lrail .lr.tog{color:var(--ink3)}
+#lrail .lrs{height:1px;background:var(--line);margin:3px 4px;flex:none}
+#lrail select{margin:0 4px 4px 40px;height:28px;font-size:12px;border-radius:7px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);flex:none}
+#lrtip{position:absolute;z-index:30;pointer-events:none;padding:6px 10px;border-radius:8px;background:#172131;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;transform:translate(-100%,-50%)}
+#lrtip.on{display:block}
 </style>
 </head>
 <body>
@@ -3687,6 +3725,74 @@ PCAT.site='Company site';
  if(!OPS.sites42){const have=new Set(OPS.watch.map(m=>m.id));SITES.forEach(s=>{if(!have.has(s.id))OPS.watch.push(s)});OPS.sites42=1;saveOps()}}
 {const _li=locIcon;locIcon=m=>m.cat==='site'?svgI('<path d="M4 21V5l8-3 8 3v16h-6v-5h-4v5zm4-12h2V7H8zm6 0h2V7h-2zm-6 4h2v-2H8zm6 0h2v-2h-2z"/>'):_li(m)}
 drawTop();
+
+/* =====================================================================
+   v4.3: trend arrow, tidier top bar, layer rail, alerts expire after 48 h, info legend button
+   ===================================================================== */
+/* ---------- trend of the overall threat level over the window ---------- */
+function trendWin(){const a=overallAt(0),b=overallAt(HZ);const d=b-a;return d>.3?'up':d<-.3?'down':'flat'}
+const TRI={up:['<path d="M12 4l7 8h-4.5v8h-5v-8H5z"/>','Rising'],down:['<path d="M12 20l7-8h-4.5V4h-5v8H5z"/>','Easing'],flat:['<path d="M12 2l4.5 5h-3v3.5h-3V7h-3zM12 22l4.5-5h-3v-3.5h-3V17h-3z"/>','Stable']};
+drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;const nu=unread().length;const tr=trendWin();const ti=TRI[tr];
+ $('#kpis').innerHTML=`<div class="tb3"><div class="hz" title="Look-ahead window for the overall score, act and watch">${[24,48,72].map(h=>`<button data-hz="${h}" class="${HZ===h?'on':''}">${h}h</button>`).join('')}</div>
+ <button class="t3 sc" data-tb="risk" title="Driven by ${esc(T.s.title)}, peak ${plus(T.h).toLowerCase()}. ${ti[1]} over the ${fmtHz()}.">${badge(T.v)}<span><b>${bandWord(T.v)}</b><i>${esc(T.s.short)}</i></span><span class="trd ${tr}" aria-label="${ti[1]}">${svgI(ti[0])}</span></button>
+ <span class="tsep"></span>
+ <button class="t3 c a${na?'':' zero'}" data-tb="act" title="Items at act level, ${fmtHz()}"><i class="d"></i><b>${na}</b><span>Act</span></button>
+ <button class="t3 c w${nw?'':' zero'}" data-tb="watch" title="Items at watch level, ${fmtHz()}"><i class="d"></i><b>${nw}</b><span>Watch</span></button>
+ <button class="t3 c al${nu?'':' zero'}" data-tb="alerts" title="Unread alerts from the last 48 hours">${IC.bell}<b>${nu}</b><span>Alerts</span></button></div>`;drawPnav()};
+
+/* ---------- alerts expire 48 hours after they were first raised ---------- */
+if(!OPS.seen)OPS.seen={};
+{const _af=alertFeed;alertFeed=function(){return wm('feed2',()=>{const now=Date.now();let ch=false;const out=[];
+ for(const a of _af()){const born=a.h<0?now+a.h*36e5:(OPS.seen[a.id]||(OPS.seen[a.id]=now,ch=true,now));if(a.h>=0&&!OPS.seen[a.id]){OPS.seen[a.id]=born;ch=true}
+  const age=(now-born)/36e5;if(age>48)continue;out.push({...a,h:-age})}
+ const live=new Set(out.map(a=>a.id));for(const k of Object.keys(OPS.seen))if(now-OPS.seen[k]>50*36e5){delete OPS.seen[k];ch=true}
+ for(const k of Object.keys(OPS.read))if(!live.has(k)&&now-OPS.read[k]>50*36e5){delete OPS.read[k];ch=true}
+ if(ch)saveOps();return out})}}
+{const _va=vAlerts;vAlerts=()=>_va().replace('Opening an alert marks it as read.','Opening an alert marks it as read. Alerts are removed 48 hours after they were raised.')}
+
+/* ---------- legend button: an info "i" ---------- */
+{const _dl2=drawLegend;drawLegend=function(){_dl2();const b=$('#lgT');if(b){b.innerHTML='<i>i</i>';b.title='Legend';b.setAttribute('aria-label','Legend')}}}
+
+/* ---------- layers: a vertical icon rail on the right ---------- */
+LAYN.ghost='Zone outline now (while forecasting)';
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const LRAIL=[
+ ['sit','Situations and zones',SV('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>')],
+ ['ghost',LAYN.ghost,SV('<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2"/>'),'When you move the timeline into the forecast, a dashed outline shows each risk zone as it is now, so you can see it grow or shrink.'],
+ ['trk','Flight tracks',SV('<path d="M4 18c4-8 8 2 16-10"/><circle cx="20" cy="8" r="1.6"/><circle cx="4" cy="18" r="1.6"/>')],
+ ['ac','Aircraft',svgI(IC.plane)],
+ ['crew','Crew',svgI(IC.person)],
+ ['apt','Network airports (ICAO)',SV('<circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>')],
+ ['city','Cities',SV('<path d="M4 20V9l5-3v14M9 20V4l6 3v13M15 20v-9l5 2v7M3 20h18"/>')],
+ ['dis','Airport disruptions',SV('<path d="M12 3.5l9 15.5H3z"/><path d="M12 10v4M12 16.8v.2"/>')],
+ ['gnss','GNSS interference (GPSJAM)',SV('<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>')],
+ ['easa','EASA conflict zones',SV('<path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/>')],
+ ['tfr','US airspace restrictions (FAA TFR)',SV('<rect x="6" y="6" width="12" height="12" rx="2" transform="rotate(45 12 12)"/>')],
+ ['firl','FIR boundaries, lower airspace',SV('<path d="M12 9l9 5-9 5-9-5z" stroke-dasharray="3 2"/><path d="M3 9.5" />')],
+ ['firu','UIR boundaries, upper airspace',SV('<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5" stroke-dasharray="3 2"/>')],
+ ['adv','Own advisories',SV('<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 010 6"/>')],
+ ['mon','Monitored places',IC.eye],
+ ['cty','Country shading',SV('<path d="M4 5.5l5-2 6 2 5-2v15l-5 2-6-2-5 2z"/><path d="M9 3.5v15M15 5.5v15"/>')]];
+const LENS=[['all','Overall country risk'],['trend','Trend: rising or easing'],['nl','Travel advice: Netherlands'],['us','Travel advice: United States'],...[0,1,2,3,6,4,5].map(i=>[String(i),DIMN[i]])];
+let LREX=!!(OPS.display&&OPS.display.lrex);
+{const mc=$('#mapctl');if(mc)mc.style.display='none';const lp=$('#laypop');if(lp)lp.style.display='none';
+ const r=document.createElement('div');r.id='lrail';r.className='glass';(mc?mc.parentNode:document.body).appendChild(r)}
+function drawRail(){const r=$('#lrail');if(!r)return;const allOn=LRAIL.every(([k])=>S.layers[k]);
+ r.classList.toggle('ex',LREX);
+ r.innerHTML=`<button class="lr all${allOn?' on':''}" data-lr="__all" data-tip="${allOn?'Turn all layers off':'Turn all layers on'}"><span class="li"><b>ALL</b></span><span class="ln">${allOn?'All layers on':'Some layers off'}</span></button><span class="lrs"></span>`+
+ LRAIL.map(([k,n,ic,help])=>`<button class="lr${S.layers[k]?' on':''}" data-lr="${k}" data-tip="${esc(n)}"${help?` title="${esc(help)}"`:''}><span class="li">${ic}</span><span class="ln">${esc(n)}</span></button>${k==='cty'&&LREX&&S.layers.cty?`<select id="lrlens" aria-label="Country shading">${LENS.map(([v,t])=>`<option value="${v}"${S.lens===v?' selected':''}>${esc(t)}</option>`).join('')}</select>`:''}`).join('')+
+ `<button class="lr tog" data-lr="__ex" data-tip="${LREX?'Collapse':'Show layer names'}"><span class="li">${SV(LREX?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>')}</span><span class="ln">Collapse</span></button>`}
+$('#lrail').addEventListener('click',e=>{const b=e.target.closest('[data-lr]');if(!b)return;e.stopPropagation();const k=b.dataset.lr;
+ if(k==='__ex'){LREX=!LREX;OPS.display={...(OPS.display||{}),lrex:LREX};saveOps();drawRail();return}
+ if(k==='__all'){const on=!LRAIL.every(([x])=>S.layers[x]);LRAIL.forEach(([x])=>S.layers[x]=on)}else S.layers[k]=!S.layers[k];
+ drawRail();drawLegend();renderMap();if(k==='cty'||k==='__all')renderPanel(false)});
+$('#lrail').addEventListener('change',e=>{if(e.target.id!=='lrlens')return;S.lens=e.target.value;drawLegend();renderMap();renderPanel(false)});
+{const _ra4=resetAll;resetAll=function(){_ra4();drawRail()}}
+drawRail();drawTop();
+/* hover names for the collapsed rail (overflow on the rail would clip a CSS tooltip) */
+{const tip=document.createElement('div');tip.id='lrtip';document.body.appendChild(tip);const R=$('#lrail');
+ R.addEventListener('mouseover',e=>{const b=e.target.closest('[data-tip]');if(!b||LREX&&!b.classList.contains('all')){tip.classList.remove('on');return}const r=b.getBoundingClientRect();tip.textContent=b.dataset.tip;tip.style.left=(r.left-8)+'px';tip.style.top=(r.top+r.height/2)+'px';tip.classList.add('on')});
+ R.addEventListener('mouseleave',()=>tip.classList.remove('on'))}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
