@@ -3197,7 +3197,7 @@ function rptNetwork(){const T=topSit();const it=attItems();const aps=netAps().so
  const fl=allLegs().filter(x=>x.L.arr>=t&&x.L.dep<=t+24).map(x=>({...x,m:legMax(x.a,x.L)})).filter(x=>x.m>=5).sort((a,b)=>b.m-a.m);
  const h=rh('Network situation report',`${CLIENT.name} · ${AC.length} aircraft · ${aps.length} airports`)+
  `<div class="psum">${rsc(T.v)}<div><b>${bandWord(T.v)} overall</b><span>Driven by ${esc(T.s.title)}. ${it.filter(x=>x.st==='act').length} items at act, ${it.filter(x=>x.st==='watch').length} at watch.</span></div></div>`+
- rsec('What needs attention',rItems([...it].sort((a,b)=>(a.st==='act'?0:1)-(b.st==='act'?0:1)||b.v-a.v)))+
+ rsec('What needs attention (flights listed below)',rItems([...it].filter(x=>x.k!=='fl').sort((a,b)=>(a.st==='act'?0:1)-(b.st==='act'?0:1)||b.v-a.v)))+
  rsec('Situations',rSitList([...SITS].sort((a,b)=>sitScore(b,t)-sitScore(a,t))))+
  rsec('Flights at watch or act, next 24 hours',rFlights(fl))+
  rsec('Airport risk, network',rApts(aps.slice(0,20)))+
