@@ -1034,6 +1034,7 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 .xtb{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:rgba(255,74,121,.16);color:#ff7a9c;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 #xtflag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;padding:5px 12px;border-radius:999px;background:rgba(255,74,121,.18);border:1px solid rgba(255,74,121,.4);color:#ff9ab3;font-size:11.5px;font-weight:700;pointer-events:none}
 @media print{#xtflag{display:none}}
+.tb5 .t3.c svg{width:16px;height:16px;flex:none}
 </style>
 </head>
 <body>
@@ -4065,10 +4066,10 @@ const NCITY_DB=[
 ['SVG','Stavanger','NO',58.970,5.733,'ENZV','Safe oil and gas hub; police drones operate in the centre.','Sentrum near Vågen.',[
  ['Sentrum · Vågen',58.9700,5.7330,.6,2.6,1.2,.9,'Harbour bars; weekend incidents.'],
  ['Sola · airport',58.8770,5.6380,1.2,.6,.3,.1,'Very low risk.']]],
-['TRD','Trondheim','NO',63.430,10.395,'ENTC','Safe university city.','Midtbyen hotels.',[
- ['Midtbyen',63.4300,10.3950,.8,2.4,1.2,.8,'Centre; minor incidents.'],
- ['Solsiden',63.4340,10.4100,.5,2.4,.6,.8,'Waterfront bars.'],
- ['Værnes · airport',63.4580,10.9240,1.0,.6,.3,.1,'Shared with a military air station.']]],
+['TOS','Tromsø','NO',69.649,18.956,'ENTC','Safe Arctic city and gateway to northern Norway. Polar night, snow and strong winds are the main risks. Allied military activity in the region is frequent.','Sentrum hotels by the harbour.',[
+ ['Sentrum',69.6490,18.9560,.7,2.4,1.2,.8,'Storgata bars; minor incidents at weekends.'],
+ ['Harbour · Prostneset',69.6500,18.9620,.4,1.8,.6,.5,'Hurtigruten quay; crowds when ships call.'],
+ ['Langnes · airport',69.6830,18.9190,1.0,.6,.3,.1,'Airport on the island. Very low risk.']]],
 ['OSL','Oslo','NO',59.913,10.752,'ENGM','Safe capital; drug scene and youth robberies around the station and Grønland.','Sentrum near Karl Johan or Bjørvika. Gardermoen hotels for early departures.',[
  ['Sentrum · Karl Johan',59.9120,10.7460,.7,3.6,3.0,1.0,'Parliament and Karl Johan: main protest axis; theft.'],
  ['Oslo S · Grønland',59.9110,10.7600,.6,5.4,2.0,1.3,'Drug scene and robberies around the station and Grønland at night.'],
@@ -4413,7 +4414,7 @@ function ntMarks(){if(!S.layers.ntm)return'';const ms=ntNow();let h='';
  R.d.splice(5,0,{k:'ntm',n:'NOTAMs',v:top?r1(top.v):0,why:top?`${top.k}: ${top.e.slice(0,70).toLowerCase()}${top.e.length>70?'…':''}`:'None significant',nav:null});
  R.v=Math.max(...R.d.map(x=>x.v));R.top=[...R.d].sort((a,b)=>b.v-a.v).filter(x=>x.v>0);R._v5=1;return R}}
 /* act and watch: winter weather at network airports */
-{const _ai5=attItems;attItems=function(){const it=_ai5();const t=S.t;const hz=Math.min(HZ,24);
+{const _ai5=attItems;attItems=function(){const it=[..._ai5()];const t=S.t;const hz=Math.min(HZ,24);
  for(const{ic}of netAps()){const w=wxWin(ic,t,t+hz);if(!w||w.w.v<5.5)continue;it.push({k:'wx',st:w.w.v>=7?'act':'watch',v:w.w.v,ic,w})}return it}}
 BKN.wx='Winter weather';
 {const _br5=bRow;bRow=function(x){if(x.k!=='wx')return _br5(x);const A=AP[x.ic];return`<button class="row" data-nav="site:${x.ic}"><span class="sv" style="background:${col(x.w.w.v)}"></span><div class="m"><b>${x.ic} ${esc(x.w.w.why)}</b><span>${esc(A[1])} · ${x.w.h>S.t+.5?plus(x.w.h):'Now'} · de-icing ${x.w.w.de.toLowerCase()}</span></div>${IC.chev}</button>`}}
@@ -4480,7 +4481,7 @@ function wifRun(ap,st,dur,cause){const s=S.t+st,e=s+dur;const out=[];const legs=
    if(L.f===ap&&dep>=s&&dep<e)own=e-dep;else if(L.t===ap&&arr>=s&&arr<e)own=e-arr;
    if(own>0){if(own>3){legs.push({a,L,st:'cancel',why:L.f===ap?`Departs during the closure`:`Would arrive during the closure`,d:0});const nx=ls[i+1];if(nx&&nx.f===L.t&&nx.t===L.f){skip=1}d=0;continue}
     d=Math.max(d,own);legs.push({a,L,st:'delay',why:L.f===ap?'Holds until reopening':'Departure held to arrive after reopening',d});d=Math.max(0,d);continue}
-   if(d>.01){legs.push({a,L,st:'knock',why:'Knock-on delay from an earlier leg',d});d=Math.max(0,d-.35)}}}
+   if(d>.01){if(d>=.25)legs.push({a,L,st:'knock',why:'Knock-on delay from an earlier leg',d});d=Math.max(0,d-.5)}}}
  const acs=[...new Set(legs.map(x=>x.a.tail))];const crew=[...new Set(legs.flatMap(x=>x.a.crew))];
  const pax=x=>Math.round(SEATS(x.a.type)*WIFA.lf());let P=0,care=0,canc=0,comp=0,acCost=0,hotels=0;
  for(const x of legs){const n=pax(x);P+=n;const km=hav(AP[x.L.f][2],AP[x.L.f][3],AP[x.L.t][2],AP[x.L.t][3]);
@@ -4502,7 +4503,7 @@ function vWhatIf(tv){const aps=netAps().sort((a,b)=>b.n-a.n);if(tv.ap&&!tv._used
  <div class="tiles"><div class="tile"><div class="l">Legs</div><div class="v" style="color:${nC?STC.act:'var(--ink)'}">${R.legs.length}</div><div class="d">${nC} cancelled · ${nD} delayed</div></div><div class="tile"><div class="l">Aircraft</div><div class="v">${R.acs.length}</div><div class="d">of ${AC.length}</div></div><div class="tile"><div class="l">Crew</div><div class="v">${R.crew.length}</div><div class="d">to notify</div></div><div class="tile"><div class="l">${SCHED()?'Passengers':'Passengers, est.'}</div><div class="v">${R.P.toLocaleString('en-GB')}</div><div class="d">at ${Math.round(WIFA.lf()*100)}% load</div></div></div>
  <div class="card"><div class="wxh"><div class="eyebrow">Indicative cost</div><b class="wft">${eur(C.tot*.75)} to ${eur(C.tot*1.25)}</b></div>
  <div class="awrow"><span>Cancellation handling and rebooking</span><b>${eur(C.canc)}</b></div><div class="awrow"><span>Meals and care for delays</span><b>${eur(C.care)}</b></div>${SCHED()?`<div class="awrow"><span>Hotels for cancelled evening flights</span><b>${eur(C.hotels)}</b></div><div class="awrow"><span>EU261 compensation</span><b>${WIF.cause==='own'?eur(C.comp):'Not due'}</b></div><div class="awrow"><span>Crew hotels away from base</span><b>${eur(C.crewH)}</b></div>`:''}<div class="awrow"><span>Aircraft delay cost</span><b>${eur(C.acCost)}</b></div>
- <p class="cap">Demo assumptions: closures over 3 hours cancel the leg and its return; shorter ones delay it to reopening, with 20 minutes absorbed per turnaround. ${SCHED()?`Care €${WIFA.care2} per passenger over 2 h and €${WIFA.care5} over 5 h, rebooking €${WIFA.cancel}, hotel €${WIFA.hotel}. EU261 compensation of €250 or €400 is not due for extraordinary circumstances such as weather, ATC or security closures.`:'Business aviation: EU261 does not apply; cost is mainly aircraft and crew time.'} Hourly aircraft cost €${WIFA.acH(AC[0].type).toLocaleString('en-GB')} for ${AC[0].type}. Revenue loss is not included.</p></div>
+ <p class="cap">Demo assumptions: closures over 3 hours cancel the leg and its return; shorter ones delay it to reopening, with 30 minutes recovered per turnaround. ${SCHED()?`Care €${WIFA.care2} per passenger over 2 h and €${WIFA.care5} over 5 h, rebooking €${WIFA.cancel}, hotel €${WIFA.hotel}. EU261 compensation of €250 or €400 is not due for extraordinary circumstances such as weather, ATC or security closures.`:'Business aviation: EU261 does not apply; cost is mainly aircraft and crew time.'} Hourly aircraft cost €${WIFA.acH(AC[0].type).toLocaleString('en-GB')} for ${AC[0].type}. Revenue loss is not included.</p></div>
  <div class="btns"><button class="btn" data-x="wifmsg">${IC.bell}Notify ${R.crew.length} crew via Aware</button><button class="btn gh" data-x="wiflog">Log this assessment</button></div>
  <div class="sec">Affected legs<em>${R.legs.length}</em></div>${R.legs.length?`<div class="list">${R.legs.slice(0,60).map(lrow).join('')}</div>`:'<div class="bnone">No flights touch this airport in that window.</div>'}`}
 document.addEventListener('change',e=>{const id=e.target.id;if(!['wf_ap','wf_st','wf_du','wf_ca'].includes(id))return;const v=e.target.value;if(id==='wf_ap')WIF.ap=v;if(id==='wf_st')WIF.st=+v;if(id==='wf_du')WIF.dur=+v;if(id==='wf_ca')WIF.cause=v;const tv=cur();if(tv.v==='whatif')tv.ap=WIF.ap;renderPanel(false);onSelChange()});
@@ -4541,7 +4542,7 @@ setInterval(()=>{const v=cur().v;if(v==='msg'||(v==='ov'&&ovTab(S.stack[0])==='d
 /* duty of care: crew messages */
 {const _dc=dutyCard;dutyCard=function(){const h=_dc();const M=OPS.msgs.slice(0,6);return h+(M.length?`<div class="card"><div class="eyebrow">Crew messages via Aware</div><div class="list" style="margin-top:8px">${M.map(msgCard).join('')}</div></div>`:'')}}
 /* unacknowledged messages raise an alert */
-{const _af5=alertFeed;alertFeed=function(){const out=_af5();const now=Date.now();
+{const _af5=alertFeed;alertFeed=function(){const out=[..._af5()];const now=Date.now();
  for(const m of OPS.msgs){if(now-m.t>48*H5)continue;const c=msgSum(m);if(c.over)out.push({id:'msg:'+m.id+':'+c.over,h:-(now-m.t)/H5,sev:'watch',kind:'Crew reach',title:`${c.over} crew have not acknowledged: ${m.title}`,sub:`Sent ${UTCD(m.t)} UTC`,nav:'msg:'+m.id})}
  for(const{ic}of netAps()){const w=wxWin(ic,S.t,S.t+12);if(w&&w.w.v>=7)out.push({id:`wx:${ic}:${w.w.why}`,h:0,sev:'act',kind:'Winter weather',title:`${ic} ${w.w.why}`,sub:`${AP[ic][1]} · ${w.h>S.t+.5?plus(w.h):'now'} · de-icing ${w.w.de.toLowerCase()}`,nav:'site:'+ic})}
  const ms=ntNow();for(const n of NOTAMS){if(n.v<5||!ntOn(n,ms))continue;if(!n.fir&&!netAps().some(a=>a.ic===n.loc))continue;out.push({id:'ntm:'+n.id,h:Math.max(-47,(n.f-ms)/H5),sev:'watch',kind:'NOTAM',title:`${n.loc} ${n.k}: ${n.e.slice(0,60)}${n.e.length>60?'…':''}`,sub:ntWhen(n),nav:n.fir?'ntm:'+n.i:'site:'+n.loc})}
@@ -4600,7 +4601,7 @@ function vNtm(tv){const n=NOTAMS[tv.id];if(!n)return'';return`<div class="pills"
 const LISTX={};document.addEventListener('click',e=>{if(e.target.closest('[data-x="ncmore"]')){e.stopPropagation();LISTX.nc=!LISTX.nc;renderPanel(false)}},true);
 
 /* airport card: weather, NOTAMs, city and what-if */
-{const _ac5=aptCard;aptCard=function(ic){const c=NC.find(x=>x.ap.includes(ic));return _ac5(ic).replace(/<div class="btns">/,`<div class="btns"><button class="btn gh" data-x="openwhatif:${ic}">What if it closes?</button>`)+wxCard(ic)+ntCard(ic)+(c?`<div class="sec">City</div><div class="list"><button class="row" data-nav="ncity:${c.id}">${badge(cScore(c,S.t),'sm')}<div class="m"><b>${esc(c.city)}</b><span>${c.d.length} districts assessed · crew hotel guidance</span></div>${IC.chev}</button></div>`:'')}}
+{const _ac5=aptCard;aptCard=function(ic){const c=NC.find(x=>x.ap.includes(ic));return _ac5(ic).replace('reported disruptions and your own advisories.','winter weather (METAR and TAF), NOTAMs, reported disruptions and your own advisories.').replace(/<div class="btns">/,`<div class="btns"><button class="btn gh" data-x="openwhatif:${ic}">What if it closes?</button>`)+wxCard(ic)+ntCard(ic)+(c?`<div class="sec">City</div><div class="list"><button class="row" data-nav="ncity:${c.id}">${badge(cScore(c,S.t),'sm')}<div class="m"><b>${esc(c.city)}</b><span>${c.d.length} districts assessed · crew hotel guidance</span></div>${IC.chev}</button></div>`:'')}}
 
 /* views and back-button names */
 {const _pp5=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp5(stack,anim);const V5={ncity:vNCity,whatif:vWhatIf,log:vLog,msg:vMsg,ntm:vNtm};
