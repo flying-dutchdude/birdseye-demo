@@ -1035,6 +1035,9 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 #xtflag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;padding:5px 12px;border-radius:999px;background:rgba(255,74,121,.18);border:1px solid rgba(255,74,121,.4);color:#ff9ab3;font-size:11.5px;font-weight:700;pointer-events:none}
 @media print{#xtflag{display:none}}
 .tb5 .t3.c svg{width:16px;height:16px;flex:none}
+.tb5 .t3.c.al{width:auto;align-items:center;padding:0 8px;text-align:center}
+.tb5 .scb{flex-direction:row}.tb5 .scb .trd{display:grid}
+#kpis .tb5 .scb{flex-direction:row!important;align-items:center!important;gap:5px!important}
 </style>
 </head>
 <body>
@@ -4504,11 +4507,11 @@ function vWhatIf(tv){const aps=netAps().sort((a,b)=>b.n-a.n);if(tv.ap&&!tv._used
  <div class="card"><div class="wxh"><div class="eyebrow">Indicative cost</div><b class="wft">${eur(C.tot*.75)} to ${eur(C.tot*1.25)}</b></div>
  <div class="awrow"><span>Cancellation handling and rebooking</span><b>${eur(C.canc)}</b></div><div class="awrow"><span>Meals and care for delays</span><b>${eur(C.care)}</b></div>${SCHED()?`<div class="awrow"><span>Hotels for cancelled evening flights</span><b>${eur(C.hotels)}</b></div><div class="awrow"><span>EU261 compensation</span><b>${WIF.cause==='own'?eur(C.comp):'Not due'}</b></div><div class="awrow"><span>Crew hotels away from base</span><b>${eur(C.crewH)}</b></div>`:''}<div class="awrow"><span>Aircraft delay cost</span><b>${eur(C.acCost)}</b></div>
  <p class="cap">Demo assumptions: closures over 3 hours cancel the leg and its return; shorter ones delay it to reopening, with 30 minutes recovered per turnaround. ${SCHED()?`Care €${WIFA.care2} per passenger over 2 h and €${WIFA.care5} over 5 h, rebooking €${WIFA.cancel}, hotel €${WIFA.hotel}. EU261 compensation of €250 or €400 is not due for extraordinary circumstances such as weather, ATC or security closures.`:'Business aviation: EU261 does not apply; cost is mainly aircraft and crew time.'} Hourly aircraft cost €${WIFA.acH(AC[0].type).toLocaleString('en-GB')} for ${AC[0].type}. Revenue loss is not included.</p></div>
- <div class="btns"><button class="btn" data-x="wifmsg">${IC.bell}Notify ${R.crew.length} crew via Aware</button><button class="btn gh" data-x="wiflog">Log this assessment</button></div>
+ <div class="btns">${R.crew.length?`<button class="btn" data-x="wifmsg">${IC.bell}Notify ${R.crew.length} crew via Aware</button>`:''}<button class="btn gh" data-x="wiflog">Log this assessment</button></div>
  <div class="sec">Affected legs<em>${R.legs.length}</em></div>${R.legs.length?`<div class="list">${R.legs.slice(0,60).map(lrow).join('')}</div>`:'<div class="bnone">No flights touch this airport in that window.</div>'}`}
 document.addEventListener('change',e=>{const id=e.target.id;if(!['wf_ap','wf_st','wf_du','wf_ca'].includes(id))return;const v=e.target.value;if(id==='wf_ap')WIF.ap=v;if(id==='wf_st')WIF.st=+v;if(id==='wf_du')WIF.dur=+v;if(id==='wf_ca')WIF.cause=v;const tv=cur();if(tv.v==='whatif')tv.ap=WIF.ap;renderPanel(false);onSelChange()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x="wiflog"],[data-x="wifmsg"]');if(!b)return;e.stopPropagation();const R=wifRun(WIF.ap,WIF.st,WIF.dur,WIF.cause);
- const what=`What-if: ${WIF.ap} closed ${WIF.dur} h from ${utc(R.s)}: ${R.legs.length} legs, ${R.crew.length} crew, ${R.P} passengers, ${eur(R.cost.tot*.75)} to ${eur(R.cost.tot*1.25)}`;
+ const what=`${WIF.ap} closed ${WIF.dur} h from ${utc(R.s)}: ${R.legs.length} legs, ${R.crew.length} crew, ${R.P} passengers, ${eur(R.cost.tot*.75)} to ${eur(R.cost.tot*1.25)}`;
  if(b.dataset.x==='wiflog'){logAct('What-if',what,'site:'+WIF.ap);toast('Assessment saved to the decision log');renderPanel(false);return}
  GRP.wif={title:`${WIF.ap} closure ${hhmm(R.s)} to ${hhmm(R.e)} UTC`,body:`${AP[WIF.ap][0]} may close from ${utc(R.s)} for ${WIF.dur} hours. Your rotation may be delayed or cancelled. Stand by for crew control and acknowledge this message.`,crew:R.crew,ref:'site:'+WIF.ap};openAlert('grp:wif')},true);
 
