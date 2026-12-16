@@ -3451,9 +3451,10 @@ rApts=function(list){return rtbl(['Airport','Country','Risk','Main drivers','Dep
 /* ---------- map: network airports with ICAO codes ---------- */
 LAYN.apt='Network airports (ICAO)';S.layers.apt=true;
 {const _ra3=resetAll;resetAll=function(){_ra3();S.layers.apt=true;renderMap()}}
-function aptMarks(){if(!S.layers.apt)return'';const sel=selection();const k=V.k;let h='';const aps=netAps();const showS=k>=1.6;
+function aptMarks(){if(!S.layers.apt)return'';const sel=selection();const k=V.k;let h='';const aps=netAps().sort((a,b)=>b.n-a.n);const showS=k>=2.6;const placed=[];
  for(const{ic}of aps){const A=AP[ic];const p=toS(proj(A[2],A[3]));if(p[0]<-30||p[1]<-30||p[0]>MWd+30||p[1]>MHd+30)continue;const R=aptRisk(ic);const c=R.v>=5?col(R.v):'#9fb3c8';const isSel=sel.site===ic;
-  h+=`<g class="apm mk" data-k="site" data-id="${ic}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="h" r="12" style="fill:transparent;stroke:none"/><circle r="${isSel?6:4.5}" fill="${c}" stroke="#0b1220" stroke-width="1.6"/>${isSel?'<circle r="9" fill="none" stroke="#fff" stroke-width="1.4"/>':''}<text x="8" y="-6">${ic}${showS&&R.v>=5?` <tspan fill="${c}">${f1(R.v)}</tspan>`:''}</text></g>`}
+  const lw=showS&&R.v>=5?58:34;const free=isSel||!placed.some(q=>Math.abs(q[0]-p[0])<q[2]+2&&p[0]-q[0]>-lw-2&&Math.abs(q[1]-p[1])<13);if(free)placed.push([p[0],p[1],lw]);
+  h+=`<g class="apm mk" data-k="site" data-id="${ic}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="h" r="12" style="fill:transparent;stroke:none"/><circle r="${isSel?6:4.5}" fill="${c}" stroke="#0b1220" stroke-width="1.6"/>${isSel?'<circle r="9" fill="none" stroke="#fff" stroke-width="1.4"/>':''}${free?`<text x="8" y="-6">${ic}${showS&&R.v>=5?` <tspan fill="${c}">${f1(R.v)}</tspan>`:''}</text>`:''}</g>`}
  return h}
 {const _ro3=renderOverlay;renderOverlay=function(){_ro3();ov.insertAdjacentHTML('afterbegin',aptMarks())}}
 
@@ -3463,10 +3464,11 @@ TG.insertAdjacentHTML('afterbegin','<svg id="tgraph" viewBox="0 0 730 30" preser
 function overallAt(h){let m=0;for(const s of SITS){const v=sitScore(s,h);if(v>m)m=v}return m}
 function tlEvents(){const ev=[];const net=new Set(netAps().map(a=>a.ic));
  for(const s of SITS){if(s.peak&&s.peak.h>=1&&s.peak.h<=72&&s.peak.v>=5)ev.push({h:s.peak.h,c:col(s.peak.v),k:'sit',id:s.id,t:`${s.short}: peak ${f1(s.peak.v)} at ${plus(s.peak.h).toLowerCase()}`})}
+ for(const s of SITS){let pv=sitScore(s,Math.max(0,S.t));for(let h=1;h<=72;h++){const v=sitScore(s,h);if(pv<7&&v>=7){ev.push({h,c:col(v),k:'sit',id:s.id,t:`${s.short} reaches act level (${f1(v)}) at +${h}h`});break}pv=v}}
  for(const d of ADIS){const[f]=disH(d);if(f>=.5&&f<=72&&(net.has(d.ic)||d.sev==='act'))ev.push({h:f,c:DISC[d.sev],k:'dis',id:d.id,t:`${d.ic} ${d.title}, from ${UTCD(d.from)} UTC`})}
  for(const a of ADVS){if(!advLive(a))continue;const f=(a.from-T0)/3600e3;if(f>=.5&&f<=72)ev.push({h:f,c:'#5cd8f7',k:'adv',id:a.id,t:`Own advisory starts: ${a.title}`})}
  return ev.sort((a,b)=>a.h-b.h)}
-let TEV=[];function drawTgraph(){const g=$('#tgraph');if(!g)return;let b='';for(let h=0;h<=72;h++){const v=overallAt(h);const y=30-Math.max(1.5,v/10*28);b+=`<rect x="${h*10+.5}" y="${y.toFixed(1)}" width="9" height="${(30-y).toFixed(1)}" rx="1.5" fill="${col(v)}" fill-opacity="${h<S.t-.01?.35:.85}"/>`}
+let TEV=[];function drawTgraph(){const g=$('#tgraph');if(!g)return;let b='';for(let h=0;h<=72;h++){const v=overallAt(h);const y=30-Math.max(2,clamp((v-3)/6,0,1)*28);b+=`<rect x="${h*10+.5}" y="${y.toFixed(1)}" width="9" height="${(30-y).toFixed(1)}" rx="1.5" fill="${col(v)}" fill-opacity="${h<S.t-.01?.35:.85}"/>`}
  b+=`<line id="tgcur" x1="${S.t*10+5}" x2="${S.t*10+5}" y1="0" y2="30" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;g.innerHTML=b;
  TEV=tlEvents();const lanes=[];$('#tevs').innerHTML=TEV.map((e,i)=>{let lane=0;while(lanes[lane]!=null&&e.h-lanes[lane]<3.2)lane++;lanes[lane]=e.h;return`<button class="tev" data-tev="${i}" style="left:${(e.h/72*100).toFixed(2)}%;--c:${e.c};--l:${Math.min(lane,2)}" title="${esc(e.t)}"><i></i></button>`}).join('')}
 $('#tevs').addEventListener('click',e=>{const b=e.target.closest('[data-tev]');if(!b)return;e.stopPropagation();const x=TEV[+b.dataset.tev];if(!x)return;stopPlay();setT(Math.min(72,Math.ceil(x.h)));
