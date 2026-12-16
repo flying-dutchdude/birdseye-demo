@@ -1045,6 +1045,18 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 .tb5 .wxb.off{color:var(--ink4);text-decoration:line-through;text-decoration-thickness:2px;background:rgba(255,255,255,.04)}
 .hbtns .mngb.ic{width:32px;height:32px;padding:0;justify-content:center;gap:0}
 .hbtns .mngb.ic svg{width:17px;height:17px}
+/* v5.2 district list layout */
+.dlist .row.dst{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.dlist .row.dst>.badge{flex:0 0 auto!important;width:auto!important;min-width:38px;margin-top:1px}
+.dlist .row.dst>.m{flex:1 1 auto;min-width:0}
+.dlist .row.dst .dbars{flex-wrap:nowrap;gap:14px}
+.dlist .row.dst .dn{display:block!important;font-size:12px}
+.row.dst:hover .dn{display:block!important}
+.dlist .row.dst:hover{background:rgba(255,255,255,.04)}
+.dpoly{cursor:pointer}.dpoly path:hover{fill-opacity:.4}
+.dlab text{pointer-events:none;paint-order:stroke;stroke:#0b1220;stroke-width:3.5px}
+.dlab .ds{font:800 15px var(--disp,inherit);fill:#fff}.dlab .dnm{font-size:10px;font-weight:700;letter-spacing:.06em;fill:rgba(230,240,255,.75)}
+.dgst{margin:10px 2px 0!important}
 </style>
 </head>
 <body>
@@ -4604,7 +4616,7 @@ function ncMarks(){const sel=selection();const k=V.k;let h='';const show=S.layer
 {const _sel5=selection;selection=function(){const s=_sel5();for(const v of S.stack){if(v.v==='ncity'){s.ncity=v.id;s.di=v.di}if(v.v==='whatif')s.site=WIF.ap}return s}}
 {const _tap5=onMapTap;onMapTap=function(target,e){const g=target.closest&&target.closest('[data-k]');if(g){const k=g.dataset.k,id=g.dataset.id;
   if(k==='ncity'){if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id});return}
-  if(k==='dist'){const[cid,di]=id.split(':');const tv=cur();if(tv.v==='ncity'&&tv.id===cid){tv.di=+di;renderPanel(false);renderMap()}else{if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id:cid,di:+di})}return}
+  if(k==='dist'){const[cid,di]=id.split(':');if(di==='x')return;const tv=cur();if(tv.v==='ncity'&&tv.id===cid){tv.di=+di;renderPanel(false);renderMap()}else{if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id:cid,di:+di})}return}
   if(k==='ntm'){if(cur().v==='ntm')S.stack.pop();nav({v:'ntm',id:+id});return}}
  _tap5(target,e)}}
 {const _osc5=onSelChange;onSelChange=function(w){_osc5(w);const tv=cur();
@@ -4644,6 +4656,57 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x="rsalert
 /* fictional situations are labelled everywhere */
 {const _vs=vSit;vSit=function(tv){const h=_vs(tv);const s=SITBY[tv.id];return s&&s.xt?`<div class="xtb">Fictional stress-test scenario</div>`+h:h}}
 if(XTREME){const p=document.createElement('div');p.id='xtflag';p.textContent='Stress scenario: includes fictional events';document.body.appendChild(p)}
+
+/* =====================================================================
+   5.2 Real district boundaries from OpenStreetMap (Overpass), cached per device
+   ===================================================================== */
+const DGEO={};/* city id -> {st:'load'|'ok'|'fail', lv, f:[{n,rings,c,di}]} */
+function dgKey(id){return'be_dist1_'+id}
+function dgSimplify(pts,tol){if(pts.length<4)return pts;const out=[pts[0]];let last=pts[0];for(let i=1;i<pts.length-1;i++){const p=pts[i];if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])>=tol){out.push(p);last=p}}out.push(pts[pts.length-1]);return out}
+function dgRings(rel){/* stitch outer member ways into closed rings */
+ const ws=rel.members.filter(m=>m.type==='way'&&m.role!=='inner'&&m.geometry).map(m=>m.geometry.map(g=>[+g.lat.toFixed(5),+g.lon.toFixed(5)]));const rings=[];
+ const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+ while(ws.length){let r=ws.shift();let grow=true;while(!eq(r[0],r[r.length-1])&&grow){grow=false;for(let i=0;i<ws.length;i++){const w=ws[i];
+   if(eq(r[r.length-1],w[0])){r=r.concat(w.slice(1))}else if(eq(r[r.length-1],w[w.length-1])){r=r.concat(w.slice(0,-1).reverse())}else if(eq(r[0],w[w.length-1])){r=w.concat(r.slice(1))}else if(eq(r[0],w[0])){r=w.slice(1).reverse().concat(r)}else continue;ws.splice(i,1);grow=true;break}}
+  if(r.length>3)rings.push(dgSimplify(r,.0007))}return rings}
+function dgCentroid(r){let a=0,x=0,y=0;for(let i=0,j=r.length-1;i<r.length;j=i++){const f=r[j][1]*r[i][0]-r[i][1]*r[j][0];a+=f;x+=(r[j][1]+r[i][1])*f;y+=(r[j][0]+r[i][0])*f}if(Math.abs(a)<1e-12)return r[0];return[y/(3*a),x/(3*a)]}
+function dgInside(pt,r){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const yi=r[i][0],xi=r[i][1],yj=r[j][0],xj=r[j][1];if(((yi>pt[0])!==(yj>pt[0]))&&(pt[1]<(xj-xi)*(pt[0]-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function dgAssign(c,G){/* each OSM area takes the analyst assessment of the district it contains or is nearest to */
+ for(const f of G.f){const big=f.rings.reduce((a,b)=>b.length>a.length?b:a,f.rings[0]);f.c=dgCentroid(big);let best=null,bd=1e9;
+  for(const d of c.d){const inA=f.rings.some(r=>dgInside(d.ll,r));const dist=hav(f.c[0],f.c[1],d.ll[0],d.ll[1]);const s=inA?-1:dist/(d.r*1.6);if(s<bd){bd=s;best=d}}
+  f.di=bd<=1?best.i:null}}
+async function dgLoad(c){if(DGEO[c.id]&&DGEO[c.id].st!=='fail')return;
+ try{const raw=localStorage.getItem(dgKey(c.id));if(raw){const G=JSON.parse(raw);G.st='ok';dgAssign(c,G);DGEO[c.id]=G;return}}catch(e){}
+ DGEO[c.id]={st:'load',f:[]};
+ let la0=90,la1=-90,lo0=180,lo1=-180;for(const d of c.d){if(c.ap.some(a=>AP[a]&&hav(d.ll[0],d.ll[1],AP[a][2],AP[a][3])<2.5))continue;const k=d.r/111*2.2;la0=Math.min(la0,d.ll[0]-k);la1=Math.max(la1,d.ll[0]+k);lo0=Math.min(lo0,d.ll[1]-k*2);lo1=Math.max(lo1,d.ll[1]+k*2)}
+ if(la0>la1){la0=c.ll[0]-.05;la1=c.ll[0]+.05;lo0=c.ll[1]-.1;lo1=c.ll[1]+.1}
+ const bb=[la0,lo0,la1,lo1].map(v=>v.toFixed(4)).join(',');
+ const q=`[out:json][timeout:40];(rel["boundary"="administrative"]["admin_level"~"^(9|10)$"](${bb});rel["boundary"="place"](${bb});rel["place"~"^(suburb|quarter|neighbourhood)$"](${bb}););out tags geom;`;
+ try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);
+  const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+  const rels=j.elements.filter(e=>e.type==='relation'&&e.tags&&e.tags.name&&e.members);
+  const by={};for(const e of rels){const lv=e.tags.admin_level||(e.tags.place?'p':'b');(by[lv]=by[lv]||[]).push(e)}
+  const pick=['10','9','p','b'].map(l=>[l,(by[l]||[]).length]).filter(([,n])=>n>=4&&n<=140);const lv=(pick.find(([l,n])=>n>=6)||pick[0]||[null])[0];
+  if(!lv)throw new Error('no district boundaries in OpenStreetMap');
+  const f=by[lv].map(e=>({n:e.tags.name,rings:dgRings(e)})).filter(x=>x.rings.length);
+  const G={st:'ok',lv,f,at:Date.now()};dgAssign(c,G);DGEO[c.id]=G;
+  try{localStorage.setItem(dgKey(c.id),JSON.stringify({lv,f:f.map(x=>({n:x.n,rings:x.rings})),at:G.at}))}catch(e){/* storage full: keep in memory */}
+ }catch(e){DGEO[c.id]={st:'fail',err:String(e.message||e),f:[]}}
+ if(cur().v==='ncity'&&cur().id===c.id){renderPanel(false);renderMap()}}
+function dgScore(c,f,h){if(f.di!=null)return dScore(c,c.d[f.di],h);const v=c.d.map(d=>dScore(c,d,h)).sort((a,b)=>a-b);return r1(Math.max(.6,v[0]*.8))}
+function dgPath(rings){return rings.map(r=>'M'+r.map(p=>{const s=toS(proj(p[0],p[1]));return s[0].toFixed(1)+' '+s[1].toFixed(1)}).join('L')+'Z').join('')}
+/* replace circles with real areas when they are loaded */
+{const _nm=ncMarks;ncMarks=function(){const sel=selection();const c=sel.ncity&&NCBY[sel.ncity];const G=c&&DGEO[c.id];
+ if(!c||!G||G.st!=='ok')return _nm();const t=S.t;let h='';
+ for(const f of G.f){const v=dgScore(c,f,t);const on=sel.di!=null&&f.di===sel.di;const an=f.di!=null;
+  h+=`<g class="dpoly mk" data-k="dist" data-id="${c.id}:${an?f.di:'x'}"><title>${esc(f.n)} · ${f1(v)}${an?' · '+esc(c.d[f.di].n):''}</title><path d="${dgPath(f.rings)}" fill="${col(v)}" fill-opacity="${on?.42:an?.26:.12}" stroke="${on?'#bfefff':'rgba(220,235,255,.55)'}" stroke-width="${on?2.2:1}" fill-rule="evenodd"/></g>`}
+ /* labels: score at the centre, names for larger areas */
+ for(const f of G.f){const p=toS(proj(f.c[0],f.c[1]));if(p[0]<0||p[1]<0||p[0]>MWd||p[1]>MHd)continue;const v=dgScore(c,f,t);const b=f.rings[0].map(q=>toS(proj(q[0],q[1])));const w=Math.max(...b.map(q=>q[0]))-Math.min(...b.map(q=>q[0]));
+  if(w<26)continue;h+=`<g class="dlab"><text x="${p[0].toFixed(1)}" y="${(p[1]+5).toFixed(1)}" text-anchor="middle" class="ds">${f1(v)}</text>${w>110?`<text x="${p[0].toFixed(1)}" y="${(p[1]-10).toFixed(1)}" text-anchor="middle" class="dnm">${esc(f.n.toUpperCase())}</text>`:''}</g>`}
+ const pm=toS(proj(c.ll[0],c.ll[1]));return h}}
+{const _vn=vNCity;vNCity=function(tv){const c=NCBY[tv.id];if(c)dgLoad(c);const G=c&&DGEO[c.id];let h=_vn(tv);
+ const st=!G||G.st==='load'?'<p class="small m2 dgst">Loading district boundaries from OpenStreetMap…</p>':G.st==='ok'?`<p class="small m2 dgst">${G.f.length} neighbourhoods on the map, boundaries © OpenStreetMap contributors. Each takes the assessment of the analyst area it lies in; areas without one get the city baseline.</p>`:`<p class="small m2 dgst">District boundaries could not be loaded (${esc(G.err||'offline')}); the map shows approximate areas.</p>`;
+ return h.replace('<div class="sec">Districts',st+'<div class="sec">Analyst areas')}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
