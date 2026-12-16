@@ -3079,7 +3079,7 @@ function attItems(){const t=S.t;const it=[];
  CREW.filter(c=>c.chkH>12).forEach(c=>it.push({k:'chk',st:'watch',v:5,c}));return it}
 function expoCounts(){const t=S.t;let now=0;for(const a of AC)if(expo('ac',a.tail,t).s>=5)now++;for(const c of CREW)if(expo('crew',c.id,t).s>=5)now++;
  let h72=0;const h0=Math.round(t);for(const k of['ac','crew'])for(const id in SER[k])if(SER[k][id].slice(h0).some(e=>e.s>=5))h72++;return{now,h72}}
-const topSit=()=>{const t=S.t;return SITS.map(s=>({s,v:sitScore(s,t)})).sort((a,b)=>b.v-a.v)[0]};
+let topSit=()=>{const t=S.t;return SITS.map(s=>({s,v:sitScore(s,t)})).sort((a,b)=>b.v-a.v)[0]};
 const SVCOL={act:STC.act,watch:STC.watch};
 function bGroup(title,tab,rows,none){return`<div class="bgh"><b>${title}</b><em>${rows.length}</em>${tab?`<button data-sb="${tab}">All ${IC.chev}</button>`:''}</div>${rows.length?`<div class="list">${rows.join('')}</div>`:`<div class="bnone">${none}</div>`}`}
 const BKN={sit:'Situations',fl:'Flights, next 24 hours',loc:'Places',chk:'Crew check-ins overdue'};
