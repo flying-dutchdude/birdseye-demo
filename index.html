@@ -897,7 +897,7 @@ button.rdim{cursor:pointer}button.rdim:hover{background:rgba(255,255,255,.05)}
 .ktile .l{font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink4)}
 .ktile b{font:800 20px/1 var(--disp);color:var(--ink)}.ktile b.w{color:var(--watch)}.ktile .s{font-size:12.5px;color:var(--ink3)}
 .bsev2{display:flex;align-items:center;gap:10px;margin:28px 2px 4px;padding-bottom:9px;border-bottom:2px solid var(--c,var(--line))}
-.bsev2.act{--c:var(--act)}.bsev2.watch{--c:var(--watch)}.bsev2.ctx{--c:var(--line)}
+.bsev2.lv-act{--c:var(--act)}.bsev2.lv-watch{--c:var(--watch)}.bsev2.ctx{--c:var(--line)}
 .bsev2 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .bsev2 h3{margin:0;font:800 19px/1.1 var(--disp);color:var(--ink);letter-spacing:-.01em}
 .bsev2 em{margin-left:auto;font-style:normal;font:800 19px/1 var(--disp);color:var(--c)}
@@ -3626,7 +3626,7 @@ drawSbar=function(){drawPnav()};
 /* ---------- Network pane ---------- */
 OVN.brief='Network';{const p=PNAV.find(x=>x[0]==='brief');if(p)p[1]='Network'}
 bSev=function(st,title,items,none){const tabOf={sit:'sit',fl:'fl',loc:'loc',chk:'duty',dis:'dis'};
- let h=`<div class="bsev2 ${st}" id="br_${st}"><span class="dot"></span><h3>${title}</h3><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
+ let h=`<div class="bsev2 lv-${st}" id="br_${st}"><span class="dot"></span><h3>${title}</h3><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
  for(const k of['sit','fl','dis','loc','chk']){const g=items.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||(a.L&&b.L?a.L.dep-b.L.dep:0));if(!g.length)continue;
   h+=`<div class="bgh"><b>${BKN[k]}</b><em>${g.length}</em><button data-sb="${tabOf[k]}">All ${IC.chev}</button></div><div class="list">${g.map(bRow).join('')}</div>`}return h};
 BKN.fl='Flights';
