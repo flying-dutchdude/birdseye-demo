@@ -1038,6 +1038,13 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 .tb5 .t3.c.al{width:auto;align-items:center;padding:0 8px;text-align:center}
 .tb5 .scb{flex-direction:row}.tb5 .scb .trd{display:grid}
 #kpis .tb5 .scb{flex-direction:row!important;align-items:center!important;gap:5px!important}
+
+#kpis .tb5 .scb{height:32px;padding:0 8px 0 10px}#kpis .tb5 .scb>b{font:800 21px/1 var(--disp);font-variant-numeric:tabular-nums}
+.tb5 .wxb{min-width:46px;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.06em;padding:0 10px;border-radius:10px}
+.tb5 .wxb.on{color:#5ab8ff;background:rgba(90,184,255,.14)}
+.tb5 .wxb.off{color:var(--ink4);text-decoration:line-through;text-decoration-thickness:2px;background:rgba(255,255,255,.04)}
+.hbtns .mngb.ic{width:32px;height:32px;padding:0;justify-content:center;gap:0}
+.hbtns .mngb.ic svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -4305,6 +4312,8 @@ const H5=36e5;const h32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.ch
 TRI.flat=['<path d="M6.5 2.5h11L12 8.5z" fill="currentColor" stroke="none"/><path d="M6.5 21.5h11L12 15.5z" fill="currentColor" stroke="none"/><rect x="4.5" y="11" width="15" height="2" rx="1" fill="currentColor" stroke="none"/>','Stable'];
 TRI.up=['<path d="M12 3l7 8.5h-4.5V21h-5v-9.5H5z" fill="currentColor" stroke="none"/>','Rising'];
 TRI.down=['<path d="M12 21l7-8.5h-4.5V3h-5v9.5H5z" fill="currentColor" stroke="none"/>','Easing'];
+if(!(OPS.display||{}).hz5){OPS.display={...(OPS.display||{}),hz:72,hz5:1};HZ=72;saveOps()}
+const WXON=()=>!OPS.display||OPS.display.wx!==false;
 const svg24=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;const nu=unread().length;const tr=trendWin();const ti=TRI[tr];
  $('#kpis').innerHTML=`<div class="tb3 tb5"><div class="hz" title="Look-ahead window for the overall score, act and watch">${[24,48,72].map(h=>`<button data-hz="${h}" class="${HZ===h?'on':''}">${h}h</button>`).join('')}</div>
@@ -4312,7 +4321,9 @@ drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x
  <span class="tsep"></span>
  <button class="t3 c a${na?'':' zero'}" data-tb="act" title="Items at act level, ${fmtHz()}"><b>${na}</b><span>Act</span></button>
  <button class="t3 c w${nw?'':' zero'}" data-tb="watch" title="Items at watch level, ${fmtHz()}"><b>${nw}</b><span>Watch</span></button>
- <button class="t3 c al${nu?'':' zero'}" data-tb="alerts" title="Unread alerts from the last 48 hours">${IC.bell}<b>${nu}</b><span>Alerts</span></button></div>`;drawPnav()};
+ <button class="t3 c al${nu?'':' zero'}" data-tb="alerts" title="Unread alerts from the last 48 hours">${IC.bell}<b>${nu}</b><span>Alerts</span></button>
+ <button class="t3 wxb${WXON()?' on':' off'}" data-tb="wx" title="${WXON()?'Weather is included in risk scores. Click to exclude it.':'Weather is excluded from risk scores. Click to include it.'}">WX</button></div>`;drawPnav()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tb="wx"]');if(!b)return;e.stopPropagation();const on=!WXON();OPS.display={...(OPS.display||{}),wx:on};saveOps();WMEMO.clear();RAP_MEMO.clear();logAct('Settings',on?'Included weather in risk scores (WX on)':'Excluded weather from risk scores (WX off)','');refreshAll();toast(on?'Weather included in risk scores':'Weather excluded from risk scores')},true);
 
 /* ---------- layer rail: ALL and the expand arrow stay fixed on top ---------- */
 {const i=LRAIL.findIndex(x=>x[0]==='city');const CITYIC=SV('<path d="M4 20V9l5-3v14M9 20V4l6 3v13M15 20v-9l5 2v7M3 20h18"/>');
@@ -4416,17 +4427,17 @@ function ntMarks(){if(!S.layers.ntm)return'';const ms=ntNow();let h='';
 
 /* airport risk gets weather and NOTAM drivers */
 {const _ar=aptRisk;aptRisk=function(ic){const R=_ar(ic);if(R._v5)return R;const t=S.t;
- const w=wxWin(ic,t,t+24);R.d.splice(4,0,{k:'wx',n:'Winter weather',v:w?r1(w.w.v):0,why:w?`${w.w.why}${w.h>t+.5?', '+plus(w.h).toLowerCase():', now'} · de-icing ${w.w.de.toLowerCase()}`:'No METAR or TAF',nav:null});
+ const w=wxWin(ic,t,t+24);R.d.splice(4,0,{k:'wx',n:'Winter weather',v:w&&WXON()?r1(w.w.v):0,why:!WXON()?'Excluded from scores (WX off)'+(w?': '+w.w.why.toLowerCase():''):w?`${w.w.why}${w.h>t+.5?', '+plus(w.h).toLowerCase():', now'} · de-icing ${w.w.de.toLowerCase()}`:'No METAR or TAF',nav:null});
  const{mine,area}=ntFor(ic);const all=[...mine,...area.map(n=>({...n,v:n.v*.8}))];const top=all.sort((a,b)=>b.v-a.v)[0];
  R.d.splice(5,0,{k:'ntm',n:'NOTAMs',v:top?r1(top.v):0,why:top?`${top.k}: ${top.e.slice(0,70).toLowerCase()}${top.e.length>70?'…':''}`:'None significant',nav:null});
  R.v=Math.max(...R.d.map(x=>x.v));R.top=[...R.d].sort((a,b)=>b.v-a.v).filter(x=>x.v>0);R._v5=1;return R}}
 /* act and watch: winter weather at network airports */
 {const _ai5=attItems;attItems=function(){const it=[..._ai5()];const t=S.t;const hz=Math.min(HZ,24);
- for(const{ic}of netAps()){const w=wxWin(ic,t,t+hz);if(!w||w.w.v<5.5)continue;it.push({k:'wx',st:w.w.v>=7?'act':'watch',v:w.w.v,ic,w})}return it}}
+ if(WXON())for(const{ic}of netAps()){const w=wxWin(ic,t,t+hz);if(!w||w.w.v<5.5)continue;it.push({k:'wx',st:w.w.v>=7?'act':'watch',v:w.w.v,ic,w})}return it}}
 BKN.wx='Winter weather';
 {const _br5=bRow;bRow=function(x){if(x.k!=='wx')return _br5(x);const A=AP[x.ic];return`<button class="row" data-nav="site:${x.ic}"><span class="sv" style="background:${col(x.w.w.v)}"></span><div class="m"><b>${x.ic} ${esc(x.w.w.why)}</b><span>${esc(A[1])} · ${x.w.h>S.t+.5?plus(x.w.h):'Now'} · de-icing ${x.w.w.de.toLowerCase()}</span></div>${IC.chev}</button>`}}
 bSev=function(st,title,items,none){const tabOf={sit:'sit',fl:'fl',loc:'loc',chk:'duty',dis:'dis',wx:'apt'};
- let h=`<div class="bsev ${st}" id="br_${st}"><span class="dot"></span><b>${title}</b><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
+ let h=`<div class="bsev2 lv-${st}" id="br_${st}"><span class="dot"></span><h3>${title}</h3><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
  for(const k of['sit','fl','wx','dis','loc','chk']){const g=items.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||(a.L&&b.L?a.L.dep-b.L.dep:0));if(!g.length)continue;
   h+=`<div class="bgh"><b>${BKN[k]}</b><em>${g.length}</em><button data-sb="${tabOf[k]}">All ${IC.chev}</button></div><div class="list">${g.map(bRow).join('')}</div>`}return h};
 /* weather markers on the map */
@@ -4551,7 +4562,7 @@ setInterval(()=>{const v=cur().v;if(v==='msg'||(v==='ov'&&ovTab(S.stack[0])==='d
 /* unacknowledged messages raise an alert */
 {const _af5=alertFeed;alertFeed=function(){const out=[..._af5()];const now=Date.now();
  for(const m of OPS.msgs){if(now-m.t>48*H5)continue;const c=msgSum(m);if(c.over)out.push({id:'msg:'+m.id+':'+c.over,h:-(now-m.t)/H5,sev:'watch',kind:'Crew reach',title:`${c.over} crew have not acknowledged: ${m.title}`,sub:`Sent ${UTCD(m.t)} UTC`,nav:'msg:'+m.id})}
- for(const{ic}of netAps()){const w=wxWin(ic,S.t,S.t+12);if(w&&w.w.v>=7)out.push({id:`wx:${ic}:${w.w.why}`,h:0,sev:'act',kind:'Winter weather',title:`${ic} ${w.w.why}`,sub:`${AP[ic][1]} · ${w.h>S.t+.5?plus(w.h):'now'} · de-icing ${w.w.de.toLowerCase()}`,nav:'site:'+ic})}
+ if(WXON())for(const{ic}of netAps()){const w=wxWin(ic,S.t,S.t+12);if(w&&w.w.v>=7)out.push({id:`wx:${ic}:${w.w.why}`,h:0,sev:'act',kind:'Winter weather',title:`${ic} ${w.w.why}`,sub:`${AP[ic][1]} · ${w.h>S.t+.5?plus(w.h):'now'} · de-icing ${w.w.de.toLowerCase()}`,nav:'site:'+ic})}
  const ms=ntNow();for(const n of NOTAMS){if(n.v<5||!ntOn(n,ms))continue;if(!n.fir&&!netAps().some(a=>a.ic===n.loc))continue;out.push({id:'ntm:'+n.id,h:Math.max(-47,(n.f-ms)/H5),sev:'watch',kind:'NOTAM',title:`${n.loc} ${n.k}: ${n.e.slice(0,60)}${n.e.length>60?'…':''}`,sub:ntWhen(n),nav:n.fir?'ntm:'+n.i:'site:'+n.loc})}
  return out}}
 
@@ -4614,7 +4625,7 @@ const LISTX={};document.addEventListener('click',e=>{if(e.target.closest('[data-
 {const _pp5=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp5(stack,anim);const V5={ncity:vNCity,whatif:vWhatIf,log:vLog,msg:vMsg,ntm:vNtm};
  if(stack.length>1&&V5[tv.v])r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${V5[tv.v](tv)}</div>`;
  const pv=stack[stack.length-2];const PN={ncity:pv&&NCBY[pv.id]?NCBY[pv.id].city:'City',whatif:'What-if',log:'Decision log',msg:'Message',ntm:'NOTAM'};if(pv&&PN[pv.v])r.head=r.head.replace(/Back<\/button>/,PN[pv.v]+'</button>');
- if(stack.length===1&&ovTab(stack[0])==='brief'){const B=(x,n,p)=>`<button class="mngb" data-x="${x}">${svgI(p)}${n}</button>`;r.head=r.head.replace('<span class="hbtns">','<span class="hbtns">'+B('openwhatif','What-if','<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 13.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 6.5c2 0 3.5 1.3 3.5 3 0 2.4-2.6 2.4-2.6 4.4h-1.8c0-3 2.6-3 2.6-4.4 0-.8-.7-1.4-1.7-1.4s-1.7.6-1.8 1.5H8.4C8.5 8 10 6.5 12 6.5z"/>')+B('openlog','Log','<path d="M5 3h11l3 3v15H5zm3 6v1.6h8V9zm0 4v1.6h8V13zm0 4v1.6h5V17z"/>'))}
+ if(stack.length===1&&ovTab(stack[0])==='brief'){r.head=r.head.replace(/<button class="mngb" data-x="([^"]+)">(<svg[\s\S]*?<\/svg>)([^<]+)<\/button>/g,'<button class="mngb ic" data-x="$1" title="$3" aria-label="$3">$2</button>');const B=(x,n,p)=>`<button class="mngb" data-x="${x}">${svgI(p)}${n}</button>`;r.head=r.head.replace('<span class="hbtns">','<span class="hbtns">'+B('openwhatif','What-if','<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 13.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 6.5c2 0 3.5 1.3 3.5 3 0 2.4-2.6 2.4-2.6 4.4h-1.8c0-3 2.6-3 2.6-4.4 0-.8-.7-1.4-1.7-1.4s-1.7.6-1.8 1.5H8.4C8.5 8 10 6.5 12 6.5z"/>')+B('openlog','Decision log','<path d="M5 3h11l3 3v15H5zm3 6v1.6h8V9zm0 4v1.6h8V13zm0 4v1.6h5V17z"/>'));r.head=r.head.replace(/<button class="mngb" data-x="([^"]+)">(<svg[\s\S]*?<\/svg>)([^<]+)<\/button>/g,'<button class="mngb ic" data-x="$1" title="$3" aria-label="$3">$2</button>')}
  return r}}
 /* network report and handover mention winter weather */
 {const _rn=rptNetwork;rptNetwork=function(){logAct('Report','Created the network PDF report','');return _rn()}}
