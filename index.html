@@ -827,6 +827,7 @@ button.rdim{cursor:pointer}button.rdim:hover{background:rgba(255,255,255,.05)}
  #print .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}#print .sign div{border-top:1px solid #999;padding-top:6px;color:#555}
  #print .pf{margin-top:22px;border-top:1px solid #ccc;padding-top:6px;font-size:7.5pt;color:#777}
 }
+#pnav{grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 6px 6px}#pnav button{font-size:11.5px;padding:8px 0 7px}#pnav button svg{width:21px;height:21px}
 </style>
 </head>
 <body>
@@ -1599,7 +1600,7 @@ if(NORRA){
  const walk=o=>{if(typeof o==='string')return o.replace(/Corvane/g,'Norra');if(Array.isArray(o))return o.map(walk);if(o&&typeof o==='object'){for(const k in o)o[k]=walk(o[k]);return o}return o};
  SITS.forEach(walk);
  const s3=SITS.find(s=>s.id==='S3');s3.region='Baltic Sea and Gulf of Finland · en route and approach';
- s3.zones.push({ll:[60.1,27.6],w:.9,r:[[0,170],[72,190]]},{ll:[62.6,30.4],w:.7,r:[[0,120],[72,130]]});
+ s3.zones.push({ll:[60.0,28.4],w:.85,r:[[0,95],[72,110]]},{ll:[62.8,30.9],w:.75,r:[[0,95],[72,110]]});
  s3.nar.bluf='GNSS interference will almost certainly continue over the Baltic Sea and the eastern Gulf of Finland for the next three days. It affects Norra routes to Tallinn, Riga, Vilnius and eastern Finland, and is spreading south-west.';
  s3.events.push({id:'E5',t:-9,place:'Eastern Finland · Joensuu approach',ll:[62.66,29.61],title:'Norra crew: GPS loss on approach',ver:'Corroborated',sig:['J2'],text:'An ATR crew lost GPS on the RNP approach into Joensuu and continued on the ILS. Consistent with the interference along the eastern border.'});
  SITS.push({id:'S7',code:'SIT-2622',title:'Hoax bomb threats, Baltic and Finnish airports',short:'Baltic hoax threats',region:'Baltic states and Finland · 4 airports',cats:['Physical','Hoax','Multi-site'],
@@ -1708,6 +1709,11 @@ const CREW_SRC=OPS.crew||DEF_CREW;
 (function remap(){const ks=Object.keys(REN);
  const walk=o=>{if(typeof o==='string'){for(const k of ks)o=o.split(k).join(REN[k]);return o}if(Array.isArray(o))return o.map(walk);if(o&&typeof o==='object'){for(const k in o)o[k]=walk(o[k]);return o}return o};
  SITS.forEach(s=>{if(ks.length){s.actions=walk(s.actions);s.nar=walk(s.nar)}s.actions.forEach(a=>{if(a.a)a.a=a.a.filter(t=>!GONE.has(t)&&FLEET.some(f=>f[0]===t))})})})();
+if(NORRA){
+ if(!OPS.advs)OPS.advs=[{id:'A1',title:'Copenhagen: extra holding fuel on evening rotations',cat:'Security',sev:3,scope:'airport',ap:'EKCH',r:15,from:T0-2*3600e3,to:T0+70*3600e3,
+  text:'Following repeated drone sightings near Copenhagen (Nordic drones situation): plan 20 minutes extra holding fuel on arrivals after 16:00 UTC, with Billund and Malmö as alternates. Crews report any sighting to the security desk.',src:'Norra security desk',demo:true}];
+ if(!OPS.watch)OPS.watch=[{id:'M1',kind:'city',ref:'A:EFHK',r:30},{id:'M2',kind:'hotel',ap:'EFOU',name:'Crew hotel, Oulu'},{id:'M3',kind:'hotel',ap:'EFJO',name:'Crew hotel, Joensuu'},{id:'M4',kind:'city',ref:'A:EKCH',r:30},{id:'M5',kind:'country',ref:'EE'},{id:'M6',kind:'country',ref:'LT'}];
+}
 
 (function shiftScenario(){const sh=kf=>kf.forEach(p=>p[0]-=H0);
  FLEET.forEach(f=>f[3].forEach(L=>L[2]-=H0));
@@ -3092,7 +3098,7 @@ function aptRisk(ic){const key=ic+'@'+Math.round(S.t)+'#'+ADVS.length+'#'+((OPS.
  d.push({k:'cty',n:'Country',v:C?C.score*.8:0,why:C?`${C.name} ${f1(C.score)}, ${bandWord(C.score).toLowerCase()}`:'No country profile'});
  let sit=null;for(const s of SITS){if(!s.zones)continue;for(const z of s.zones){const c=zC(z);const dd=hav(lat,lon,c[0],c[1]);for(let h=Math.max(0,Math.floor(S.t));h<=72;h+=2){const r=interp(z.r,h);if(r>0&&dd<=r){const v=sitScore(s,h)*z.w;if(!sit||v>sit.v)sit={v,s,h}}}}}
  d.push({k:'sit',n:'Situations',v:sit?sit.v:0,why:sit?`${sit.s.short}, ${f1(sit.v)} ${plus(sit.h).toLowerCase()}`:'No situation zone in the next 72 hours',nav:sit?'sit:'+sit.s.id:null});
- const g=GNSS.filter(g=>hav(lat,lon,g.lat,g.lon)<=45).sort((a,b)=>b.p-a.p)[0];const gv=!g?0:g.p>=10?Math.min(8,6+g.p/20):g.p>2?4.5:g.d?3:1.5;
+ const g=GNSS.filter(g=>hav(lat,lon,g.lat,g.lon)<=45).sort((a,b)=>b.p-a.p)[0];const gv=!g?0:g.p>=10?Math.min(6.5,5+g.p/30):g.p>2?4:g.d?3:1.5;
  d.push({k:'gnss',n:'GNSS interference',v:gv,why:g?`${g.p}% of aircraft affected nearby, ${g.d} of 7 days above 10%`:'No interference reported nearby',nav:g?'gnss:'+g.i:null});
  const ez=czibAt(lat,lon);d.push({k:'air',n:'Airspace (EASA)',v:ez.length?(ez.some(h=>h.z.cat==='no')?8.5:6.5):0,why:ez.length?ez.map(h=>h.z.title).join('; '):'No EASA conflict zone',nav:ez.length?'easa:'+ez[0].i:null});
  const ds=ADIS.filter(x=>x.ic===ic&&disLive(x));const dv=ds.length?Math.max(...ds.map(x=>x.sev==='act'?7.5:x.sev==='watch'?5.5:3.5)):0;
@@ -3365,7 +3371,7 @@ function disMarks(){if(!S.layers.dis)return'';const sel=selection();let h='';for
 {const _ro2=renderOverlay;renderOverlay=function(){_ro2();ov.insertAdjacentHTML('afterbegin',firLabels());ov.insertAdjacentHTML('beforeend',disMarks())}}
 {const _rm2=renderMap;renderMap=function(){_rm2();paintFir()}}
 {const _tap2=onMapTap;onMapTap=function(target,e){const g=target.closest&&target.closest('[data-k]');if(g&&g.dataset.k==='dis'){if(cur().v==='dis')S.stack.pop();nav({v:'dis',id:g.dataset.id});return}_tap2(target,e)}}
-{const _dl=drawLegend;drawLegend=function(){_dl();const L=$('#legend');if(!L)return;let h='';
+{const _dl=drawLegend;drawLegend=function(){_dl();const L=$('#legend .lgb')||$('#legend');if(!L)return;let h='';
  if(S.layers.firl||S.layers.firu)h+=`<div class="r">${S.layers.firl?'<span class="firk lo"></span>FIR, lower':''}${S.layers.firu?`<span class="firk up"${S.layers.firl?' style="margin-left:8px"':''}></span>UIR, upper`:''}</div>`;
  if(S.layers.dis)h+=`<div class="r"><span class="disk"></span>Reported airport disruption</div>`;if(h)L.insertAdjacentHTML('beforeend',h)}}
 
