@@ -872,6 +872,48 @@ button.rdim{cursor:pointer}button.rdim:hover{background:rgba(255,255,255,.05)}
 @keyframes nbf{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 0%,transparent);opacity:1}50%{opacity:.55;transform:scale(1.12)}}
 #pnav .nb.a.fl{animation-name:nbfa}@keyframes nbfa{0%,100%{box-shadow:0 0 0 0 rgba(255,69,58,.7)}50%{box-shadow:0 0 0 6px rgba(255,69,58,0);transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){#pnav .nb.fl{animation:none}}
+/* v4.2 */
+#app.nosbar{grid-template-rows:var(--th) 0 1fr}
+/* top bar */
+.tb3{display:flex;align-items:center;gap:2px;height:46px;padding:3px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.tb3 .hz{display:flex;gap:1px;padding:2px;border-radius:9px;background:rgba(0,0,0,.25);margin-right:4px}
+.tb3 .hz button{height:30px;padding:0 8px;border-radius:7px;font:700 12px/1 var(--ui);color:var(--ink4)}
+.tb3 .hz button.on{background:rgba(255,255,255,.12);color:var(--ink)}
+.tb3 .hz button:hover{color:var(--ink)}
+.t3{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:10px;color:var(--ink)}
+.t3:hover{background:rgba(255,255,255,.07)}
+.t3.sc span{display:flex;flex-direction:column;line-height:1.15;text-align:left}.t3.sc b{font-size:14px;font-weight:750}.t3.sc i{font-style:normal;font-size:12px;color:var(--ink3);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3.c{border-left:1px solid var(--line2);border-radius:0 10px 10px 0;margin-left:2px}
+.t3.c b{font:800 18px/1 var(--disp);color:var(--c);font-variant-numeric:tabular-nums}
+.t3.c span{font-size:12.5px;font-weight:650;color:var(--ink3)}
+.t3.c.a{--c:var(--act)}.t3.c.w{--c:var(--watch)}.t3.c.al{--c:var(--cyan)}.t3.c.zero{--c:var(--ink4)}
+.t3.c.al svg{width:17px;height:17px;color:var(--c)}
+.t3.c.a::before,.t3.c.w::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c)}
+@media (max-width:1300px){.t3.c span,.t3.sc i{display:none}.t3{padding:0 9px}}
+/* network pane */
+.ktiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.ktile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid var(--line2);text-align:left}
+.ktile:hover{background:rgba(255,255,255,.08)}
+.ktile .l{font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink4)}
+.ktile b{font:800 20px/1 var(--disp);color:var(--ink)}.ktile b.w{color:var(--watch)}.ktile .s{font-size:12.5px;color:var(--ink3)}
+.bsev2{display:flex;align-items:center;gap:10px;margin:28px 2px 4px;padding-bottom:9px;border-bottom:2px solid var(--c,var(--line))}
+.bsev2.act{--c:var(--act)}.bsev2.watch{--c:var(--watch)}.bsev2.ctx{--c:var(--line)}
+.bsev2 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.bsev2 h3{margin:0;font:800 19px/1.1 var(--disp);color:var(--ink);letter-spacing:-.01em}
+.bsev2 em{margin-left:auto;font-style:normal;font:800 19px/1 var(--disp);color:var(--c)}
+.bsev2+.bgh{margin-top:12px}.bsev2.ctx+.list{margin-top:10px}
+.ovsum{margin:2px 2px 12px;font-size:13.5px;color:var(--ink3)}.ovsum b{font:800 16px/1 var(--disp);color:var(--ink)}.ovsum em{font-style:normal;color:var(--watch);font-weight:700}.ovsum .lnk{color:var(--cyan);font-weight:650;padding:0}
+/* alerts */
+.row.alr .m b{display:flex;align-items:center;gap:7px}.row.alr .ud{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(92,216,247,.2)}
+.row.alr:not(.new){opacity:.7}.row.alr:not(.new) .m b{font-weight:600}
+.row.alr .ago{font-size:12px;color:var(--ink4);white-space:nowrap;margin-left:6px}
+/* round badges */
+#pnav .nb{min-width:0;width:18px;height:18px;padding:0;border-radius:50%;font:800 10.5px/18px var(--disp);letter-spacing:-.03em}
+/* timeline markers on the graph */
+#tevs{top:12px;height:28px}
+.tev{margin-top:-9px}
+#tevtip{position:absolute;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:5;min-width:220px;max-width:320px;padding:9px 12px;border-radius:10px;background:#172131;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;flex-direction:column;gap:3px;pointer-events:none}
+#tevtip.on{display:flex}#tevtip b{font-size:13.5px;line-height:1.3}#tevtip span{font-size:12.5px;color:var(--ink3)}#tevtip em{font-style:normal;font-size:12px;color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -3518,6 +3560,131 @@ function navCounts(){const t=S.t;const it=attItems();const c={};const cnt=(a,w)=
 
 function aptHide(c){return S.layers.apt&&c.icao&&netAps().some(a=>a.ic===c.icao)}
 drawTgraph();
+
+/* =====================================================================
+   v4.2: fixed look-ahead window (24/48/72h) for the top bar, alerts feed with unread state,
+   Network pane, secondary status bar folded into categories, timeline markers on the graph,
+   company sites as pre-saved places
+   ===================================================================== */
+let HZ=(OPS.display&&OPS.display.hz)||24;
+const atNow=f=>{const t0=S.t;S.t=0;try{return f()}finally{S.t=t0}};
+let WMEMO=new Map();const wkey=()=>HZ+'|'+ADVS.length+'|'+MONS().length+'|'+(OPS.ras||[]).length+'|'+Math.floor(Date.now()/6e4);
+const wm=(k,f)=>{const key=k+'#'+wkey();if(WMEMO.has(key))return WMEMO.get(key);if(WMEMO.size>200)WMEMO.clear();const v=f();WMEMO.set(key,v);return v};
+const sitWin=s=>{let v=0,h0=0;for(let h=0;h<=HZ;h++){const x=sitScore(s,h);if(x>v){v=x;h0=h}}return{v,h:h0}};
+/* act and watch over the window from now, independent of the timeline */
+attItems=function(){return wm('att',()=>atNow(()=>{const it=[];
+ SITS.forEach(s=>{const w=sitWin(s);const st=stOf(w.v);if(st!=='ok')it.push({k:'sit',st,v:w.v,s,h:w.h})});
+ allLegs().forEach(({a,L})=>{if(L.arr<0||L.dep>HZ)return;const m=legMax(a,L);const st=stOf(m);if(st!=='ok')it.push({k:'fl',st,v:m,a,L})});
+ const seen=new Set();ALL_AL().forEach(x=>{if(x.sev==='info')return;const key=x.title+'|'+x.nav;if(seen.has(key))return;seen.add(key);it.push({k:'loc',st:x.sev,v:x.sev==='act'?7:5,x})});
+ CREW.filter(c=>c.chkH>12).forEach(c=>it.push({k:'chk',st:'watch',v:5,c}));
+ const net=new Set(netAps().map(a=>a.ic));ADIS.forEach(d=>{if(!net.has(d.ic)||d.sev==='info')return;const[f,e]=disH(d);if(e<=0||f>HZ)return;it.push({k:'dis',st:d.sev,v:d.sev==='act'?7.5:5.5,d})});
+ return it}))};
+topSit=function(){return wm('top',()=>SITS.map(s=>{const w=sitWin(s);return{s,v:w.v,h:w.h}}).sort((a,b)=>b.v-a.v)[0])};
+const expoWin=()=>wm('exp',()=>{let now=0,win=0;for(const k of['ac','crew'])for(const id in SER[k]){const a=SER[k][id];if(a[0]&&a[0].s>=5)now++;if(a.slice(0,HZ+1).some(e=>e.s>=5))win++}return{now,win}});
+const fmtHz=()=>`next ${HZ}h`;
+function setHZ(h){HZ=h;OPS.display={...(OPS.display||{}),hz:h};saveOps();WMEMO.clear();drawTop();renderPanel(false)}
+{const _rf2=refreshAll;refreshAll=function(){WMEMO.clear();_rf2()}}
+
+/* ---------- alerts feed ---------- */
+if(!OPS.read)OPS.read={};
+function alertFeed(){return wm('feed',()=>atNow(()=>{const out=[];const net=new Set(netAps().map(a=>a.ic));
+ for(const s of SITS){const st=stOf(sitScore(s,0));for(const e of s.events){if(e.t>0||e.t<-48)continue;out.push({id:`ev:${s.id}:${e.id}`,h:e.t,sev:st==='ok'?'info':st,kind:'Event',title:e.title,sub:`${s.short}${e.place?' · '+e.place:''}`,nav:`evt:${s.id}:${e.id}`})}
+  const w=sitWin(s);if(w.v>=7&&sitScore(s,0)<7)out.push({id:`sitact:${s.id}:${Math.round((T0/36e5)+w.h)}`,h:0,sev:'act',kind:'Forecast',title:`${s.short} expected to reach act level`,sub:`Peak ${f1(w.v)} ${plus(w.h).toLowerCase()}`,nav:`sit:${s.id}`})}
+ const seen=new Set();for(const x of ALL_AL()){if(x.sev==='info')continue;const id='loc:'+x.title+'|'+x.nav;if(seen.has(id))continue;seen.add(id);const L=monLoc(x.m);out.push({id,h:0,sev:x.sev,kind:'Place',title:x.title,sub:`${L?L.label:''}${x.src?' · '+x.src:''}`,nav:x.nav})}
+ for(const d of ADIS){if(!disLive(d))continue;if(!net.has(d.ic)&&d.sev!=='act')continue;out.push({id:'dis:'+d.id,h:Math.min(0,disH(d)[0]),sev:net.has(d.ic)?d.sev:'info',kind:'Disruption',title:`${d.ic} ${d.title}`,sub:disWhen(d),nav:'dis:'+d.id})}
+ allLegs().forEach(({a,L})=>{if(L.arr<0||L.dep>HZ)return;const m=legMax(a,L);if(m<7)return;out.push({id:`fl:${a.tail}:${L.f}:${L.t}:${Math.round(T0/6e4+L.dep*60)}`,h:0,sev:'act',kind:'Flight',title:`${a.tail} ${L.f} → ${L.t} at act level`,sub:`${dayStr(L.dep)} ${hhmm(L.dep)} UTC · RiskScore ${f1(m)}`,nav:'ac:'+a.tail})});
+ CREW.filter(c=>c.chkH>12).forEach(c=>out.push({id:'chk:'+c.id,h:-c.chkH,sev:'watch',kind:'Duty of care',title:`${c.name}: check-in overdue`,sub:`${c.role}${c.tail?' · '+c.tail:''} · last ${ago(-c.chkH)}`,nav:'crew:'+c.id}));
+ const R={act:0,watch:1,info:2};return out.sort((a,b)=>R[a.sev]-R[b.sev]||b.h-a.h)}))}
+const unread=()=>alertFeed().filter(a=>!OPS.read[a.id]);
+function markRead(id){if(OPS.read[id])return;OPS.read[id]=Date.now();saveOps();WMEMO.clear();drawTop()}
+function vAlerts(){const F=alertFeed();const U=F.filter(a=>!OPS.read[a.id]),Rd=F.filter(a=>OPS.read[a.id]);
+ const row=a=>`<button class="row alr${OPS.read[a.id]?'':' new'}" data-alr="${esc(a.id)}" data-nav="${esc(a.nav)}"><span class="sv" style="background:${a.sev==='act'?STC.act:a.sev==='watch'?STC.watch:'#8fa3bf'}"></span><div class="m"><b>${OPS.read[a.id]?'':'<i class="ud"></i>'}${esc(a.title)}</b><span>${esc(a.kind)} · ${esc(a.sub)}</span></div><span class="ago">${a.h<-.5?ago(a.h):'now'}</span>${IC.chev}</button>`;
+ return`<div class="pills"><span class="pill cy">Alerts</span><span class="pill">${fmtHz()}</span></div><h2 class="t">Alerts</h2><p class="sub">${U.length} unread of ${F.length}. Opening an alert marks it as read.</p>
+ ${U.length?`<div class="btns" style="margin:4px 0 6px"><button class="btn gh sm" data-x="alrall">Mark all as read</button></div>`:''}
+ <div class="sec">Unread<em>${U.length}</em></div>${U.length?`<div class="list">${U.map(row).join('')}</div>`:'<div class="bnone">No unread alerts</div>'}
+ ${Rd.length?`<div class="sec">Read<em>${Rd.length}</em></div><div class="list">${Rd.map(row).join('')}</div>`:''}`}
+{const _pp3=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp3(stack,anim);
+ if(stack.length>1&&tv.v==='alerts')r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${vAlerts()}</div>`;
+ const pv=stack[stack.length-2];if(pv&&pv.v==='alerts')r.head=r.head.replace(/Back<\/button>/,'Alerts</button>');return r}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-alr]');if(a)markRead(a.dataset.alr);
+ const x=e.target.closest('[data-x="alrall"]');if(x){e.stopPropagation();alertFeed().forEach(f=>{if(!OPS.read[f.id])OPS.read[f.id]=Date.now()});saveOps();WMEMO.clear();drawTop();renderPanel(false);return}
+ const h=e.target.closest('[data-hz]');if(h){e.stopPropagation();setHZ(+h.dataset.hz);return}
+ const tb=e.target.closest('[data-tb="alerts"]');if(tb){e.stopPropagation();closeModal();if(cur().v==='alerts')S.stack.pop();nav({v:'alerts'});return}},true);
+
+/* ---------- top bar: one clean group ---------- */
+drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;const nu=unread().length;
+ $('#kpis').innerHTML=`<div class="tb3"><div class="hz" title="Look-ahead window for the overall score, act and watch">${[24,48,72].map(h=>`<button data-hz="${h}" class="${HZ===h?'on':''}">${h}h</button>`).join('')}</div>
+ <button class="t3 sc" data-tb="risk" title="Driven by ${esc(T.s.title)}, peak ${plus(T.h).toLowerCase()}">${badge(T.v,'sm')}<span><b>${bandWord(T.v)}</b><i>${esc(T.s.short)}</i></span></button>
+ <button class="t3 c a${na?'':' zero'}" data-tb="act" title="Items at act level, ${fmtHz()}"><b>${na}</b><span>Act</span></button>
+ <button class="t3 c w${nw?'':' zero'}" data-tb="watch" title="Items at watch level, ${fmtHz()}"><b>${nw}</b><span>Watch</span></button>
+ <button class="t3 c al${nu?'':' zero'}" data-tb="alerts" title="Unread alerts">${IC.bell}<b>${nu}</b><span>Alerts</span></button></div>`;drawPnav()};
+drawSbar=function(){drawPnav()};
+{const sb=$('#sbar');if(sb)sb.remove();document.getElementById('app').classList.add('nosbar')}
+
+/* ---------- Network pane ---------- */
+OVN.brief='Network';{const p=PNAV.find(x=>x[0]==='brief');if(p)p[1]='Network'}
+bSev=function(st,title,items,none){const tabOf={sit:'sit',fl:'fl',loc:'loc',chk:'duty',dis:'dis'};
+ let h=`<div class="bsev2 ${st}" id="br_${st}"><span class="dot"></span><h3>${title}</h3><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
+ for(const k of['sit','fl','dis','loc','chk']){const g=items.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||(a.L&&b.L?a.L.dep-b.L.dep:0));if(!g.length)continue;
+  h+=`<div class="bgh"><b>${BKN[k]}</b><em>${g.length}</em><button data-sb="${tabOf[k]}">All ${IC.chev}</button></div><div class="list">${g.map(bRow).join('')}</div>`}return h};
+BKN.fl='Flights';
+vBrief=function(){const T=topSit();const it=attItems();const ex=expoWin();
+ const rising=atNow(()=>SITS.filter(s=>sitScore(s,HZ)>sitScore(s,0)+.3).length);
+ const nfl=allLegs().filter(x=>x.L.arr>=0&&x.L.dep<=HZ).length,flr=it.filter(x=>x.k==='fl').length;
+ const net=new Set(netAps().map(a=>a.ic));const dn=ADIS.filter(d=>{const[f,e]=disH(d);return net.has(d.ic)&&e>0&&f<=HZ}).length;
+ const tile=(k,l,v,s,w)=>`<button class="ktile" data-sb="${k}"><span class="l">${l}</span><b class="${w?'w':''}">${v}</b><span class="s">${s}</span></button>`;
+ let h=`<div class="card bsum"><div class="stat">${badge(T.v)}<div><h3>${bandWord(T.v)} overall, ${fmtHz()}</h3><p>Driven by <button class="lnk" data-nav="sit:${T.s.id}">${esc(T.s.short)}</button>, peak ${f1(T.v)} ${plus(T.h).toLowerCase()}.</p></div></div>
+ <div class="ktiles">${tile('sit','Situations',SITS.length,rising?rising+' rising':'none rising',rising)}${tile('fl','Flights, '+HZ+'h',nfl,flr+' at risk',flr)}${tile('exp','Exposed',ex.now,ex.win+' within '+HZ+'h',ex.now)}${tile('dis','Disruptions',dn,'at your airports',dn)}</div></div>`;
+ h+=bSev('act','Act now',it.filter(x=>x.st==='act'),'Nothing at act level');
+ h+=bSev('watch','Watch',it.filter(x=>x.st==='watch'),'Nothing at watch level');
+ const od=CREW.filter(c=>c.chkH>12).length;
+ h+=`<div class="bsev2 ctx"><h3>Context</h3></div><div class="list">
+ <button class="row" data-sb="cty"><span class="ic">${svgI('<path d="M4 4h12l-1.5 4L16 12H6v8H4z"/>')}</span><div class="m"><b>Countries</b><span>${PRES.length} where you operate, with risk and travel advice</span></div>${IC.chev}</button>
+ <button class="row" data-sb="geo"><span class="ic">${IC.eye}</span><div class="m"><b>Regional outlook</b><span>${GEO.length} strategic outlooks</span></div>${IC.chev}</button>
+ <button class="row" data-sb="duty"><span class="ic" style="color:${od?'var(--watch)':''}">${svgI(IC.person)}</span><div class="m"><b>Duty of care</b><span>${od} crew check-ins overdue</span></div>${IC.chev}</button></div>`;
+ return h};
+/* summaries at the top of each category, taken over from the old status bar */
+{const _vo2=vOverview;vOverview=function(tv){const tab=ovTab(tv);const h=_vo2(tv);const t=S.t;const W=(n,s)=>n?` · <em>${n} ${s}</em>`:` · ${n} ${s}`;let s='';
+ if(tab==='fl'){const it=attItems();s=`<b>${allLegs().filter(x=>x.L.arr>=0&&x.L.dep<=HZ).length}</b> flights ${fmtHz()}${W(it.filter(x=>x.k==='fl').length,'at risk')}`}
+ else if(tab==='ac')s=`<b>${AC.filter(a=>acAt(a,t).air).length}</b> of ${AC.length} aircraft airborne ${t>=.5?'at +'+Math.round(t)+'h':'now'}`;
+ else if(tab==='crew'){const od=CREW.filter(c=>c.chkH>12).length;s=`<b>${CREW.filter(c=>crewAt(c,t).air).length}</b> of ${CREW.length} crew flying ${t>=.5?'at +'+Math.round(t)+'h':'now'}${od?` · <button class="lnk" data-sb="duty">${od} check-ins overdue</button>`:''}`}
+ else if(tab==='loc'){const la=ALL_AL().filter(x=>x.sev!=='info').length;s=`<b>${MONS().length}</b> places monitored${W(la,la===1?'alert':'alerts')}`}
+ else if(tab==='apt'){const net=new Set(netAps().map(a=>a.ic));const dl=ADIS.filter(disLive);const dn=dl.filter(d=>net.has(d.ic)).length;s=`<button class="lnk" data-sb="dis">Disruptions: ${dn} at your airports, ${dl.length-dn} elsewhere</button>`}
+ return s?`<div class="ovsum">${s}</div>`+h:h}}
+
+/* ---------- panel icon badges follow the window ---------- */
+navCounts=function(){const it=attItems();const c={};const cnt=(a,w)=>({a,w});const win=a=>a?Math.max(...a.slice(0,HZ+1).map(e=>e.s)):0;
+ c.brief=cnt(it.filter(x=>x.st==='act').length,it.filter(x=>x.st==='watch').length);
+ c.fl=cnt(it.filter(x=>x.k==='fl'&&x.st==='act').length,it.filter(x=>x.k==='fl'&&x.st==='watch').length);
+ const R=atNow(()=>netAps().map(a=>aptRisk(a.ic).v));c.apt=cnt(R.filter(v=>v>=7).length,R.filter(v=>v>=5&&v<7).length);
+ const A=AC.map(a=>win(SER.ac[a.tail]));c.ac=cnt(A.filter(v=>v>=7).length,A.filter(v=>v>=5&&v<7).length);
+ const C=CREW.map(x=>win(SER.crew[x.id]));c.crew=cnt(C.filter(v=>v>=7).length,C.filter(v=>v>=5&&v<7).length+CREW.filter(x=>x.chkH>12).length);
+ c.loc=cnt(it.filter(x=>x.k==='loc'&&x.st==='act').length,it.filter(x=>x.k==='loc'&&x.st==='watch').length);return c};
+
+/* ---------- timeline: markers sit on the graph, with a tooltip ---------- */
+TG.insertAdjacentHTML('beforeend','<div id="tevtip" role="tooltip"></div>');
+drawTgraph=function(){const g=$('#tgraph');if(!g)return;let b='';const Y=[];for(let h=0;h<=72;h++){const v=overallAt(h);const y=30-Math.max(2,clamp((v-3)/6,0,1)*28);Y.push(y);b+=`<rect x="${h*10+.5}" y="${y.toFixed(1)}" width="9" height="${(30-y).toFixed(1)}" rx="1.5" fill="${col(v)}" fill-opacity="${h<S.t-.01?.35:.85}"/>`}
+ b+=`<line id="tgcur" x1="${S.t*10+5}" x2="${S.t*10+5}" y1="0" y2="30" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;g.innerHTML=b;
+ TEV=tlEvents();const used={};$('#tevs').innerHTML=TEV.map((e,i)=>{const hh=clamp(Math.round(e.h),0,72);const n=used[hh]=(used[hh]||0)+1;const top=Y[hh]*28/30-(n-1)*11;
+  return`<button class="tev" data-tev="${i}" style="left:${(e.h/72*100).toFixed(2)}%;top:${top.toFixed(1)}px;--c:${e.c}" aria-label="${esc(e.t)}"><i></i></button>`}).join('')};
+{const tip=$('#tevtip');const show=b=>{const x=TEV[+b.dataset.tev];if(!x)return;const ms=T0+x.h*36e5;tip.innerHTML=`<b>${esc(x.t)}</b><span>${UTCD(ms)} UTC · ${plus(x.h)}</span><em>Click to jump to this moment</em>`;tip.style.left=b.style.left;tip.classList.add('on')};
+ $('#tevs').addEventListener('mouseover',e=>{const b=e.target.closest('[data-tev]');if(b)show(b)});$('#tevs').addEventListener('mouseout',e=>{if(e.target.closest('[data-tev]'))tip.classList.remove('on')});
+ $('#tevs').addEventListener('focusin',e=>{const b=e.target.closest('[data-tev]');if(b)show(b)});$('#tevs').addEventListener('focusout',()=>tip.classList.remove('on'))}
+
+/* ---------- company sites as pre-saved places ---------- */
+PCAT.site='Company site';
+{const SITES=NORRA?[
+ {id:'P_HQ',kind:'place',cat:'site',name:'Norra head office and operations centre',addr:'Öljykuja 2, 01530 Vantaa (public record; confirm current address)',lat:60.30528,lon:24.98323,cc:'FI',r:2},
+ {id:'P_MX',kind:'place',cat:'site',name:'Line maintenance, Helsinki Airport',addr:'Technical area, Helsinki-Vantaa (ATR maintenance; exact hangar to confirm)',lat:60.3250,lon:24.9580,cc:'FI',r:2},
+ {id:'P_TR',kind:'place',cat:'site',name:'Crew training, Finnair Flight Academy (assumed)',addr:'Pyhtäänkorventie 11-13, Vantaa (to confirm with Norra)',lat:60.30132,lon:24.98042,cc:'FI',r:2},
+ {id:'P_SJ',kind:'place',cat:'site',name:'Norra office, Seinäjoki (finance and payroll)',addr:'Seinäjoki (street address not public)',lat:62.79067,lon:22.83974,cc:'FI',r:3}]:[
+ {id:'P_HQ',kind:'place',cat:'site',name:'Corvane head office',addr:'Farnborough Business Park (fictional operator)',lat:51.2862,lon:-0.7745,cc:'GB',r:2},
+ {id:'P_AOC',kind:'place',cat:'site',name:'Corvane AOC office, Malta',addr:'Luqa (fictional operator)',lat:35.8575,lon:14.4775,cc:'MT',r:2},
+ {id:'P_MX',kind:'place',cat:'site',name:'Corvane maintenance hangar, Farnborough Airport',addr:'Farnborough Airport (fictional operator)',lat:51.2775,lon:-0.7730,cc:'GB',r:2},
+ {id:'P_TR',kind:'place',cat:'site',name:'Crew simulator training, Burgess Hill',addr:'Burgess Hill, West Sussex',lat:50.9540,lon:-0.1303,cc:'GB',r:2}];
+ if(!OPS.sites42){const have=new Set(OPS.watch.map(m=>m.id));SITES.forEach(s=>{if(!have.has(s.id))OPS.watch.push(s)});OPS.sites42=1;saveOps()}}
+{const _li=locIcon;locIcon=m=>m.cat==='site'?svgI('<path d="M4 21V5l8-3 8 3v16h-6v-5h-4v5zm4-12h2V7H8zm6 0h2V7h-2zm-6 4h2v-2H8zm6 0h2v-2h-2z"/>'):_li(m)}
+drawTop();
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
