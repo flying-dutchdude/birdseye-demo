@@ -954,6 +954,86 @@ button.rdim{cursor:pointer}button.rdim:hover{background:rgba(255,255,255,.05)}
 #lrail select{margin:0 4px 4px 40px;height:28px;font-size:12px;border-radius:7px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);flex:none}
 #lrtip{position:absolute;z-index:30;pointer-events:none;padding:6px 10px;border-radius:8px;background:#172131;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;transform:translate(-100%,-50%)}
 #lrtip.on{display:block}
+/* v5 top bar */
+.tb5 .t3{height:38px;display:flex;align-items:center}
+.tb5 .t3.sc{padding:0 12px 0 4px;gap:10px}
+.scb{display:flex;align-items:center;gap:5px;height:30px;padding:0 7px 0 9px;border-radius:8px;background:var(--ca);color:var(--c);flex:none}
+.scb>b{font:800 17px/1 var(--disp,inherit);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.scb .trd{width:16px;height:16px;border-radius:0;background:none!important;display:grid;place-items:center}
+.scb .trd svg{width:15px;height:15px}
+.scb .trd.up{color:#ff453a}.scb .trd.down{color:#30d1a0}.scb .trd.flat{color:#5ab8ff}
+.tb5 .t3.sc .tx{display:flex;flex-direction:column;justify-content:center;line-height:1.15;text-align:left}
+.tb5 .t3.sc .tx b{font-size:15px}.tb5 .t3.sc .tx i{font-style:normal;font-size:12px;color:var(--ink3);white-space:nowrap}
+.tb5 .t3.c{justify-content:center;gap:6px;padding:0 8px}
+.tb5 .t3.c b{min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.tb5 .t3.c.a{min-width:84px}.tb5 .t3.c.w{min-width:104px}.tb5 .t3.c.al{min-width:118px}
+.tb5 .t3.c i.d{display:none}
+/* v5 layer rail: fixed head, scrolling body */
+#lrail{overflow:hidden;display:flex;flex-direction:column}
+#lrail .lrh{display:flex;flex-direction:column;gap:2px;flex:none}
+#lrail.ex .lrh{flex-direction:row;align-items:center}
+#lrail.ex .lrh .lr.all{flex:1}
+#lrail.ex .lrh .lr.tog{width:36px;justify-content:center;padding:0}
+#lrail .lrb{display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;scrollbar-width:none}
+#lrail .lrb::-webkit-scrollbar{display:none}
+/* weather and NOTAM cards */
+.wxh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wxk{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.wxk>div{display:flex;flex-direction:column;gap:2px}.wxk span{font-size:11.5px;color:var(--ink3)}.wxk b{font-size:13.5px;line-height:1.3}
+.wxs{display:flex;gap:2px;margin-top:12px;height:10px}.wxs i{flex:1;border-radius:2px}
+.wxsl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink4);margin-top:3px}
+details.raw{margin-top:10px}details.raw summary{cursor:pointer;font-size:12.5px;color:var(--cyan);font-weight:600}
+details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25);font:11.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.ntm{padding:9px 0;border-top:1px solid var(--line)}.ntm:first-of-type{border-top:0}
+.ntc .wxh+.ntm{border-top:0}
+.ntm .nh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ntm .nk{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ntm .nh b{font-size:12.5px;color:var(--ink2)}.ntm .nw{margin-left:auto;font-size:11px;color:var(--ink4)}.ntm.on .nw{color:var(--cyan)}
+.ntm p{margin:4px 0 2px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.ntm .nt{font-size:11px;color:var(--ink4)}
+/* map marks */
+.wxm{cursor:pointer}.ntmk{cursor:pointer}
+.dmk{cursor:pointer}.dmk text{font-size:10.5px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#0b1220;stroke-width:3px;pointer-events:none}
+.ncm text{font-size:11.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#0b1220;stroke-width:3px}
+.ncm{cursor:pointer}
+/* districts */
+.dlist .row.dst{align-items:flex-start;text-align:left}
+.dlist .row.dst .badge{margin-top:2px}
+.dbars{display:flex!important;gap:10px;flex-wrap:wrap;margin-top:3px}
+.dbars i{font-style:normal;font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:5px}
+.dbars u{display:inline-block;width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.dbars u::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c)}
+.dbars .nb{color:#b9a7ff}
+.dn{display:none!important;margin-top:5px;color:var(--ink2)!important;white-space:normal!important;line-height:1.4}
+.row.dst.on{background:rgba(92,216,247,.08)}.row.dst.on .dn{display:block!important}
+.row.dst:hover .dn{display:block!important}
+.hotc p{color:var(--ink2)}
+/* decision log */
+.lgu{background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:4px 8px;font:inherit;font-weight:700;text-align:right;width:200px}
+.lgf input,.lgf textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:inherit;margin:4px 0 8px;box-sizing:border-box}
+.lgf .lbl{font-size:11.5px;color:var(--ink3);font-weight:700}
+.lgl .lge{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.lgl .lge:last-child{border-bottom:0}
+.lge .lt{font:600 12px ui-monospace,Menlo,monospace;color:var(--ink3);flex:none;padding-top:1px}
+.lge .m{flex:1;display:flex;flex-direction:column;gap:2px}
+.lge .m b{font-size:13px;line-height:1.35}.lge .m>span{font-size:11.5px;color:var(--ink3)}
+.lge .why{color:var(--ink2)!important;font-style:italic}
+.lge .lh{font:10px ui-monospace,Menlo,monospace;color:var(--ink4);flex:none;padding-top:2px}
+.lgr,.lnk{background:none;border:0;padding:0;color:var(--cyan);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;align-self:flex-start}
+.lgn{display:flex;gap:6px;margin-top:4px}.lgn input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:5px 8px;font:inherit;font-size:12px}
+/* what-if */
+.wfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wfg label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink3);font-weight:700}
+.wfg select{height:34px;border-radius:8px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 8px;font:inherit;font-size:13px}
+.wft{font-size:16px;color:var(--ink)}
+/* crew messages */
+.msgr .mbar{display:flex!important;height:4px;border-radius:2px;overflow:hidden;margin-top:5px;gap:1px;background:rgba(255,255,255,.06)}
+.msgr .mbar i{display:block;height:100%}
+.card.od{border-color:rgba(255,159,10,.4)}
+.dctl .dcr{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.dctl .dcr:first-child{border-top:0;padding-top:2px}.dctl .dcr .btn{flex:none}.dctl .dcr p{margin:3px 0 0}
+.xtb{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:rgba(255,74,121,.16);color:#ff7a9c;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+#xtflag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;padding:5px 12px;border-radius:999px;background:rgba(255,74,121,.18);border:1px solid rgba(255,74,121,.4);color:#ff9ab3;font-size:11.5px;font-weight:700;pointer-events:none}
+@media print{#xtflag{display:none}}
 </style>
 </head>
 <body>
@@ -1840,6 +1920,57 @@ if(NORRA){
   text:'Following repeated drone sightings near Copenhagen (Nordic drones situation): plan 20 minutes extra holding fuel on arrivals after 16:00 UTC, with Billund and Malmö as alternates. Crews report any sighting to the security desk.',src:'Norra security desk',demo:true}];
  if(!OPS.watch)OPS.watch=[{id:'M1',kind:'city',ref:'A:EFHK',r:30},{id:'M2',kind:'hotel',ap:'EFOU',name:'Crew hotel, Oulu'},{id:'M3',kind:'hotel',ap:'EFJO',name:'Crew hotel, Joensuu'},{id:'M4',kind:'city',ref:'A:EKCH',r:30},{id:'M5',kind:'country',ref:'EE'},{id:'M6',kind:'country',ref:'LT'}];
 }
+
+/* v5: optional stress scenario with fictional high-impact events (Settings > Demo) */
+const XTREME=localStorage.getItem('be_xtreme')==='1';
+if(XTREME){const into=(aps,h0,h1)=>[...new Set(FLEET.filter(f=>f[3].some(L=>aps.includes(L[1])&&L[2]-H0>=h0&&L[2]-H0<=h1)).map(f=>f[0]))];
+ const sig=(k,src,g,c,t,ex)=>({kind:k,src,g,c,t,ex,steps:[['Fictional stress-test signal',0]]});
+ const mk=o=>({cats:[],lik:{p:.4,what:'',p2:.05,what2:''},sev:3,sevWhat:'',conf:'C3',confWord:'Low',winWhat:'',affects:['aircraft','crew'],
+  pattern:{id:'PAT-X',name:'Stress-test scenario',match:.5,mo:['Fictional scenario for training and demonstration'],note:'This situation is fictional. It is shown because the stress scenario is on.'},
+  link:{sim:.5,why:['Fictional scenario'],kept:''},actions:[],xt:true,...o});
+ const N=NORRA;const X=[];
+ X.push(mk({id:'X1',code:'SIT-X01',title:N?'Violent protest outside the crew hotel, Copenhagen Vesterbro':'Violent protest outside the crew hotel, Paris 8th',short:N?'Riot at CPH crew hotel':'Riot at Paris crew hotel',region:N?'Copenhagen · Vesterbro':'Paris · 8th arrondissement',cats:['Physical','Civil unrest'],
+  anchor:N?[55.672,12.560]:[48.871,2.307],score:[[0,3.2],[8,5.6],[14,8.2],[20,8.6],[28,6.4],[40,4.2],[72,3]],
+  lik:{p:.55,what:'Clashes with police in the street of the crew hotel this evening',p2:.1,what2:'Hotel entrance damaged or blocked'},sev:4,sevWhat:'Crew unable to leave or reach the hotel; risk of injury in the crowd',
+  win:[12,24],winWhat:'Evening and night, local time',zones:[{ll:N?[55.672,12.560]:[48.871,2.307],w:1,r:[[0,.8],[14,1.6],[24,1.2],[72,.6]]}],
+  events:[{id:'E1',t:-6,place:N?'Copenhagen':'Paris',ll:N?[55.676,12.568]:[48.873,2.295],title:'Call for a march past the hotel',ver:'Corroborated',sig:['K1','K2'],text:'Social posts call for a march that passes the crew hotel at 18:00 local. Earlier marches by the same group ended in clashes.'}],
+  signals:{K1:sig('Social','Public channel','C',3,-6,'March route posted, passes the hotel.'),K2:sig('News','Local news','B',2,-4,'Police expect a large turnout and possible disorder.')},
+  nar:{bluf:'A violent protest is likely outside the crew hotel tonight. Crew arriving after 17:00 local may be unable to reach the entrance.',see:['March route passes the hotel','Earlier clashes by the same group'],exp:'Plan transport to the rear entrance or move crew to the airport hotel.',chg:[['Police reroute the march','lowers the score']],alt:'The march stays peaceful. About 45%.'},
+  actions:[{k:'brief',t:'Move tonight’s crew to the airport hotel and brief them',d:'Sent through Aware.',alert:true}]}));
+ if(N)X.push(mk({id:'X2',code:'SIT-X02',title:'Russian military build-up at the Finnish border, airspace restrictions in eastern Finland',short:'Eastern border escalation',region:'Eastern Finland · Joensuu, Kuusamo, Ivalo',cats:['Military','Airspace','Hybrid'],
+  anchor:[63.4,30.2],score:[[0,4.6],[10,6.4],[24,8.4],[36,8.8],[54,8.2],[72,7.6]],
+  lik:{p:.35,what:'Temporary airspace restrictions along the eastern border within 36 hours',p2:.04,what2:'Kinetic incident in Finnish airspace'},sev:5,sevWhat:'Closure of eastern airports; GNSS jamming and spoofing across eastern Finland',
+  win:[18,60],winWhat:'From tomorrow afternoon',zones:[{ll:[62.6,30.6],w:1,r:[[0,60],[24,140],[48,180],[72,180]]},{ll:[66.2,29.6],w:.9,r:[[0,40],[24,120],[72,150]]},{ll:[68.6,28.6],w:.8,r:[[0,30],[24,100],[72,120]]}],
+  events:[{id:'E1',t:-14,place:'Karelia, Russia',ll:[62.2,32.0],title:'Large troop movements reported near the border',ver:'Single source',sig:['K3'],text:'Fictional: open-source imagery shows armoured units moving to within 30 km of the Finnish border.'},
+   {id:'E2',t:-5,place:'Eastern Finland',ll:[62.66,29.61],title:'Spike in GNSS spoofing on approaches',ver:'Corroborated',sig:['K4'],text:'Fictional: three crews report position jumps on approaches into Joensuu and Kuusamo.'}],
+  signals:{K3:sig('OSINT','Satellite imagery analyst','C',3,-14,'Armoured column near the border.'),K4:sig('Crew report','Aware field reports','B',2,-5,'Position jumps of 5 to 20 NM.')},
+  nar:{bluf:'In this fictional scenario, a Russian build-up at the border leads to airspace restrictions over eastern Finland from tomorrow. Joensuu, Kuusamo and Ivalo rotations are at risk.',see:['Troop movements near the border','GNSS spoofing spike'],exp:'Prepare to suspend eastern rotations and reposition aircraft to Helsinki and Oulu.',chg:[['Finnish Defence Forces statement','confirms or lowers'],['NOTAM restricting the eastern border area','raises']],alt:'An exercise without escalation. About 55%.'},
+  actions:[{k:'plan',t:'Prepare to suspend Joensuu, Kuusamo and Ivalo rotations',d:'Decision point tomorrow 06:00 local.',a:into(['EFJO','EFKS','EFIV'],0,48).slice(0,4)},{k:'brief',t:'Brief all eastern crews on spoofing and diversion to Oulu',d:'Sent through Aware.',alert:true}]}));
+ X.push(mk({id:'X3',code:'SIT-X03',title:N?'Climate activists break onto the apron at Helsinki Airport':'Climate activists target business jets at Geneva',short:N?'Activists on EFHK apron':'Activists at LSGG apron',region:N?'Helsinki Airport · remote stands':'Geneva · business aviation terminal',cats:['Physical','Activism'],
+  anchor:N?[60.317,24.963]:[46.238,6.109],score:[[0,3.4],[12,4.8],[22,7.8],[28,8.2],[34,6.2],[48,4.4],[72,3.4]],
+  lik:{p:.45,what:'Activists cut the perimeter fence and enter the apron at dawn',p2:.2,what2:'Paint or glue damage to parked aircraft'},sev:4,sevWhat:'Runway closure of 1 to 3 hours; aircraft out of service after damage inspection',
+  win:[20,30],winWhat:'Around first light',zones:[{ap:N?'EFHK':'LSGG',w:1,r:[[0,4],[72,4]]}],
+  events:[{id:'E1',t:-20,place:N?'Helsinki':'Geneva',ll:N?[60.17,24.94]:[46.20,6.14],title:'Group announces "grounding" action',ver:'Corroborated',sig:['K5'],text:'Fictional: a climate group announces it will "ground" aircraft at the airport this week, without naming a day.'}],
+  signals:{K5:sig('Social','Activist channel','B',2,-20,'Announcement of an airport action this week.')},
+  nar:{bluf:'An activist incursion onto the apron is plausible at first light. Aircraft on remote stands overnight are most exposed.',see:['Announcement of a grounding action','Similar actions at European airports since 2022'],exp:'Park overnight aircraft on contact stands, ask the airport for extra patrols and plan damage inspection.',chg:[['Police intercept the group','lowers the score']],alt:'The group protests outside the terminal only. About 50%.'},
+  actions:[{k:'plan',t:'Park overnight aircraft on contact stands and request extra patrols',d:'Tonight.',a:into([N?'EFHK':'LSGG'],0,24).slice(0,4)}]}));
+ X.push(mk({id:'X4',code:'SIT-X04',title:N?'Specific bomb threat against a Norra flight from Oulu':'Specific bomb threat against a Corvane aircraft at Teterboro',short:N?'Bomb threat EFOU flight':'Bomb threat at Teterboro',region:N?'Oulu Airport':'Teterboro',cats:['Physical','Threat'],
+  anchor:N?[64.93,25.355]:[40.85,-74.061],score:[[0,6.4],[2,8.4],[6,8.8],[10,6.8],[16,4.6],[30,3.2],[72,2.4]],
+  lik:{p:.85,what:'Aircraft search and passenger re-screening before departure',p2:.01,what2:'A real device'},sev:4,sevWhat:'Flight held 3 to 5 hours; aircraft searched; police investigation',
+  win:[0,10],winWhat:'Next departure from the airport',zones:[{ap:N?'EFOU':'KTEB',w:1,r:[[0,5],[72,5]]}],
+  events:[{id:'E1',t:-1,place:N?'Oulu':'Teterboro',ll:N?[64.93,25.355]:[40.85,-74.061],title:'Threat names the next departure',ver:'Verified',sig:['K6'],text:'Fictional: a phone call to the airport names the next departure and the time. Police have started a threat assessment.'}],
+  signals:{K6:sig('Official','Airport security','A',1,-1,'Call names the flight and time.')},
+  nar:{bluf:'A specific threat names the next departure. Treat it as credible until the police assessment is done.',see:['Call names flight and time'],exp:'Hold boarding, search the aircraft and re-screen passengers and bags.',chg:[['Police assess the threat as a hoax','lowers the score']],alt:'Hoax, as most such calls are. About 95%, but the procedure still applies.'},
+  actions:[{k:'delay',t:'Hold boarding and search the aircraft',d:'Now.',a:into([N?'EFOU':'KTEB'],0,10).slice(0,2)},{k:'brief',t:'Brief the crew and station on the threat procedure',d:'Sent through Aware.',alert:true}]}));
+ X.push(mk({id:'X5',code:'SIT-X05',title:N?'Ransomware takes down check-in and baggage systems at Nordic hubs':'Ransomware hits FBO and handling systems at European business aviation hubs',short:N?'Check-in ransomware':'FBO ransomware',region:N?'Helsinki, Stockholm, Copenhagen':'Le Bourget, Geneva, Farnborough',cats:['Cyber','Third party'],
+  anchor:N?[59.4,18.9]:[48.5,3.0],score:[[0,3.0],[6,5.6],[12,7.6],[24,7.8],[40,6.4],[60,5],[72,4.2]],
+  lik:{p:.4,what:'Manual check-in at three hubs for up to two days',p2:.15,what2:'Passenger data exposed'},sev:3,sevWhat:'Long queues and delays of 1 to 3 hours on all departures from the affected hubs',
+  win:[8,48],winWhat:'From the morning wave',zones:N?[{ap:'EFHK',w:.9,r:[[0,5],[72,5]]},{ap:'ESSA',w:.9,r:[[0,5],[72,5]]},{ap:'EKCH',w:.85,r:[[0,5],[72,5]]}]:[{ap:'LFPB',w:.9,r:[[0,5],[72,5]]},{ap:'LSGG',w:.85,r:[[0,5],[72,5]]},{ap:'EGLF',w:.8,r:[[0,5],[72,5]]}],
+  events:[{id:'E1',t:-3,place:'Online',ll:N?[59.4,18.9]:[48.5,3.0],title:'Shared handling provider reports an IT incident',ver:'Single source',sig:['K7'],text:'Fictional: a shared check-in and handling software provider reports an IT incident and takes systems offline as a precaution. Comparable to the September 2025 attack on Collins Aerospace MUSE.'}],
+  signals:{K7:sig('Partner','Handling provider notice','B',2,-3,'Systems taken offline as a precaution.')},
+  nar:{bluf:'A ransomware attack on a shared provider is likely to force manual check-in at three hubs from the morning wave.',see:['Provider takes systems offline'],exp:'Plan extra ground staff and longer turnarounds; send passengers the online boarding pass early.',chg:[['Provider restores systems','lowers the score']],alt:'A short outage only. About 40%.'},
+  actions:[{k:'delay',t:'Add 45 minutes to first-wave departures from the affected hubs',d:'Tomorrow morning.'}]}));
+ SITS.push(...X);FUNNEL.sits+=X.length;FUNNEL.events+=X.length*2}
 
 (function shiftScenario(){const sh=kf=>kf.forEach(p=>p[0]-=H0);
  FLEET.forEach(f=>f[3].forEach(L=>L[2]-=H0));
@@ -3793,6 +3924,707 @@ drawRail();drawTop();
 {const tip=document.createElement('div');tip.id='lrtip';document.body.appendChild(tip);const R=$('#lrail');
  R.addEventListener('mouseover',e=>{const b=e.target.closest('[data-tip]');if(!b||LREX&&!b.classList.contains('all')){tip.classList.remove('on');return}const r=b.getBoundingClientRect();tip.textContent=b.dataset.tip;tip.style.left=(r.left-8)+'px';tip.style.top=(r.top+r.height/2)+'px';tip.classList.add('on')});
  R.addEventListener('mouseleave',()=>tip.classList.remove('on'))}
+
+const WX={"CYYZ":{"mt":"2026-12-16T20:00","m":"METAR CYYZ 162000Z 30011G17KT 15SM OVC050 02/M06 A2998 RMK SC8 SLP162","c":"VFR","tp":2,"tt":"2026-12-16T20:40","t":"CYYZ 162040Z 1621/1724 30012G22KT P6SM BKN050 BECMG 1622/1624 27010KT FM170300 25007KT P6SM FEW040 FM171400 17007KT P6SM BKN015 FM171700 18010G20KT P6SM SCT015 BKN030 FM171900 18010G20KT 2SM -SN OVC015 TEMPO 1719/1724 6SM -SN SCT015 OVC025 RMK NXT FCST BY 170000Z"},"EBBR":{"mt":"2026-12-16T20:20","m":"METAR EBBR 162020Z 18014KT CAVOK 08/04 Q1014 NOSIG","c":"VFR","tp":8,"tt":"2026-12-16T17:00","t":"EBBR 161700Z 1618/1724 19010KT CAVOK BECMG 1702/1704 BKN014 TEMPO 1704/1712 BKN008 PROB30 1706/1711 3500 RADZ BKN004 BECMG 1712/1714 BKN020"},"EDDB":{"mt":"2026-12-16T20:20","m":"METAR EDDB 162020Z AUTO 21009KT CAVOK 05/04 Q1018 NOSIG","c":"VFR","tp":5,"tt":"2026-12-16T17:00","t":"EDDB 161700Z 1618/1718 19009KT CAVOK PROB30 TEMPO 1700/1707 4500 BR BKN004"},"EDDH":{"mt":"2026-12-16T20:20","m":"METAR EDDH 162020Z AUTO 20011KT 9999 OVC036 10/05 Q1013 NOSIG","c":"VFR","tp":10,"tt":"2026-12-16T17:00","t":"EDDH 161700Z 1618/1724 21010KT 9999 SCT030 PROB30 TEMPO 1707/1710 BKN012 BECMG 1710/1713 BKN012 PROB30 TEMPO 1710/1716 4000 -RADZ BKN008 BECMG 1713/1715 21005KT BECMG 1716/1718 BKN008 TEMPO 1716/1718 4000 -DZ BECMG 1718/1720 4000 BR BKN004 TEMPO 1720/1724 2000 -DZ BECMG 1722/1724 15005KT"},"EDDM":{"mt":"2026-12-16T20:20","m":"METAR EDDM 162020Z AUTO 08001KT 0600 0450 R26R/0500N R26L/1600U FZFG VV003 M02/M02 Q1021 TEMPO 0400 SCT004","c":"LIFR","tp":-2,"tt":"2026-12-16T17:00","t":"EDDM 161700Z 1618/1724 VRB03KT CAVOK BECMG 1618/1620 0600 FG TEMPO 1618/1708 0400 FZFG VV001 BECMG 1709/1711 CAVOK BECMG 1718/1720 1200 BCFG TEMPO 1720/1724 0500 FZFG PROB30 TEMPO 1721/1724 VV001"},"EETN":{"mt":"2026-12-16T20:20","m":"METAR EETN 162020Z 23010KT 3200 DZ BR OVC004 04/04 Q1003 TEMPO 1500","c":"LIFR","tp":4,"tt":"2026-12-16T17:30","t":"EETN 161730Z 1618/1718 20008KT 9999 OVC005 TEMPO 1618/1620 1500 RADZ BR OVC003 TEMPO 1620/1702 0500 DZ FG VV001 TEMPO 1702/1704 1400 DZRA BR OVC002 BECMG 1704/1706 5000 RA BKN005 OVC010 TEMPO 1709/1717 1200 DZ BR OVC003"},"EETU":{"mt":"2026-12-16T20:20","m":"METAR EETU 162020Z AUTO 21015KT 9000 RA OVC005/// 03/02 Q1006","c":"IFR","tp":3,"tt":"2026-12-16T20:00","t":"EETU 162000Z 1621/1706 22012KT 4000 BR OVC004 TEMPO 1621/1706 0500 DZ FG VV002"},"EFHK":{"mt":"2026-12-16T20:20","m":"METAR EFHK 162020Z 21008KT 0400 R04L/0900U R15/0700N R22L/0700D R22R/0650N -DZ FG VV002 03/03 Q1000 NOSIG","c":"LIFR","tp":3,"tt":"2026-12-16T20:38","t":"EFHK 162038Z 1621/1721 20009KT 0800 -DZ FG OVC002 BECMG 1621/1623 0350 TEMPO 1623/1704 1200 -DZ BR BECMG 1704/1706 8000 RA SCT003 BKN008 TEMPO 1706/1712 2500 -RADZ BR BKN003 BECMG 1712/1714 3000 -DZ BR BKN003 TEMPO 1714/1718 8000 -SHRA BKN005 TEMPO 1718/1721 0700 FG"},"EFJO":{"mt":"2026-12-16T20:20","m":"METAR EFJO 162020Z AUTO 16011KT 3400 -SN OVC002 M01/M01 Q1001","c":"LIFR","tp":-1,"tt":"2026-12-16T20:38","t":"EFJO 162038Z 1621/1624 16011KT 3000 -SN OVC002 BECMG 1621/1622 1200 SN OVC005 BECMG 1622/1624 5000 -FZDZSN OVC004"},"EFJY":{"mt":"2026-12-16T20:20","m":"METAR EFJY 162020Z AUTO 19006KT 9999 -RA OVC004 01/00 Q0998","c":"LIFR","tp":1,"tt":"2026-12-16T20:26","t":"EFJY 162026Z 1621/1721 19006KT 9999 -RA OVC004 BECMG 1621/1623 0500 FG BECMG 1700/1702 4000 BR TEMPO 1702/1721 1200 PROB40 TEMPO 1702/1716 0600 FZFG VV001"},"EFKE":{"mt":"2026-12-16T20:20","m":"METAR EFKE 162020Z AUTO 14006KT 110V180 5000 OVC003 00/00 Q0995","c":"LIFR","tp":0,"tt":"2026-12-16T20:27","t":"EFKE 162027Z 1621/1706 15006KT 5000 BKN003 TEMPO 1621/1701 1400 -FZDZ BR BKN001 PROB40 1701/1703 0800 FZFG VV001"},"EFKI":{"mt":"2026-12-16T20:20","m":"METAR EFKI 162020Z AUTO 16009KT 2400 -SN OVC006 M00/M01 Q0996","c":"IFR","tp":0,"tt":"2026-12-16T19:23","t":"EFKI 161923Z 1619/1621 14008KT 5000 -SN FEW005 BKN015 TEMPO 1619/1621 1400 +SN BKN005"},"EFKK":{"mt":"2026-12-16T20:20","m":"METAR EFKK 162020Z AUTO 23008KT 200V260 9999 OVC004 01/01 Q0996","c":"LIFR","tp":1,"tt":"2026-12-16T20:26","t":"EFKK 162026Z 1621/1703 23008KT 9999 BKN004 BECMG 1621/1623 BKN006 TEMPO 1621/1701 4000 BR BECMG 1701/1703 0500 FZFG VV001"},"EFKS":{"mt":"2026-12-16T20:20","m":"METAR EFKS 162020Z AUTO 14007KT 6000 -SN OVC009 M04/M05 Q0997","c":"IFR","tp":-4,"tt":"2026-12-16T14:26","t":"EFKS 161426Z 1615/1618 15006KT 8000 -SN BKN008 TEMPO 1615/1618 3000 -FZDZ BKN004"},"EFKT":{"mt":"2026-12-16T20:20","m":"METAR EFKT 162020Z AUTO 10002KT 3900 BR OVC002 M06/M07 Q0995","c":"LIFR","tp":-6,"tt":"2026-12-16T17:37","t":"EFKT 161737Z 1618/1621 15003KT 5000 -FZDZ BKN003 TEMPO 1618/1621 2000 FZDZ BKN001 PROB30 1618/1621 1000 BCFG"},"EFKU":{"mt":"2026-12-16T20:20","m":"METAR EFKU 162020Z AUTO 17014KT 4500 -SN OVC006 00/M01 Q0998","c":"IFR","tp":0,"tt":"2026-12-16T20:42","t":"EFKU 162042Z 1621/1721 17014KT 2500 -SN OVC006 BECMG 1621/1623 8000 -DZ BKN004 BECMG 1623/1701 23007KT TEMPO 1623/1704 3000 DZ BECMG 1704/1706 SCT004 BKN008 TEMPO 1706/1718 BKN004 TEMPO 1718/1721 2500 -FZDZSN BKN004"},"EFMA":{"mt":"2026-12-16T20:20","m":"METAR EFMA 162020Z AUTO 26004KT 190V300 9999 OVC005 04/04 Q1002","c":"IFR","tp":4,"tt":"2026-12-16T20:38","t":"EFMA 162038Z 1621/1706 25006KT 9999 OVC006 BECMG 1621/1623 4000 BR OVC003 TEMPO 1623/1701 9999 -RA BKN005 BECMG 1701/1703 9999 RA SCT007 BKN015 TEMPO 1703/1706 6000 -RA BKN007 PROB30 1703/1706 1200 BR BKN004"},"EFOU":{"mt":"2026-12-16T20:20","m":"METAR EFOU 162020Z AUTO 12006KT 9999 -SN BKN002 OVC026 00/M00 Q0995","c":"LIFR","tp":0,"tt":"2026-12-16T20:27","t":"EFOU 162027Z 1621/1721 12006KT 8000 -SN BKN004 TEMPO 1621/1705 2000 -DZ BKN001 TEMPO 1705/1721 1000 BR BKN001"},"EFRO":{"mt":"2026-12-16T20:20","m":"METAR EFRO 162020Z AUTO 11006KT 1800 1200 R21/1900D -SN VV002 M02/M02 Q0995","c":"LIFR","tp":-2,"tt":"2026-12-16T20:27","t":"EFRO 162027Z 1621/1721 13005KT 3000 -SN BKN003 TEMPO 1621/1709 0800 -FZDZ FZFG OVC001 TEMPO 1709/1721 0400 -FZDZ VV001"},"EFTP":{"mt":"2026-12-16T20:20","m":"METAR EFTP 162020Z AUTO 20006KT 1600 BCFG OVC002 02/02 Q0998","c":"LIFR","tp":2,"tt":"2026-12-16T20:26","t":"EFTP 162026Z 1621/1721 20006KT 3000 BCFG OVC002 BECMG 1621/1623 0500 FG TEMPO 1623/1704 3000 BR DZ BKN001 BECMG 1704/1706 1200 SN TEMPO 1706/1713 3000 -SNRA BKN001 BECMG 1713/1715 0500 FZFG TEMPO 1715/1721 3000 BR BKN001"},"EFVA":{"mt":"2026-12-16T20:20","m":"METAR EFVA 162020Z AUTO 26007KT CAVOK 01/00 Q0997","c":"VFR","tp":1,"tt":"2026-12-16T20:26","t":"EFVA 162026Z 1621/1721 26007KT CAVOK PROB30 1621/1706 0500 FZFG BKN004 PROB30 TEMPO 1706/1716 3000 BR BKN004 BECMG 1716/1718 0500 FZFG BKN003 TEMPO 1718/1721 3000 BR"},"EGGW":{"mt":"2026-12-16T20:20","m":"METAR EGGW 162020Z AUTO 35003KT 300V030 9999 -RA OVC040/// //////CB 05/05 Q1010","c":"VFR","tp":5,"tt":"2026-12-16T17:03","t":"EGGW 161703Z 1618/1718 32010KT 9999 SCT016 TEMPO 1618/1620 6000 -DZRA BKN008 PROB40 TEMPO 1618/1619 2500 +RA BKN003 PROB30 TEMPO 1620/1624 3500 DZRA BKN004 BECMG 1622/1702 23003KT TEMPO 1700/1711 5000 BR BKN004 PROB30 TEMPO 1703/1710 0500 FG BKN001 BECMG 1710/1713 17013KT PROB30 TEMPO 1711/1712 BKN007 PROB30 TEMPO 1714/1718 6000 SHRA BKN012"},"EGLC":{"mt":"2026-12-16T20:20","m":"METAR EGLC 162020Z AUTO 32007KT 9999 -RA FEW008/// SCT017/// BKN040/// //////TCU 08/06 Q1011","c":"VFR","tp":8,"tt":"2026-12-16T16:58","t":"EGLC 161658Z 1618/1622 30005KT 9999 SCT016 TEMPO 1618/1622 6000 RA SHRA BKN010 PROB40 TEMPO 1618/1620 2500 +RA FEW004 BKN007"},"EGLF":{"mt":"2026-12-16T20:20","m":"METAR EGLF 162020Z VRB02KT 9999 -RA FEW009 BKN038 07/06 Q1011","c":"VFR","tp":7,"tt":"2026-12-16T18:09","t":"EGLF 161809Z 1618/1622 33007KT 9999 SCT016 TEMPO 1618/1620 4000 RA BKN008"},"EHAM":{"mt":"2026-12-16T20:25","m":"METAR EHAM 162025Z 18011KT CAVOK 08/06 Q1011 NOSIG","c":"VFR","tp":8,"tt":"2026-12-16T17:20","t":"EHAM 161720Z 1618/1724 20013KT 9999 FEW018 BECMG 1623/1702 7000 -RA SCT007 BKN012 TEMPO 1702/1706 3500 RADZ BKN006 BECMG 1703/1705 22004KT BECMG 1705/1707 31005KT 9999 NSW SCT015 BKN022 BECMG 1712/1715 17007KT PROB30 1719/1724 3000 BR SCT002 BKN004"},"EKCH":{"mt":"2026-12-16T20:20","m":"METAR EKCH 162020Z AUTO 22014KT 9999 OVC056/// 08/07 Q1011 NOSIG","c":"VFR","tp":8,"tt":"2026-12-16T20:27","t":"EKCH 162027Z 1621/1721 21013KT 9000 BKN030 TEMPO 1702/1710 BKN012 TEMPO 1710/1715 2500 RADZ BR BKN003 BECMG 1714/1716 35006KT TEMPO 1715/1717 BKN012"},"ENBR":{"mt":"2026-12-16T20:20","m":"METAR ENBR 162020Z 13004KT 100V160 9999 FEW020CB SCT042 04/02 Q1001 NOSIG RMK WIND 1200FT 18010KT","c":"VFR","tp":4,"tt":"2026-12-16T17:00","t":"ENBR 161700Z 1618/1718 17008KT 9999 -SHRA FEW015 BKN030 TEMPO 1618/1718 4000 SHRA BKN014CB TEMPO 1618/1620 24012KT TEMPO 1712/1718 17015G25KT"},"ENGM":{"mt":"2026-12-16T20:20","m":"METAR ENGM 162020Z 33002KT 0900 0600SE R19R/1300D R01R/0650D R19L/1300D R01L/1700N -FZRA FZFG VV003 M00/M01 Q1001 TEMPO 0500 -FZDZ FZFG VV001","c":"LIFR","tp":0,"tt":"2026-12-16T20:28","t":"ENGM 162028Z 1620/1718 VRB03KT 0300 FG VV001 TEMPO 1620/1622 0800 -FZDZ FZFG VV004 BECMG 1622/1624 FZFG"},"ENTC":{"mt":"2026-12-16T20:20","m":"METAR ENTC 162020Z 16003KT 120V210 CAVOK M01/M02 Q0990 NOSIG RMK WIND 2600FT 17015KT","c":"VFR","tp":-1,"tt":"2026-12-16T17:00","t":"ENTC 161700Z 1618/1718 22005KT 9999 SCT040 BKN050 BECMG 1620/1622 20015KT PROB40 TEMPO 1622/1709 4500 -SHRASN SCT015CB TEMPO 1709/1713 FEW020CB"},"ENZV":{"mt":"2026-12-16T20:20","m":"METAR ENZV 162020Z 17006KT 9999 SCT014 BKN028 05/04 Q1003 NOSIG","c":"MVFR","tp":5,"tt":"2026-12-16T17:00","t":"ENZV 161700Z 1618/1718 17008KT 9999 -SHRA FEW020 BKN035 PROB40 TEMPO 1618/1718 SHRA BKN020CB"},"EPGD":{"mt":"2026-12-16T20:30","m":"METAR EPGD 162030Z 22006KT 9999 OVC004 07/06 Q1016","c":"LIFR","tp":7,"tt":"2026-12-16T17:30","t":"EPGD 161730Z 1618/1718 24012KT 9999 BKN005 TEMPO 1618/1708 3000 -DZ BR BKN003 PROB30 1700/1709 SCT006 BECMG 1709/1712 CAVOK PROB40 TEMPO 1709/1716 23015G25KT PROB40 1712/1718 BKN009"},"EPKK":{"mt":"2026-12-16T20:30","m":"METAR EPKK 162030Z 27003KT 200V310 8000 NSC 03/03 Q1022","c":"MVFR","tp":3,"tt":"2026-12-16T20:30","t":"EPKK 162030Z 1621/1721 VRB02KT 3000 BR NSC BECMG 1621/1624 0100 FG OVC001 PROB40 1700/1710 0300 FZFG BECMG 1710/1712 0600 FG BKN002 PROB40 1711/1714 1000 BR BECMG 1714/1717 0100 FG OVC001"},"EPWA":{"mt":"2026-12-16T20:30","m":"METAR EPWA 162030Z 22004KT 8000 BKN048 04/04 Q1020 TEMPO 2500 BR BKN005","c":"MVFR","tp":4,"tt":"2026-12-16T20:30","t":"EPWA 162030Z 1621/1721 22006KT 4500 BR BKN014 TEMPO 1621/1709 2500 BR BKN004 PROB40 1700/1708 1000 BR BKN001 BECMG 1711/1713 CAVOK PROB40 TEMPO 1716/1721 3000 BR"},"ESGG":{"mt":"2026-12-16T20:20","m":"METAR ESGG 162020Z 21019KT 4500 BR OVC003 07/07 Q1004","c":"LIFR","tp":7,"tt":"2026-12-16T20:30","t":"ESGG 162030Z 1621/1721 21018KT 5000 -RA OVC003 TEMPO 1621/1701 22015G25KT 1200 RA BR OVC005 BECMG 1701/1703 27006KT TEMPO 1701/1712 2000 RA BKN005 PROB40 1712/1721 0200 FG"},"ESNU":{"mt":"2026-12-16T20:20","m":"METAR ESNU 162020Z 22004KT CAVOK M04/M04 Q0997","c":"VFR","tp":-4,"tt":"2026-12-16T20:30","t":"ESNU 162030Z 1621/1706 24005KT CAVOK"},"ESSA":{"mt":"2026-12-16T20:20","m":"METAR ESSA 162020Z 26007KT 9999 OVC006 04/03 Q1002 NOSIG","c":"IFR","tp":4,"tt":"2026-12-16T20:30","t":"ESSA 162030Z 1621/1721 26008KT 9999 OVC006 TEMPO 1621/1703 2000 RADZ SCT005 BKN015 PROB40 1703/1721 0300 FG VV002"},"ESSB":{"mt":"2026-12-16T20:20","m":"METAR ESSB 162020Z VRB02KT 9999 BKN008 05/05 Q1003","c":"IFR","tp":5,"tt":"2026-12-16T17:30","t":"ESSB 161730Z 1618/1622 25009KT 9999 BKN008 PROB40 1618/1622 2000 -DZ SCT004 BKN015"},"EVRA":{"mt":"2026-12-16T20:20","m":"METAR EVRA 162020Z 20006KT 1900 1000 R18/1200N BR OVC002 04/04 Q1010 NOSIG","c":"LIFR","tp":4,"tt":"2026-12-16T20:01","t":"EVRA 162001Z 1621/1721 20007KT 4000 BR OVC002 TEMPO 1621/1704 0600 FG BKN001 TEMPO 1704/1721 2000 BKN007"},"EYVI":{"mt":"2026-12-16T20:20","m":"METAR EYVI 162020Z 20006KT 2500 1200N -DZ BR OVC002 01/01 Q1015 NOSIG","c":"LIFR","tp":1,"tt":"2026-12-16T17:06","t":"EYVI 161706Z 1618/1718 20010KT 1500 BR OVC002 TEMPO 1618/1706 0350 DZ FG TEMPO 1706/1712 0600 FG TEMPO 1712/1718 3000"},"FAOR":{"mt":"2026-12-16T20:30","m":"METAR FAOR 162030Z VRB02KT CAVOK 22/09 Q1025 NOSIG","c":"VFR","tp":22,"tt":"2026-12-16T16:00","t":"FAOR 161600Z 1618/1724 VRB03KT CAVOK TX29/1713Z TN16/1703Z BECMG 1621/1623 09009KT PROB30 TEMPO 1702/1706 5000 BR BKN010 BECMG 1703/1705 32010KT FM170900 24010KT CAVOK PROB30 TEMPO 1711/1714 FEW045TCU PROB30 TEMPO 1713/1718 -TSRA FEW045CB"},"KASE":{"mt":"2026-12-16T20:00","m":"METAR KASE 161953Z 00000KT 10SM CLR M05/M17 A3022 RMK AO2 SLP252 T10501172","c":"VFR","tp":-5,"tt":"2026-12-16T17:28","t":"KASE 161728Z 1618/1718 35007KT P6SM SCT030 SCT250 FM170000 20006KT P6SM FEW130 FEW250 FM171500 16005KT P6SM SCT250 FM171700 35007KT P6SM SCT250"},"KBED":{"mt":"2026-12-16T20:00","m":"METAR KBED 161951Z COR 27016G28KT 4SM BR BKN015 OVC024 05/03 A2936 RMK AO2 PK WND 25028/1942 RAE47 SLP951 P0009 T00560039","c":"MVFR","tp":5.6,"tt":"2026-12-16T20:06","t":"KBED 162006Z 1620/1718 27016G28KT 4SM BR BKN005 OVC028 PROB30 1620/1623 2SM -RASN OVC012 FM162300 27016G32KT P6SM BKN035 FM170600 27013G23KT P6SM SKC FM171200 27009KT P6SM SKC"},"KHPN":{"mt":"2026-12-16T20:00","m":"METAR KHPN 161956Z 29017G33KT 10SM OVC036 03/M03 A2969 RMK AO2 PK WND 28036/1919 SLP059 T00331033","c":"VFR","tp":3.3,"tt":"2026-12-16T20:40","t":"KHPN 162040Z 1621/1718 29021G33KT P6SM BKN035 FM170100 29020G30KT P6SM SCT040 SCT080 FM170400 29017G26KT P6SM SKC FM170700 29013G22KT P6SM SKC FM170900 29008KT P6SM SKC FM171200 29006KT P6SM SKC AMD NOT SKED"},"KIAD":{"mt":"2026-12-16T20:00","m":"METAR KIAD 161952Z 29019G31KT 10SM SCT055 06/M07 A3005 RMK AO2 PK WND 29033/1918 SLP177 T00611067","c":"VFR","tp":6.1,"tt":"2026-12-16T17:20","t":"KIAD 161720Z 1618/1724 30022G35KT P6SM BKN050 FM162000 30017G30KT P6SM SCT060 FM162200 29013G22KT P6SM FEW060 FM170100 27007KT P6SM SKC FM171500 17008G15KT P6SM FEW100 SCT250"},"KLAS":{"mt":"2026-12-16T20:00","m":"METAR KLAS 161956Z VRB03KT 10SM SCT250 13/M04 A3024 RMK AO2 SLP240 T01281044","c":"VFR","tp":12.8,"tt":"2026-12-16T17:22","t":"KLAS 161722Z 1618/1724 24005KT P6SM FEW250 FM161900 04006KT P6SM SCT250 FM170200 25006KT P6SM SCT250 FM171800 04006KT P6SM SCT250"},"KOPF":{"mt":"2026-12-16T20:00","m":"METAR KOPF 161953Z 36012KT 10SM BKN044 OVC065 19/13 A3014 RMK AO2 SLP206 T01890133","c":"VFR","tp":18.9,"tt":"2026-12-16T17:36","t":"KOPF 161736Z 1618/1718 01010G20KT P6SM SCT030 OVC070 FM162100 02010G15KT P6SM SCT040 BKN070 FM170100 05010G15KT P6SM VCSH SCT025 BKN035 FM171300 05009KT P6SM VCTS SCT015CB SCT030"},"KSDL":{"mt":"2026-12-16T20:00","m":"METAR KSDL 161953Z 00000KT 10SM CLR 17/M01 A3010 RMK AO2 SLP184 T01671011","c":"VFR","tp":16.7,"tt":"2026-12-16T17:20","t":"KSDL 161720Z 1618/1718 VRB04KT P6SM SKC"},"KTEB":{"mt":"2026-12-16T20:00","m":"METAR KTEB 161951Z 29016G36KT 10SM OVC045 04/M04 A2976 RMK AO2 PK WND 28036/1946 SLP078 T00391044 $","c":"VFR","tp":3.9,"tt":"2026-12-16T20:40","t":"KTEB 162040Z 1621/1724 29022G34KT P6SM BKN045 FM170100 29016G26KT P6SM SCT045 FM170400 29012G21KT P6SM SKC FM170700 29008KT P6SM SKC FM171100 28005KT P6SM SKC FM171700 23006KT P6SM SKC FM172000 20007KT P6SM FEW250"},"KVNY":{"mt":"2026-12-16T20:00","m":"METAR KVNY 161951Z 34014KT 10SM CLR 23/00 A3006 RMK AO2 SLP172 T02280000","c":"VFR","tp":22.8,"tt":"2026-12-16T17:20","t":"KVNY 161720Z 1618/1718 VRB03KT P6SM SKC FM162100 35010KT P6SM SKC FM170200 35005KT P6SM SKC"},"LEIB":{"mt":"2026-12-16T20:30","m":"METAR LEIB 162030Z VRB02KT 9999 SCT022 10/09 Q1024 NOSIG","c":"VFR","tp":10,"tt":"2026-12-16T20:00","t":"LEIB 162000Z 1621/1721 22006KT 9999 SCT020 TX17/1709Z TN07/1706Z TEMPO 1710/1716 4000 RA SHRA FEW020TCU PROB30 TEMPO 1712/1716 TSRA FEW015CB PROB40 TEMPO 1718/1721 26020G30KT"},"LEMD":{"mt":"2026-12-16T20:30","m":"METAR LEMD 162030Z VRB01KT 9999 SCT030 OVC040 08/04 Q1023 NOSIG","c":"VFR","tp":8,"tt":"2026-12-16T17:00","t":"LEMD 161700Z 1618/1724 VRB04KT 9999 SCT030 TX12/1715Z TN04/1706Z TEMPO 1621/1707 4000 RA BR BKN004 BKN010 PROB40 TEMPO 1707/1711 3000 BR BCFG BKN005 BECMG 1712/1714 24010KT PROB30 TEMPO 1713/1717 25015G25KT"},"LFMD":{"mt":"2026-12-16T20:30","m":"METAR LFMD 162030Z AUTO 35003KT CAVOK 09/08 Q1027","c":"VFR","tp":9,"tt":"2026-12-16T14:00","t":"LFMD 161400Z 1615/1715 VRB05KT 9999 FEW040"},"LFMN":{"mt":"2026-12-16T20:30","m":"METAR LFMN 162030Z 34007KT 280V020 9999 FEW033 BKN260 11/06 Q1027 NOSIG","c":"VFR","tp":11,"tt":"2026-12-16T20:00","t":"LFMN 162000Z 1621/1803 33010KT CAVOK BECMG 1708/1710 03010KT TEMPO 1709/1714 BKN014 BECMG 1713/1715 09010KT BECMG 1716/1718 09020KT BECMG 1719/1721 FEW030TCU TEMPO 1800/1803 4000 TSRA BKN010 SCT020CB"},"LFPB":{"mt":"2026-12-16T20:30","m":"METAR LFPB 162030Z AUTO 17006KT 9999 FEW036 BKN220 OVC240 07/05 Q1016 NOSIG","c":"VFR","tp":7,"tt":"2026-12-16T20:20","t":"LFPB 162020Z 1620/1718 20008KT CAVOK TX10/1714Z TN06/1620Z BECMG 1702/1704 BKN007 BKN012 TEMPO 1704/1707 4000 -RA BKN007 TEMPO 1707/1710 3000 -DZ BKN003 PROB30 TEMPO 1707/1710 BKN002 BECMG 1711/1713 BKN018"},"LGAV":{"mt":"2026-12-16T20:20","m":"METAR LGAV 162020Z 34004KT 9999 FEW025 06/M01 Q1030 NOSIG","c":"VFR","tp":6,"tt":"2026-12-16T17:00","t":"LGAV 161700Z 1618/1718 02012KT 9999 FEW025"},"LHBP":{"mt":"2026-12-16T20:30","m":"METAR LHBP 162030Z 11006KT 0600 R13R/0800D R13L/0900D FG OVC002 03/02 Q1027 BECMG 0300 FG VV001","c":"LIFR","tp":3,"tt":"2026-12-16T17:15","t":"LHBP 161715Z 1618/1718 08006KT 3000 BR OVC004 TEMPO 1618/1718 0300 -DZ FG VV001 PROB40 1701/1707 -FZDZ FZFG"},"LIML":{"mt":"2026-12-16T20:20","m":"METAR LIML 162020Z 22003KT 180V240 3000 -DZ BR BKN035 06/05 Q1028 NOSIG","c":"IFR","tp":6,"tt":"2026-12-16T17:00","t":"LIML 161700Z 1618/1718 VRB04KT 4000 BR BKN030 BECMG 1705/1707 2000 -RA BR BKN010 BKN030"},"LIRA":{"mt":"2026-12-16T20:20","m":"METAR LIRA 162020Z AUTO 11003KT 9999 BKN027 11/07 Q1030","c":"MVFR","tp":11,"tt":"2026-12-16T17:00","t":"LIRA 161700Z 1618/1718 04006KT 9999 SCT030 TEMPO 1622/1708 3000 BR BECMG 1709/1711 15010KT"},"LKPR":{"mt":"2026-12-16T20:30","m":"METAR LKPR 162030Z 18004KT 140V220 9999 SCT011 03/02 Q1021 NOSIG","c":"VFR","tp":3,"tt":"2026-12-16T20:00","t":"LKPR 162000Z 1621/1803 16004KT 9999 SCT011 BECMG 1621/1622 3000 BR BKN007 TEMPO 1622/1709 1200 BR BKN004 PROB40 TEMPO 1623/1708 VRB02KT 0700 FG OVC002 BECMG 1709/1711 9999 BKN012 TEMPO 1713/1720 SCT018 BECMG 1720/1721 3000 BR BKN007 TEMPO 1721/1803 1200 BR BKN004 PROB40 TEMPO 1722/1803 0500 FZFG OVC002"},"LOWW":{"mt":"2026-12-16T20:20","m":"METAR LOWW 162020Z 18004KT 0500 R16/0550N R29/0600N FG FEW000 BKN001 03/03 Q1024 TEMPO 0600 FG","c":"LIFR","tp":3,"tt":"2026-12-16T20:15","t":"LOWW 162015Z 1621/1803 13007KT 1200 BCFG OVC002 TX02/1803Z TN00/1707Z TEMPO 1621/1711 0400 -DZ FG VV001 TEMPO 1712/1720 3000 -DZ BR TEMPO 1720/1803 0600 -DZ FG VV001"},"LSGG":{"mt":"2026-12-16T20:20","m":"METAR LSGG 162020Z AUTO 30002KT 9000 NCD 04/03 Q1023 NOSIG","c":"VFR","tp":4,"tt":"2026-12-16T20:25","t":"LSGG 162025Z 1621/1803 VRB02KT 8000 NSC TX08/1714Z TN00/1706Z TEMPO 1621/1711 3000 BCFG PROB40 1703/1708 0400 FG VV002"},"LSZH":{"mt":"2026-12-16T20:20","m":"METAR LSZH 162020Z 29003KT 0800 R14/1900D R16/1100D R28/0750U R34/0800N PRFG BKN002 M02/M02 Q1022 TEMPO 0500 FZFG","c":"LIFR","tp":-2,"tt":"2026-12-16T20:25","t":"LSZH 162025Z 1621/1803 VRB02KT 0400 FG VV001 TX05/1714Z TNM00/1705Z PROB30 1621/1709 FZFG VV001 TEMPO 1710/1712 1500 BCFG SCT002 BECMG 1712/1714 6000 NSC BECMG 1716/1718 MIFG NSC PROB40 TEMPO 1717/1803 1500 BCFG SCT002 PROB30 TEMPO 1718/1803 0400 FG VV001"},"LTFM":{"mt":"2026-12-16T20:20","m":"METAR LTFM 162020Z 19004KT 160V260 CAVOK 02/M02 Q1030 NOSIG","c":"VFR","tp":2,"tt":"2026-12-16T16:40","t":"LTFM 161640Z 1618/1724 20007KT CAVOK BECMG 1700/1702 SCT035 PROB30 1702/1706 2800 BR BKN012 BECMG 1710/1713 CAVOK"},"MMSD":{"mt":"2026-12-16T20:00","m":"METAR MMSD 161954Z 03008KT 10SM FEW080 BKN250 26/11 A2997 RMK 8/038","c":"VFR","tp":26,"tt":"2026-12-16T16:25","t":"MMSD 161625Z 1618/1718 00000KT P6SM BKN250 BECMG 1619/1620 16010KT FM170300 30005KT P6SM BKN250 BECMG 1717/1718 10010KT"},"MMTO":{"mt":"2026-12-16T19:40","m":"METAR MMTO 161940Z 18006KT 6SM FEW020 SCT080 BKN200 18/07 A3033 RMK 8/138 HZY","c":"VFR","tp":18,"tt":"2026-12-16T17:26","t":"MMTO 161726Z 1618/1718 24008KT 6SM HZ SCT020 BKN200 TX20/1620Z TN05/1711Z TEMPO 1619/1623 24012KT FM170300 00000KT 5SM HZ SCT015 BKN200 BECMG 1708/1709 3SM BR HZ TEMPO 1710/1714 2SM BR HZ BKN010 FM171500 10005KT 4SM HZ SCT020 SCT250 FM171700 16006KT 6SM HZ SCT250"},"OERK":{"mt":"2026-12-16T20:00","m":"METAR OERK 162000Z 15006KT CAVOK 21/02 Q1014 NOSIG","c":"VFR","tp":21,"tt":"2026-12-16T17:00","t":"OERK 161700Z 1618/1724 16010KT 9999 FEW040 BECMG 1710/1712 29010KT SCT040 BECMG 1716/1718 30005KT BKN040"},"OMDB":{"mt":"2026-12-16T20:30","m":"METAR OMDB 162030Z 08005KT CAVOK 24/17 Q1015 NOSIG","c":"VFR","tp":24,"tt":"2026-12-16T17:00","t":"OMDB 161700Z 1618/1800 08005KT 8000 NSC PROB30 1701/1705 4000 HZ BECMG 1704/1706 19010KT BECMG 1709/1711 33010KT BECMG 1714/1716 10005KT"},"OTHH":{"mt":"2026-12-16T20:00","m":"METAR OTHH 162000Z 13007KT 9000 NSC 23/19 Q1014 NOSIG","c":"VFR","tp":23,"tt":"2026-12-16T17:02","t":"OTHH 161702Z 1618/1724 12008KT 8000 NSC PROB40 TEMPO 1700/1704 5000 HZ"},"RJTT":{"mt":"2026-12-16T20:30","m":"METAR RJTT 162030Z 36010KT 9999 FEW020 BKN030 09/04 Q1021 NOSIG","c":"MVFR","tp":9,"tt":"2026-12-16T17:05","t":"RJTT 161705Z 1618/1800 36010KT 9000 -RA FEW012 BKN020 TEMPO 1623/1705 3000 SHRA BR FEW004 SCT006 BKN008 TEMPO 1705/1709 FEW004 SCT006 BKN008 BECMG 1709/1712 22004KT BECMG 1715/1718 02006KT"},"SBGR":{"mt":"2026-12-16T20:40","m":"SPECI SBGR 162040Z 16003KT 5000 -RA BR BKN005 BKN010 OVC019 22/21 Q1014 RERA","c":"IFR","tp":22,"tt":"2026-12-16T15:30","t":"SBGR 161530Z 1618/1724 27007KT 8000 BKN020 TX24/1618Z TN20/1709Z PROB40 1618/1621 2500 RA SCT011 FEW030TCU PROB40 1623/1701 02005KT 2500 TSRA BR BKN012 FEW035CB BECMG 1701/1703 20003KT 9999 BKN011 PROB40 1709/1714 4000 RA BKN007 BECMG 1714/1716 15006KT BKN023 RMK PGE"},"TNCM":{"mt":"2026-12-16T20:00","m":"METAR TNCM 162000Z 08011KT 9999 VCSH SCT016 BKN035 25/23 Q1016 TEMPO SHRA RMK VCSH SE","c":"VFR","tp":25,"tt":"2026-12-16T16:00","t":"TNCM 161600Z 1618/1718 10013KT 9999 SCT018 PROB30 TEMPO 1618/1620 10013G25KT 7000 SHRA BKN016 BECMG 1623/1702 07013KT"},"VABB":{"mt":"2026-12-16T20:30","m":"METAR VABB 162030Z 07003KT 2500 FU NSC 24/17 Q1013 NOSIG","c":"IFR","tp":24,"tt":"2026-12-16T20:00","t":"VABB 162000Z 1621/1706 VRB03KT 2000 HZ FU FEW100 TEMPO 1700/1703 1500 HZ FU BECMG 1703/1705 12006KT 2500 HZ FU NSC"},"VHHH":{"mt":"2026-12-16T20:30","m":"METAR VHHH 162030Z 36009KT 9999 FEW010 SCT018 18/14 Q1019 NOSIG","c":"VFR","tp":18,"tt":"2026-12-16T20:00","t":"VHHH 162000Z 1621/1803 04010KT 9999 FEW015 SCT025 TX21/1706Z TN17/1623Z TN18/1723Z"},"WSSL":{"mt":"2026-12-16T20:00","m":"METAR WSSL 162000Z VRB02KT 9999 FEW016 FEW020CB BKN160 26/25 Q1007","c":"VFR","tp":26,"tt":"2026-12-16T17:00","t":"WSSL 161700Z 1618/1800 34004KT 9999 FEW015 SCT020 TEMPO 1704/1708 3000 TSRA FEW012CB BKN015"},"YSSY":{"mt":"2026-12-16T20:30","m":"METAR YSSY 162030Z 29006KT 9999 FEW014 25/20 Q1016","c":"VFR","tp":25,"tt":"2026-12-16T20:11","t":"YSSY 162011Z 1620/1800 30007KT 9999 BKN025 FM162200 02012KT 9999 BKN025 BECMG 1700/1702 05022KT CAVOK FM171000 03010KT CAVOK BECMG 1712/1714 18022G35KT 8000 -SHRA HZ BKN010 FM171800 18022G35KT 9999 -SHRA SCT010 BKN020 TEMPO 1620/1622 9999 BKN014 TEMPO 1712/1718 9999 BKN008 TEMPO 1718/1800 9999 BKN015"},"EFTU":{"mt":"2026-12-16T20:20","m":"METAR EFTU 162020Z AUTO 26009KT 4200 -SHRA OVC002 03/02 Q1001","c":"LIFR","tp":3,"tt":"2026-12-16T20:38","t":"EFTU 162038Z 1621/1721 25008KT 4000 -DZ OVC002 TEMPO 1621/1702 1200 BR BKN001 BECMG 1702/1704 8000 RA TEMPO 1704/1708 3000 -RADZ BR SCT003 BKN010 BECMG 1710/1712 2500 -DZ BR TEMPO 1712/1716 0500 FG VV001 TEMPO 1716/1721 8000 -SHRA BKN005 FEW040CB"},"EFIV":{"mt":"2026-12-16T20:20","m":"METAR EFIV 162020Z AUTO 05004KT 9999 OVC003 M09/M10 Q0996","c":"LIFR","tp":-9,"tt":"2026-12-16T14:28","t":"EFIV 161428Z 1615/1618 VRB02KT 9999 -SN BKN015 TEMPO 1615/1618 4000 -FZDZ BKN008"}};
+const NOTAM_RAW=[["EBBR","G2897/26","QRACS","27010407","27011516",null,"TEMPO SEGREGATED AREA (TSA) PEUTIE ESTABLISHED 505607N 0042813E RADIUS 500M FOR UAS"],["EDDB","A5974/26","QFAXX","26111900","27021823",null,"IF ICE SHEDDING PROCEDURE ON THE RUNWAY IS REQUIRED CREWS SHALL ADVISE BERLIN GROUND ON INITIAL CALL"],["EDDH","A6326/26","QFALC","26121523","26121704",null,"AD CLSD."],["EDDH","A6369/26","QFAXX","27010913","27010919",null,"APT COLLABORATIVE DECISION MAKING SYSTEM (A-CDM) START-UP PROC ACCORDING TSAT SUSPENDED."],["EDDM","A6367/26","QFIXX","26121419","26121811",null,"MESSAGE BOARDS FOR DE-ICING ACFT NOT AVBL."],["EETN","A3456/26","QRRCA","26112611","26123002",null,"TEMPORARY RESTRICTED AREA EER2650 ESTABLISHED FOR RESTRICTING UNMANNED AIRCRAFT FLIGHTS"],["EETN","A3604/26","QFAHX","26121113","27011015",null,"CONCENTRATION OF BIRDS ON MANEUVERING AREA AND VICINITY OF AD: DUCKS, GULLS"],["EETU","A3437/26","QRRCA","26112509","27022323",null,"TEMPORARY RESTRICTED AREA EER2610 ESTABLISHED FOR RESTRICTING UAV/UAS FLIGHTS"],["EFHK","A6908/26","QIGAS","26121620","26121621",null,"ILS GP RWY22R U/S, FALSE INDICATIONS POSSIBLE DUE SNOW"],["EFHK","A6896/26","QNMAS","26121707","26121710",null,"VOR/DME HEL 114.200MHZ U/S DUE TO MAINT, DO NOT USE. FALSE INDICATIONS POSSIBLE"],["EFHK","A6695/26","QMXLC","26120100","27022823",null,"TWY WY AND ZB CLSD"],["EFJY","B2323/26","QMXLC","26120712","27013112",null,"TWY N AND TWY M CLSD. AREAS MARKED WITH PAINTED MARKINGS"],["EFKE","A6889/26","QWOLW","26123007","26123123",null,"LASER LIGHTSHOW WILL BE CONDUCTED AT 655031N 0240835E (TORNIO), LASER BEAMS MAY BE INJURIOUS"],["EFKI","B1983/26","QPILT","26101814","27011723",null,"ACCESSIBILITY OF INSTR APCH PROC CANNOT BE GUARANTEED OUTSIDE AFIS OPR HR"],["EFKK","B2044/26","QMRLC","26110104","27043004",null,"RWY 11/29 CLSD"],["EFKT","B2345/26","QFAXX","26120619","27033104",null,"OVERNIGHT PARKING ON REQUEST DUE TO LIMITED CAPACITY OF ACFT STANDS"],["EFKU","B2255/26","QFAXX","26112306","26122312",null,"DEER WITHIN AD AREA"],["EFMA","B1816/26","QOBCE","26092105","26123123",null,"TEMPO OBST: MOBILE CRANE ON WESTSIDE OF RWY 03/21"],["EFTP","A6060/26","QWULW","26102308","29101821",null,"OCCASIONAL UAV ACTIVITY BEYOND VISUAL LINE OF SIGHT (BVLOS). PSN 612710N 0235112E, RADIUS 3 KM"],["EFTU","A6890/26","QRTCA","26122407","26122414",null,"TEMPO RESTRICTED AREA EFR1916 ESTABLISHED AND ACT. PSN 602702N 0221633E, RADIUS 300M"],["EFVA","A6885/26","QRTCA","26121913","26121918",null,"TEMPO RESTRICTED AREA EFR1924 ESTABLISHED AND ACT. PSN 630447N 0213830E, RADIUS 1KM"],["EFVA","B2064/26","QWHLW","26110905","26122316",null,"BLASTING WI EFVA CTR. VERTICAL DANGER RADIUS 30M"],["EGLC","J4457/26","QRDCA","27010407","27022823",null,"TEMPO DANGER AREA EGD180A ACTIVATED FOR BEYOND VISUAL LINE OF SIGHT UAS"],["EHAM","A3146/26","QWULW","26121821","26121923",null,"UAS ACT WI 500M RADIUS CENTRED ON 522158N 0045348E (AMSTERDAM)"],["EKCH","A2310/26","QICXX","26112305","27021817",null,"RWY 22L ILS CAT II/III OPS NOT AVBL BY DEFAULT DUE TO WIP, AVBL WITH 30 MIN NOTICE"],["EKCH","A2460/26","QMRLT","26120407","27010811",null,"RWY 04R TKOF NOT PERMITTED WHEN RVR IS BLW 550M"],["ENBR","B2082/26","QWULW","26121916","26122002",null,"UNMANNED ACFT (BLOS) FOR POLICE ACT IN BERGEN FANA AREA"],["ENTC","B1992/26","QFILT","26121011","27013112",null,"ACFT DE-ICING SUBJECT TO RWY IN USE. RWY 18: DE-ICING ON APRON NORTH"],["ENZV","B1348/26","QWULW","26111211","27021210",null,"UNMANNED POLICE ACFT (BLOS) IN STAVANGER CENTER AREA"],["EPGD","A3731/26","QPIAU","26121613","26121617",null,"DUE TO UNSERVICEABILITY OF DVOR/DME GZD SOME INSTRUMENT APPROACH PROCEDURES NOT AVAILABLE"],["EPWA","A3498/26","QFAXX","26112600","27022623",null,"LOW VISIBILITY OPERATIONS (LVO): CHANGE OF INFORMATION, REF AIP AD 2 EPWA"],["ESGG","A1451/26","QNDAS","26121608","26122312",null,"DME SDH/LANDVETTER CH103Y U/S"],["ESSA","A1269/26","QMRLT","26110509","27012916",null,"RWY EXIT X3 CLSD ON RWY 08/26"],["EVRA","A6116/26","QWOLW","26110415","27020407",null,"LASER LIGHT EMISSION AT 565603N 0241050E"],["EYVI","A7758/26","QPIAU","26111214","26123112",null,"DUE TO UNSERVICEABILITY OF DVOR/DME VNO SOME INSTRUMENT APPROACH PROCEDURES NOT AVAILABLE"],["FAOR","A4660/26","QWULW","26112613","27021903",null,"UAS OPS AT DSV, GAUTENG"],["KBED","12/042","QMRXX","26121614","26121714",null,"RWY 29 FICON 5/5/5 100 PCT WET"],["LEIB","E5717/26","QILAS","26121708","26121718",null,"ILS LOC RWY 24 U/S. DO NOT USE. POSSIBLE FALSE INDICATIONS"],["LEMD","R4503/26","QWULW","26121817","26122123",null,"SWARM 224 UNMANNED ACFT WI 300M RADIUS AT 401449N 0034909W, HUMANES/MADRID"],["LGAV","A4621/26","QMRLC","26122108","26122111",null,"SNOW REMOVAL EXERCISE IN PROGRESS. ALTERNATE RUNWAY CLOSURES EXPECTED"],["LIRA","A6129/26","QFIXX","26111613","PERM",null,"DE-ICING FACILITIES: 2 DE-ICERS VESTERGAARD ELEPHANT BETA"],["LOWW","A2948/26","QFIAR","26110512","27020312",null,"DE-ICING PROCEDURE FOR ACFT ON MAIN APRON AND GA APRON: REPORT NEED FOR DE-ICING WITH START-UP REQUEST"],["LSGG","A0760/26","QFAXX","26111504","PERM",null,"ICE SHEDDING PROC: ADVISE ATC ON INITIAL CALL TO TWR AND PROVIDE ESTIMATED DURATION"],["LSZH","A0903/26","QFALI","26121522","26121705",null,"AD CLSD TO IFR TFC EXC HOSP FLT AND SWISS AIR FORCE (NIGHT CLOSURE)"],["LSZH","A0752/26","QFALT","26102422","27012523",null,"AD NOT TO BE PLANNED AS ALTN FOR ACFT CODE C-F DUE TO PRKG CONGESTION"],["LTFM","B4334/26","QMRLT","26102812","27012914",null,"RWY 16L/34R CLSD TO LANDING TFC DUE TO CONST"],["MMTO","B5748/26","QMRLC","26121618","26123019",null,"RWY 15/33 CLSD"],["OERK","A4252/26","QMRLC","26121321","26123105",null,"RWY 15R/33L CLSD"],["OMDB","A4322/26","QWULW","26121613","26121919",null,"UAS ACT IN AREA NEAR DUBAI INTERNATIONAL"],["OTHH","A1287/26","QFALT","26120203","26123120",null,"RPAS ACT WI CIRCLE OF 3000M RADIUS"],["SBGR","J1232/26","QMRLC","27010413","27031417",null,"RWY 28R FIRST 240M CLSD TO TKOF AND RWY 10L LAST 150M CLSD TO LDG DUE TO WIP"],["VHHH","A2551/26","QWULW","26110422","27012523",null,"SMALL UNMANNED AIRCRAFT (DRONE) OPS AT TUNG CHUNG NEW TOWN EXTENSION"],["YSSY","H9455/26","QFAXX","26111502","27011100",null,"LOW LEVEL WINDSHEAR ALERT SYSTEM SERVICE NOT AVBL"],["EFIN","A6035/26","QGWXX","26102206","27012207",[64.583,23.767,350,0,999],"GNSS SIGNAL INTERFERENCE CAN BE EXPECTED IN HELSINKI FIR. CREWS ARE ASKED TO REPORT GNSS INTERFERENCE TO ATC"],["EFIN","A6298/26","QRDCA","27011314","27011320",[62.4,25.617,3,0,15],"TEMPO DANGER AREA EFD506 MIL UAV ILMASK ACT"],["EFIN","A6295/26","QRRCA","27110106","27122315",[61.933,22.467,7,0,280],"EFR93A NIINISALO ACT. FLARES IN USE"],["EETT","A3436/26","QRRCA","26112508","27022323",[58.917,22.2,1,0,13],"TEMPORARY RESTRICTED AREA EER26167UA FOR RESTRICTING UAV/UAS FLIGHTS"],["EETT","A3429/26","QRRCA","26113000","27022823",[59.4,27.233,2,0,10],"TEMPORARY RESTRICTED AREA EER26211UA FOR UNMANNED AIRCRAFT SYSTEM ACTIVITIES"],["EETT","A3307/26","QRRCA","26120106","26123115",[57.817,27.283,4,0,40],"TEMPORARY RESTRICTED AREA EER2575UAS FOR UNMANNED AIRCRAFT SYSTEM ACTIVITIES, CIRCLE OF 6.5KM"],["EETT","A3422/26","QRRCA","26122106","26123115",[57.8,26.867,5,0,40],"TEMPORARY RESTRICTED AREA EER2589UAS FOR UNMANNED AIRCRAFT SYSTEM ACTIVITIES, CIRCLE OF 8KM"],["ESAA","A1362/26","QGWXX","26112212","26123115",[60.1,17.05,95,0,999],"GNSS AREA-WIDE OPERATIONS AFFECTED. POSSIBLE GPS JAMMING AND/OR SPOOFING REPORTED"],["ESAA","A1421/26","QRDTT","27010107","27011507",[58.383,13.867,5,0,11],"TEMPORARY DANGER AREA ESD867 SKOVDE UAS, WEF 01 JAN 2027"],["EVRR","A5957/26","QGWAU","26102009","27012012",[56.4,23.383,165,0,999],"GNSS SIGNAL INTERFERENCE CAN BE EXPECTED AND MAY RESULT IN UNRELIABLE OR UNAVAILABLE GPS SIGNALS"],["EVRR","A7363/26","QRRCA","26121706","26121806",[55.817,26.617,13,0,40],"RESTRICTED AREA EVR67A DEMENE1 ACT FOR MIL OPS"],["EVRR","A7362/26","QRRCA","26121706","26121806",[56.717,21.967,11,0,95],"RESTRICTED AREA EVR19 SKRUNDA ACT FOR MIL OPS"],["EVRR","A7365/26","QRRCA","26121706","26121806",[56.367,27.817,13,0,40],"RESTRICTED AREA EVR69A PLISUNS1 ACT FOR MIL OPS"],["EVRR","A7364/26","QRRCA","26121706","26121806",[56.05,27.35,26,0,40],"RESTRICTED AREA EVR68A SIVERS1 ACT FOR MIL OPS"],["EYVL","A7247/26","QWULW","26102607","27011022",[54.917,24.067,2,0,5],"DRONE FLIGHTS WI 2350M RADIUS OF 545509N 0240408E (PALEMONAS)"],["EYVL","A7249/26","QWULW","26102607","27011022",[55.8,23.533,1,0,6],"DRONE FLIGHTS WI 1900M RADIUS OF 554828N 0233219E (RADVILISKIS)"],["EYVL","A7248/26","QWULW","26102607","27011022",[55.667,25.25,1,0,8],"DRONE FLIGHTS WI 1000M RADIUS OF 553953N 0251525E (VILKPEDE, VILNIUS)"],["ENOR","A9075/26","QWULW","27012507","27020414",[69.55,17.65,10,0,45],"UNMANNED ACFT (VLOS/BLOS) FOR MIL ACT IN MEFJORDEN-BALLSFJORDEN AREA"],["ENOR","A9082/26","QWULW","27012507","27020414",[68.633,16.267,32,0,35],"UNMANNED ACFT (VLOS/BLOS) FOR MIL ACT IN EVENES YTRE AREA"],["EKDK","C4506/26","QRTCA","26121807","26121815",[55.55,8.15,6,0,15],"TEMPORARY RESTRICTED AREA EKR504 BRAVE LION SOUTH ACTIVATED"],["EKDK","C4478/26","QRTCA","26121808","26121812",[54.95,9.033,5,0,10],"TEMPORARY RESTRICTED AREA EKR748 ACTIVATED"]];
+/* Network cities with district assessments. Scores are analyst judgements for the demo (0 to 10), not validated statistics.
+   District: [name, lat, lon, radius km, crime, unrest, night boost, note] */
+const NCITY_DB=[
+/* ---------- Norra network ---------- */
+['HEL','Helsinki','FI',60.170,24.940,'EFHK','Low crime capital. Risk concentrates around the central railway station and Kamppi at night. Demonstrations at Senate Square and Parliament are peaceful.','Kamppi, Kluuvi or the airport hotels at Aviapolis. Avoid walking through the station area late at night.',[
+ ['Kluuvi · Railway station',60.1710,24.9430,.6,4.4,3.0,1.2,'Station square and Asema-aukio: intoxicated groups, petty theft and occasional fights at night.'],
+ ['Kamppi',60.1680,24.9310,.6,4.0,1.8,1.0,'Shopping centre and bus terminal. Youth gangs and street robbery reported among teenagers.'],
+ ['Kallio',60.1840,24.9500,.8,4.2,2.2,1.1,'Nightlife district. Drug use and disorder around Vaasanpuistikko and Helsinginkatu.'],
+ ['Senate Square · Kruununhaka',60.1700,24.9520,.6,1.8,3.4,.3,'Government quarter. Regular, peaceful demonstrations.'],
+ ['Itäkeskus',60.2100,25.0810,1.2,4.6,1.6,.9,'Eastern hub with a mall and metro; youth street gang incidents in recent years.'],
+ ['Vantaa · Aviapolis',60.3050,24.9600,1.5,2.0,1.0,.4,'Airport district and crew hotels. Low risk.']]],
+['TLL','Tallinn','EE',59.437,24.745,'EETN','Safe, compact capital. Pickpocketing in the Old Town and harbour. Russian hybrid activity targets Estonia, mostly cyber and sabotage, not street crime.','Old Town edge, Rotermann or the city centre near Viru. Use app taxis (Bolt) rather than street taxis.',[
+ ['Old Town',59.4370,24.7450,.6,3.6,2.0,1.0,'Tourist crowds and pickpocketing; overcharging in some bars at night.'],
+ ['Kesklinn · Viru',59.4360,24.7550,.7,3.2,2.4,.8,'Business centre; Freedom Square hosts demonstrations.'],
+ ['Port · Rotermann',59.4440,24.7600,.7,3.0,1.2,.6,'Ferry terminals: theft and street taxis overcharging.'],
+ ['Lasnamäe',59.4350,24.8400,1.8,4.0,2.0,.9,'Large Soviet-era residential district. Little reason to visit.'],
+ ['Ülemiste',59.4210,24.8000,1.0,1.8,1.0,.3,'Airport and the new business district. Low risk.']]],
+['TAY','Tartu','EE',58.378,26.729,'EETU','University town with low crime, 40 km from the Russian border. GNSS interference is common in the region.','Central hotels by the Town Hall square.',[
+ ['Town Hall · Old Town',58.3800,26.7220,.6,2.4,1.6,.7,'Student nightlife; minor incidents at weekends.'],
+ ['Annelinn',58.3700,26.7600,1.2,3.2,1.2,.6,'Residential; moderate petty crime.'],
+ ['Ülenurme · airport',58.3080,26.6900,1.0,1.2,.6,.2,'Airport area. Very low risk.']]],
+['OUL','Oulu','FI',65.012,25.468,'EFOU','Low crime technology city. Winter darkness and ice make transfers the main risk.','City centre hotels near Rotuaari. Use taxis in icy conditions.',[
+ ['Keskusta · Rotuaari',65.0120,25.4700,.7,2.8,1.4,.9,'Bars and nightclubs; weekend disorder.'],
+ ['Station area',65.0110,25.4840,.5,3.0,1.0,.8,'Travel centre; intoxicated people at night.'],
+ ['Oulunsalo · airport',64.9300,25.3550,1.5,1.0,.4,.2,'Airport district. Very low risk.']]],
+['VNO','Vilnius','LT',54.687,25.280,'EYVI','Safe capital with a NATO presence. Balloons from Belarus carrying smuggled cigarettes have closed the airport repeatedly since October 2025.','Old Town or Naujamiestis. Expect short-notice airport closures in the evening.',[
+ ['Old Town',54.6800,25.2880,.8,3.4,2.2,1.0,'Tourist area; pickpocketing and nightlife incidents on Vokiečių and Gedimino.'],
+ ['Station · Naujamiestis',54.6710,25.2830,.7,4.0,1.4,1.0,'Railway and bus stations: theft and intoxicated people at night.'],
+ ['Gediminas Avenue · Parliament',54.6890,25.2700,.6,2.0,3.2,.4,'Seimas and the Cathedral Square: regular demonstrations.'],
+ ['Naujininkai · airport',54.6400,25.2850,1.2,3.0,1.0,.6,'Airport area next to residential districts.']]],
+['RIX','Riga','LV',56.949,24.106,'EVRA','Generally safe; the Old Town nightlife has a record of drink-spiking and inflated bar bills aimed at foreigners.','Old Town edge or Centrs. Avoid hostess bars and unsolicited invitations.',[
+ ['Old Town',56.9490,24.1060,.7,4.2,2.2,1.3,'Bar scams, drink-spiking and pickpocketing.'],
+ ['Centrs · Art Nouveau',56.9590,24.1130,.9,2.6,2.4,.6,'Embassies and offices; Freedom Monument is the main protest site.'],
+ ['Central station · Market',56.9450,24.1200,.6,4.6,1.2,1.1,'Station and Central Market: theft and intoxicated people.'],
+ ['Maskavas forštate',56.9370,24.1400,.8,4.4,1.0,1.0,'Poorer district; avoid after dark.'],
+ ['Mārupe · airport',56.9230,23.9720,1.5,1.4,.6,.3,'Airport. Low risk.']]],
+['JOE','Joensuu','FI',62.601,29.763,'EFJO','Small university city 70 km from the Russian border. GNSS interference affects approaches.','Central hotels near the market square.',[
+ ['Keskusta',62.6010,29.7630,.8,2.4,1.0,.7,'Market square and bars; weekend disorder.'],
+ ['Station area',62.5960,29.7750,.4,2.6,.6,.6,'Quiet; minor incidents.'],
+ ['Liperi · airport',62.6620,29.6070,1.2,.8,.4,.1,'Airport. Very low risk.']]],
+['STO','Stockholm','SE',59.330,18.065,'ESSA,ESSB','Gang violence with shootings and explosions is a national problem, concentrated in suburbs that visitors rarely see. The centre is low risk.','Norrmalm, Östermalm or Gamla stan. Arlanda hotels for early departures.',[
+ ['Norrmalm · Central station',59.3320,18.0590,.7,4.2,2.6,1.1,'Station, T-Centralen and Sergels torg: theft, drug dealing and the main protest square.'],
+ ['Gamla stan',59.3250,18.0710,.4,2.8,1.8,.6,'Tourist old town; pickpocketing.'],
+ ['Östermalm',59.3380,18.0850,.8,2.4,1.2,.6,'Affluent; Stureplan nightlife.'],
+ ['Södermalm',59.3150,18.0720,1.0,3.0,1.6,.8,'Lively; occasional robberies at night.'],
+ ['Rinkeby · Tensta',59.3880,17.9280,1.2,7.2,3.0,1.4,'Areas with gang violence and shootings. No reason for crew to go.'],
+ ['Bromma · Arlanda',59.3540,17.9400,1.2,1.6,.8,.3,'Airport districts. Low risk.']]],
+['VAA','Vaasa','FI',63.096,21.616,'EFVA','Safe bilingual port city on the west coast.','Central hotels.',[
+ ['Keskusta',63.0960,21.6160,.8,2.2,.8,.6,'Bars; minor weekend incidents.'],
+ ['Harbour',63.0880,21.5800,.6,1.8,.6,.3,'Ferry to Umeå.'],
+ ['Airport',63.0510,21.7620,1.0,.8,.3,.1,'Very low risk.']]],
+['RVN','Rovaniemi','FI',66.500,25.720,'EFRO','Tourist hub in Lapland with very low crime; peak Christmas traffic. Cold, ice and darkness are the main risks.','City centre or Santa Claus Village hotels. Dress for −25 °C.',[
+ ['Keskusta',66.5000,25.7200,.7,2.0,.6,.6,'Bars on Koskikatu; minor incidents.'],
+ ['Santa Claus Village',66.5430,25.8470,.8,1.4,.3,.2,'Crowded in December: lost property and minor theft.'],
+ ['Airport',66.5620,25.8300,.8,.8,.2,.1,'Very low risk.']]],
+['MHQ','Mariehamn','AX',60.097,19.935,'EFMA','Very safe island town on Åland.','Central hotels.',[
+ ['Centre',60.0970,19.9350,.6,1.2,.4,.3,'Very low risk.'],
+ ['West Harbour',60.0930,19.9210,.5,1.4,.3,.3,'Ferry terminal; crowds when ships arrive.'],
+ ['Airport',60.1220,19.8980,.8,.6,.2,.1,'Very low risk.']]],
+['CPH','Copenhagen','DK',55.676,12.568,'EKCH','Low crime, but gang conflicts flare in some districts and drone sightings closed the airport in September 2025.','Indre By, Vesterbro near the station or the airport hotels in Ørestad.',[
+ ['Indre By',55.6790,12.5780,.8,3.0,2.6,.8,'Strøget shopping street; Christiansborg protests.'],
+ ['Vesterbro · Central station',55.6720,12.5640,.7,4.4,1.6,1.2,'Istedgade: drug dealing and sex work near the station.'],
+ ['Christiania',55.6730,12.5970,.4,5.4,2.0,1.2,'Pusher Street cannabis market was dug up and closed in 2024 after shootings.'],
+ ['Nørrebro',55.6950,12.5450,1.0,5.0,3.0,1.2,'Gang conflicts and occasional shootings; demonstrations.'],
+ ['Ørestad · Kastrup',55.6290,12.6000,1.5,1.8,.8,.4,'Airport and hotels. Low risk.']]],
+['TKU','Turku','FI',60.452,22.267,'EFTU','Safe historic port city.','Centre near the market square.',[
+ ['Keskusta',60.4520,22.2670,.8,2.8,1.4,.9,'Market square: the 2017 knife attack happened here; now low risk.'],
+ ['Harbour · Castle',60.4360,22.2300,.6,1.8,.6,.4,'Ferries to Stockholm.'],
+ ['Varissuo',60.4480,22.3600,.8,3.6,1.0,.8,'Residential area with more incidents.'],
+ ['Airport',60.5140,22.2630,.8,.8,.3,.1,'Very low risk.']]],
+['TMP','Tampere','FI',61.498,23.761,'EFTP','Safe industrial city between two lakes.','Centre near Hämeenkatu or the new arena.',[
+ ['Keskusta · Hämeenkatu',61.4980,23.7610,.8,3.0,1.4,.9,'Main nightlife street.'],
+ ['Station · Nokia Arena',61.4980,23.7740,.5,3.0,1.0,.8,'Crowds on event nights.'],
+ ['Hervanta',61.4500,23.8500,1.0,3.4,.8,.8,'Student suburb; occasional incidents.'],
+ ['Pirkkala · airport',61.4140,23.6040,1.0,.8,.3,.1,'Very low risk.']]],
+['KUO','Kuopio','FI',62.892,27.678,'EFKU','Safe lakeside city.','Central hotels.',[
+ ['Keskusta',62.8920,27.6780,.8,2.6,1.0,.8,'Bars around the market square.'],
+ ['Harbour',62.8900,27.6930,.5,1.6,.4,.4,'Low risk.'],
+ ['Rissala · airport',63.0070,27.7980,1.0,.8,.6,.1,'Shared with the Finnish Air Force Karelia wing.']]],
+['KTT','Kittilä · Levi','FI',67.701,24.847,'EFKT','Ski resort traffic; very low crime. Snow, ice and −30 °C are the risks.','Levi resort hotels, 15 minutes from the airport.',[
+ ['Levi resort',67.8040,24.8090,1.2,1.4,.3,.6,'Après-ski bars; minor incidents in season.'],
+ ['Kittilä village',67.6590,24.9100,.8,.8,.2,.2,'Very low risk.'],
+ ['Airport',67.7010,24.8470,.8,.6,.2,.1,'Limited stands in peak season.']]],
+['KOK','Kokkola','FI',63.838,23.130,'EFKK','Safe coastal town.','Central hotels.',[
+ ['Keskusta',63.8380,23.1300,.7,1.8,.6,.5,'Low risk.'],
+ ['Airport (Kruunupyy)',63.7210,23.1430,.8,.6,.2,.1,'Very low risk.']]],
+['KAJ','Kajaani','FI',64.226,27.729,'EFKI','Small safe town; airport has limited AFIS hours.','Central hotels.',[
+ ['Keskusta',64.2260,27.7290,.7,2.0,.6,.6,'Low risk.'],
+ ['Airport',64.2850,27.6920,.8,.6,.2,.1,'Very low risk.']]],
+['KEM','Kemi · Tornio','FI',65.737,24.564,'EFKE','Industrial towns on the Swedish border. Very low crime.','Kemi centre or Tornio-Haparanda.',[
+ ['Kemi centre',65.7370,24.5640,.7,2.2,.6,.6,'Low risk.'],
+ ['Tornio · Haparanda',65.8460,24.1460,.9,2.0,.8,.5,'Border twin town; IKEA crowds.'],
+ ['Airport',65.7780,24.5820,.8,.6,.2,.1,'Very low risk.']]],
+['JYV','Jyväskylä','FI',62.242,25.747,'EFJY','Safe university city in central Finland.','Central hotels.',[
+ ['Keskusta',62.2420,25.7470,.8,2.6,1.2,.8,'Kauppakatu nightlife.'],
+ ['Station area',62.2410,25.7570,.4,2.6,.6,.7,'Minor incidents.'],
+ ['Tikkakoski · airport',62.3990,25.6780,1.0,.6,.4,.1,'Next to the Air Force Academy.']]],
+['IVL','Ivalo · Saariselkä','FI',68.660,27.540,'EFIV','Northernmost route; 50 km from the Russian border. GNSS interference is reported in the region.','Saariselkä resort hotels.',[
+ ['Ivalo village',68.6580,27.5480,.8,.8,.2,.2,'Very low risk.'],
+ ['Saariselkä resort',68.4190,27.4140,1.0,1.0,.2,.4,'Resort; very low risk.'],
+ ['Airport',68.6070,27.4050,.8,.6,.2,.1,'Very low risk.']]],
+['KAO','Kuusamo · Ruka','FI',65.965,29.190,'EFKS','Ski resort traffic near the Russian border; very low crime.','Ruka resort hotels.',[
+ ['Kuusamo town',65.9650,29.1900,.7,1.0,.3,.3,'Very low risk.'],
+ ['Ruka resort',66.1680,29.1500,1.0,1.2,.2,.5,'Après-ski; minor incidents.'],
+ ['Airport',65.9880,29.2390,.8,.6,.2,.1,'Very low risk.']]],
+['PRG','Prague','CZ',50.087,14.421,'LKPR','Safe for visitors; pickpocketing, taxi and exchange scams in the centre.','Old Town or Malá Strana. Use app taxis and avoid street exchange offices.',[
+ ['Old Town',50.0870,14.4210,.7,4.6,2.0,1.1,'Pickpocketing at the Astronomical Clock and Charles Bridge; exchange scams.'],
+ ['Wenceslas Square',50.0810,14.4280,.5,5.0,3.4,1.4,'Nightlife scams and drug dealing at night; the main protest square.'],
+ ['Malá Strana · Castle',50.0880,14.4020,.7,3.0,1.6,.6,'Crowds and pickpocketing.'],
+ ['Hlavní nádraží',50.0830,14.4350,.4,5.2,1.0,1.3,'Main station and the park in front: theft and drug use.'],
+ ['Ruzyně · airport',50.1010,14.2630,1.2,1.4,.6,.3,'Airport hotels. Low risk.']]],
+['UME','Umeå','SE',63.826,20.263,'ESNU','Safe university city.','Central hotels.',[
+ ['Centrum',63.8260,20.2630,.8,2.6,1.0,.8,'Bars; weekend incidents.'],
+ ['Ålidhem',63.8170,20.3050,.8,3.2,.8,.7,'Student housing; some incidents.'],
+ ['Airport',63.7920,20.2830,.8,.6,.2,.1,'Very low risk.']]],
+['GOT','Gothenburg','SE',57.709,11.974,'ESGG','Gang violence affects some suburbs; the centre is low risk.','Inom Vallgraven or near Avenyn.',[
+ ['Inom Vallgraven · Central',57.7080,11.9680,.8,3.8,2.0,1.0,'Nordstan and Central station: theft and drug dealing.'],
+ ['Avenyn',57.6990,11.9750,.6,3.4,1.6,1.1,'Nightlife street; fights at weekends.'],
+ ['Angered · Biskopsgården',57.7950,12.0480,1.5,6.6,2.6,1.3,'Areas with gang shootings.'],
+ ['Landvetter',57.6620,12.2790,1.2,.8,.3,.1,'Airport. Very low risk.']]],
+['KRK','Kraków','PL',50.062,19.937,'EPKK','Safe tourist city. Bar scams and stag-party disorder in the Old Town.','Old Town or Kazimierz edge.',[
+ ['Old Town · Rynek',50.0620,19.9370,.7,3.8,2.0,1.2,'Nightclub bill scams and pickpocketing.'],
+ ['Kazimierz',50.0510,19.9450,.6,3.2,1.2,1.0,'Nightlife; minor incidents.'],
+ ['Main station · Galeria',50.0680,19.9470,.5,3.8,1.0,1.0,'Station area theft.'],
+ ['Balice · airport',50.0780,19.7850,1.2,1.0,.4,.2,'Low risk.']]],
+['GDN','Gdańsk','PL',54.352,18.646,'EPGD','Safe port city. Russian sabotage activity has targeted Polish rail and infrastructure since 2024.','Main Town or Granary Island.',[
+ ['Main Town',54.3490,18.6530,.7,3.2,2.0,1.0,'Tourist centre; Długi Targ nightlife.'],
+ ['Shipyard',54.3620,18.6480,.6,2.4,2.6,.6,'Solidarity centre; commemorations and rallies.'],
+ ['Wrzeszcz',54.3800,18.6100,.8,3.4,1.0,.8,'Residential and student nightlife.'],
+ ['Rębiechowo · airport',54.3780,18.4660,1.0,.8,.4,.1,'Low risk.']]],
+['WAW','Warsaw','PL',52.230,21.011,'EPWA','Safe capital; Poland is a frequent target of Russian sabotage and disinformation. Large political marches in the centre.','Śródmieście near the Palace of Culture or the Old Town.',[
+ ['Śródmieście · Centralna',52.2290,21.0030,.8,3.8,3.0,1.0,'Central station and Palace of Culture: theft; nightclub scams on Mazowiecka.'],
+ ['Old Town · Krakowskie Przedmieście',52.2470,21.0130,.7,2.6,3.6,.6,'Presidential Palace and Royal Castle: main protest axis.'],
+ ['Praga',52.2550,21.0450,1.0,4.6,1.2,1.1,'Gentrifying; some streets rough at night.'],
+ ['Okęcie · airport',52.1660,20.9670,1.2,1.2,.6,.2,'Airport hotels. Low risk.']]],
+['SVG','Stavanger','NO',58.970,5.733,'ENZV','Safe oil and gas hub; police drones operate in the centre.','Sentrum near Vågen.',[
+ ['Sentrum · Vågen',58.9700,5.7330,.6,2.6,1.2,.9,'Harbour bars; weekend incidents.'],
+ ['Sola · airport',58.8770,5.6380,1.2,.6,.3,.1,'Very low risk.']]],
+['TRD','Trondheim','NO',63.430,10.395,'ENTC','Safe university city.','Midtbyen hotels.',[
+ ['Midtbyen',63.4300,10.3950,.8,2.4,1.2,.8,'Centre; minor incidents.'],
+ ['Solsiden',63.4340,10.4100,.5,2.4,.6,.8,'Waterfront bars.'],
+ ['Værnes · airport',63.4580,10.9240,1.0,.6,.3,.1,'Shared with a military air station.']]],
+['OSL','Oslo','NO',59.913,10.752,'ENGM','Safe capital; drug scene and youth robberies around the station and Grønland.','Sentrum near Karl Johan or Bjørvika. Gardermoen hotels for early departures.',[
+ ['Sentrum · Karl Johan',59.9120,10.7460,.7,3.6,3.0,1.0,'Parliament and Karl Johan: main protest axis; theft.'],
+ ['Oslo S · Grønland',59.9110,10.7600,.6,5.4,2.0,1.3,'Drug scene and robberies around the station and Grønland at night.'],
+ ['Bjørvika',59.9070,10.7530,.5,2.2,1.0,.6,'Opera and new offices. Low risk.'],
+ ['Gardermoen',60.1940,11.1000,1.5,.8,.3,.1,'Airport. Very low risk.']]],
+['BGO','Bergen','NO',60.392,5.322,'ENBR','Safe; heavy rain and wind are the main disruptions.','Sentrum by Bryggen.',[
+ ['Sentrum · Bryggen',60.3970,5.3240,.6,2.6,1.2,.8,'Tourist harbour; minor theft.'],
+ ['Nygårdshøyden',60.3870,5.3260,.6,3.0,1.0,.9,'Station and nightlife; drug scene near the station.'],
+ ['Flesland · airport',60.2930,5.2180,1.0,.6,.3,.1,'Very low risk.']]],
+['HAM','Hamburg','DE',53.551,9.993,'EDDH','Large port city; Hauptbahnhof and St. Pauli have higher crime. Left-wing protests can turn violent.','Altstadt, Neustadt or HafenCity.',[
+ ['Hauptbahnhof · St. Georg',53.5530,10.0070,.6,6.0,2.4,1.4,'Theft, drug scene and violence at night around the station.'],
+ ['St. Pauli · Reeperbahn',53.5500,9.9600,.7,5.6,3.4,1.5,'Nightlife district; Rote Flora area is a protest flashpoint.'],
+ ['Altstadt · Neustadt',53.5500,9.9930,.8,2.8,2.6,.6,'City hall square hosts demonstrations.'],
+ ['HafenCity',53.5410,10.0000,.8,1.8,.8,.4,'New harbour district. Low risk.'],
+ ['Fuhlsbüttel · airport',53.6300,9.9880,1.0,1.4,.6,.2,'Low risk.']]],
+['BER','Berlin','DE',52.520,13.405,'EDDB','Frequent demonstrations, including on the Middle East. Theft and drug crime around Alexanderplatz, Görlitzer Park and Kottbusser Tor.','Mitte near Friedrichstraße or Potsdamer Platz; BER airport hotels for early flights.',[
+ ['Alexanderplatz',52.5220,13.4130,.6,6.2,3.0,1.4,'Classified as a crime hotspot: theft, robbery and knife incidents.'],
+ ['Mitte · Government quarter',52.5180,13.3800,1.0,2.6,4.2,.6,'Reichstag and Brandenburg Gate: main protest area.'],
+ ['Kreuzberg · Kottbusser Tor',52.4990,13.4180,.8,6.0,4.0,1.4,'Drug dealing at Görlitzer Park and Kottbusser Tor; May Day riots.'],
+ ['Neukölln · Sonnenallee',52.4810,13.4400,1.0,5.4,4.6,1.2,'Clan crime and tense pro-Palestinian protests since 2023.'],
+ ['Charlottenburg',52.5050,13.3300,1.0,3.0,1.6,.7,'Kurfürstendamm shopping; Breitscheidplatz market was attacked in 2016.'],
+ ['BER · Schönefeld',52.3670,13.5030,1.5,1.4,1.0,.3,'Airport. Climate activists blocked German runways in 2023.']]],
+/* ---------- Corvane network ---------- */
+['YTO','Toronto','CA',43.653,-79.383,'CYYZ','Safe major city; car theft is the local crime wave. Winter storms disrupt Pearson.','Financial District or Yorkville.',[
+ ['Financial District',43.6480,-79.3810,.8,2.6,2.0,.6,'Offices; low risk.'],
+ ['Downtown Yonge',43.6560,-79.3800,.7,4.6,2.6,1.2,'Dundas Square and Yonge Street: street disorder and drug use.'],
+ ['Yorkville',43.6710,-79.3930,.6,2.0,1.0,.4,'Luxury hotels. Low risk.'],
+ ['Pearson · Mississauga',43.6780,-79.6250,1.5,2.4,.8,.4,'Airport; the 2023 gold heist happened here.']]],
+['BRU','Brussels','BE',50.850,4.352,'EBBR','EU capital with frequent demonstrations. Drug-related shootings around Anderlecht and the Midi station; terrorism threat level elevated.','European Quarter or around Louise.',[
+ ['Grand-Place · Centre',50.8470,4.3520,.7,4.2,2.4,1.1,'Pickpocketing; nightlife incidents.'],
+ ['European Quarter',50.8400,4.3800,.9,2.2,4.2,.5,'EU institutions: farmers and union marches block streets.'],
+ ['Gare du Midi · Anderlecht',50.8350,4.3200,1.0,6.4,2.0,1.4,'Drug trade and shootings; theft at the station.'],
+ ['Gare du Nord · Schaerbeek',50.8610,4.3620,.8,5.8,2.0,1.3,'Station area: drug scene and robberies.'],
+ ['Louise · Ixelles',50.8300,4.3600,.8,3.0,1.4,.7,'Hotels and shopping. Moderate risk.']]],
+['MUC','Munich','DE',48.137,11.575,'EDDM','One of Germany’s safest cities. Large events and the Security Conference in February bring protests.','Altstadt or Maxvorstadt.',[
+ ['Altstadt · Marienplatz',48.1370,11.5750,.7,2.8,2.6,.8,'Crowds and the Christmas market; pickpocketing.'],
+ ['Hauptbahnhof',48.1400,11.5600,.5,4.8,1.6,1.2,'Station: theft and violence at night.'],
+ ['Maxvorstadt',48.1500,11.5700,.8,2.2,2.0,.6,'University district; Königsplatz rallies.'],
+ ['Airport · Freising',48.3540,11.7860,1.5,1.0,.6,.2,'Low risk.']]],
+['LON','London','GB',51.507,-0.128,'EGGW,EGLC,EGLF','Phone snatching and pickpocketing are the main crimes for visitors. Weekly protests in Westminster. Farnborough is Corvane’s base.','Mayfair, St James’s or Canary Wharf. Farnborough crew stay near the airport.',[
+ ['Westminster',51.5000,-0.1270,.8,3.8,4.6,.8,'Parliament Square and Whitehall: main protest area.'],
+ ['West End · Soho',51.5130,-0.1330,.8,5.6,2.6,1.4,'Phone snatching and pickpocketing; nightlife disorder.'],
+ ['Mayfair · St James’s',51.5090,-0.1460,.7,3.6,1.4,.6,'Watch theft and robberies targeting wealthy visitors.'],
+ ['City · Canary Wharf',51.5050,-0.0200,1.2,2.4,1.6,.4,'Financial districts. Low risk.'],
+ ['Farnborough',51.2800,-0.7700,1.5,1.6,1.0,.3,'Corvane base. Low risk.'],
+ ['Luton',51.8790,-0.3760,1.2,4.0,1.4,.9,'Town centre has higher crime; stay airside or at airport hotels.']]],
+['AMS','Amsterdam','NL',52.373,4.893,'EHAM','Pickpocketing and nightlife incidents in the centre; explosive attacks linked to criminal feuds in residential areas. Dam Square hosts protests.','Zuidas, the canal belt or Schiphol hotels.',[
+ ['Centrum · Dam · Wallen',52.3730,4.8930,.8,6.0,4.0,1.0,'Pickpocketing, street dealers and nightlife violence.'],
+ ['Museumplein · Oud-Zuid',52.3580,4.8810,.7,3.2,3.4,.6,'Mass demonstrations; Vondelpark thefts after dark.'],
+ ['Zuidas',52.3380,4.8730,.7,2.0,1.4,.3,'Business district. Low risk.'],
+ ['Nieuw-West',52.3650,4.8000,1.5,4.6,2.6,.6,'Explosive attacks linked to criminal feuds.'],
+ ['Schiphol',52.3100,4.7680,1.5,2.0,1.2,.4,'Airport; theft from luggage.']]],
+['JNB','Johannesburg','ZA',-26.204,28.047,'FAOR','Violent crime is high. Follow-home robberies from OR Tambo are a known pattern. Use vetted transport only.','Sandton or Rosebank, vetted transfers only.',[
+ ['Sandton',-26.1070,28.0570,1.2,5.4,2.0,1.2,'Business hub; smash-and-grab and follow-home robbery.'],
+ ['Rosebank',-26.1460,28.0410,.8,5.0,1.8,1.1,'Hotels and malls; moderate risk with precautions.'],
+ ['Johannesburg CBD',-26.2040,28.0470,1.2,8.6,4.0,1.6,'High violent crime. Avoid.'],
+ ['Hillbrow',-26.1900,28.0480,.8,9.2,3.0,1.6,'Very high violent crime. Avoid.'],
+ ['OR Tambo · Kempton Park',-26.1370,28.2420,1.5,6.0,1.6,1.2,'Follow-home robberies from the airport.']]],
+['ASE','Aspen','US',39.191,-106.818,'KASE','Very low crime mountain resort. Weather and terrain drive the risk.','Downtown Aspen or Snowmass.',[
+ ['Downtown Aspen',39.1910,-106.8180,.7,1.4,.8,.4,'Very low risk.'],
+ ['Snowmass Village',39.2130,-106.9380,1.0,1.0,.3,.2,'Very low risk.'],
+ ['Airport',39.2230,-106.8690,.8,.6,.3,.1,'Mountain airport with strict weather minima.']]],
+['BOS','Boston','US',42.360,-71.058,'KBED','Safe for visitors; drug use around Mass and Cass.','Back Bay or the Seaport.',[
+ ['Back Bay',42.3500,-71.0800,.8,2.6,1.6,.6,'Hotels and shopping. Low risk.'],
+ ['Downtown · Financial',42.3560,-71.0570,.7,3.2,2.4,.8,'Government Center protests.'],
+ ['Mass and Cass',42.3330,-71.0730,.5,6.4,1.4,1.3,'Open drug use and homelessness. Avoid.'],
+ ['Bedford · Hanscom',42.4700,-71.2890,1.0,.8,.4,.1,'Business aviation airfield. Very low risk.']]],
+['NYC','New York','US',40.758,-73.985,'KTEB,KHPN','Crime has fallen, but subway assaults and robbery remain a concern. Frequent protests and security zones in Midtown.','Midtown East or Hudson Yards; car service from Teterboro or White Plains.',[
+ ['Midtown',40.7580,-73.9850,1.0,4.4,3.6,1.0,'Times Square: theft and scams; protest and motorcade closures.'],
+ ['Lower Manhattan',40.7080,-74.0110,1.0,3.0,3.0,.7,'Financial District and City Hall protests.'],
+ ['Upper East Side',40.7740,-73.9600,1.0,2.2,1.2,.5,'Residential, low risk.'],
+ ['Teterboro',40.8500,-74.0610,1.0,2.2,.6,.4,'Business aviation hub. Low risk.'],
+ ['White Plains',41.0670,-73.7080,1.2,1.4,.6,.3,'Low risk.']]],
+['WAS','Washington','US',38.900,-77.036,'KIAD','Federal city with frequent large demonstrations and security perimeters. Crime is higher in parts of the north-east and south-east.','Downtown, Georgetown or Tysons for Dulles.',[
+ ['National Mall · Capitol',38.8900,-77.0200,1.2,3.0,5.2,.8,'Main protest area; security zones at short notice.'],
+ ['Downtown',38.9000,-77.0360,.8,4.2,3.2,1.0,'Robberies and car-jackings at night.'],
+ ['Georgetown',38.9070,-77.0650,.7,2.4,1.0,.5,'Low risk.'],
+ ['Dulles · Tysons',38.9500,-77.4500,1.5,1.4,.6,.2,'Airport region. Low risk.']]],
+['LAS','Las Vegas','US',36.114,-115.173,'KLAS','Tourist crime on the Strip; the 2017 shooting shapes security at venues.','Strip resorts with their own security.',[
+ ['The Strip',36.1140,-115.1730,1.5,4.6,1.4,1.3,'Theft, scams and robbery at night.'],
+ ['Downtown · Fremont',36.1700,-115.1420,.8,5.6,1.2,1.4,'Higher street crime.'],
+ ['Airport',36.0840,-115.1530,1.0,2.0,.4,.4,'Low risk.']]],
+['MIA','Miami','US',25.775,-80.195,'KOPF','Generally safe in tourist areas; hurricane season June to November.','Brickell or Miami Beach.',[
+ ['Brickell · Downtown',25.7650,-80.1930,.9,3.6,2.0,.9,'Business district; theft at night.'],
+ ['Miami Beach',25.7900,-80.1300,1.5,4.4,1.6,1.3,'Spring-break disorder and theft.'],
+ ['Opa-locka',25.9000,-80.2500,1.2,7.0,1.6,1.4,'High crime around the airfield. Go straight to the car.']]],
+['PHX','Scottsdale · Phoenix','US',33.494,-111.926,'KSDL','Low crime resort city; extreme summer heat.','Old Town Scottsdale resorts.',[
+ ['Old Town Scottsdale',33.4940,-111.9260,.8,2.6,.8,.8,'Nightlife; minor incidents.'],
+ ['Airpark',33.6230,-111.9110,1.0,1.2,.4,.2,'Business aviation. Low risk.'],
+ ['Downtown Phoenix',33.4480,-112.0740,1.0,5.0,2.0,1.1,'Homeless encampments and street crime.']]],
+['LAX','Los Angeles','US',34.052,-118.244,'KVNY','Property crime and car break-ins are common; large immigration protests in 2025. Wildfires in season.','Beverly Hills, Century City or Santa Monica.',[
+ ['Beverly Hills · Century City',34.0700,-118.4000,1.2,3.0,1.6,.6,'Follow-home robberies of wealthy residents reported.'],
+ ['Hollywood',34.1000,-118.3290,1.0,5.4,2.2,1.3,'Theft, scams and street crime.'],
+ ['Downtown · Skid Row',34.0440,-118.2440,1.0,7.0,4.4,1.5,'Protests in 2025; Skid Row: avoid.'],
+ ['Van Nuys',34.2100,-118.4900,1.2,3.8,1.0,.9,'Busiest business aviation field. Moderate risk around it.']]],
+['IBZ','Ibiza','ES',38.909,1.433,'LEIB','Party island with theft, drink-spiking and drug crime in season.','Ibiza Town marina or Santa Eulària.',[
+ ['Ibiza Town · Marina',38.9100,1.4380,.8,4.0,1.0,1.3,'Nightlife; theft and scams.'],
+ ['Sant Antoni',38.9800,1.3030,.9,5.2,1.0,1.5,'Clubbing strip; disorder and drug crime.'],
+ ['Airport',38.8730,1.3730,.8,1.2,.4,.2,'Low risk.']]],
+['MAD','Madrid','ES',40.417,-3.704,'LEMD','Safe capital; pickpocketing in the centre. Large political rallies at Colón and Sol.','Salamanca or near the Paseo del Prado.',[
+ ['Sol · Gran Vía',40.4170,-3.7030,.7,5.0,3.6,1.2,'Pickpocketing hotspot; rallies at Puerta del Sol.'],
+ ['Salamanca',40.4300,-3.6800,.9,2.4,2.6,.5,'Upmarket; Colón rallies.'],
+ ['Lavapiés',40.4080,-3.7010,.6,5.0,2.0,1.3,'Street theft and drug dealing at night.'],
+ ['Barajas',40.4720,-3.5610,1.5,2.0,.8,.3,'Airport. Low risk.']]],
+['CEQ','Cannes','FR',43.552,7.017,'LFMD','Very safe resort; high-value theft during festivals.','Croisette hotels.',[
+ ['La Croisette',43.5500,7.0250,.8,3.4,1.0,.9,'Jewellery and watch theft during events.'],
+ ['Le Suquet · Old Port',43.5510,7.0100,.5,2.8,.6,.8,'Low risk.'],
+ ['Mandelieu · airport',43.5460,6.9530,.8,1.6,.4,.3,'Low risk.']]],
+['NCE','Nice','FR',43.710,7.262,'LFMN','Safe for visitors; drug-related violence in the northern estates. The 2016 Promenade attack shapes event security.','Promenade or Carré d’Or.',[
+ ['Promenade des Anglais',43.6950,7.2650,1.0,3.6,2.4,.9,'Theft; events under heavy security.'],
+ ['Vieux Nice',43.6970,7.2760,.5,4.0,1.4,1.1,'Pickpocketing; nightlife.'],
+ ['Les Moulins · L’Ariane',43.6800,7.2000,1.0,7.4,3.0,1.4,'Drug-trafficking estates. Avoid.'],
+ ['Airport',43.6600,7.2150,1.0,2.4,.8,.4,'Low risk.']]],
+['PAR','Paris','FR',48.857,2.352,'LFPB','Pickpocketing, phone theft and scams are widespread; frequent strikes and demonstrations. Le Bourget is the business aviation hub.','8th, 16th or 1st arrondissement.',[
+ ['1st · Louvre · Châtelet',48.8600,2.3410,.8,5.4,3.0,1.0,'Pickpocketing around the Louvre and Châtelet–Les Halles.'],
+ ['8th · Champs-Élysées',48.8710,2.3070,1.0,4.6,4.0,.8,'Theft; Étoile was the gilets jaunes flashpoint.'],
+ ['10th · Gare du Nord',48.8800,2.3550,.8,6.2,3.6,1.0,'Theft, scams and drug activity around the stations.'],
+ ['11th · Bastille · République',48.8590,2.3780,.9,4.4,4.8,1.1,'Core protest corridor.'],
+ ['18th · Montmartre · Barbès',48.8870,2.3480,1.0,6.8,3.4,1.2,'Tourist theft; crack-related crime around La Chapelle.'],
+ ['Le Bourget',48.9540,2.4380,1.0,4.4,1.8,1.0,'Seine-Saint-Denis: robberies of arriving VIPs on the A1 have occurred; use vetted transfers.']]],
+['ATH','Athens','GR',37.984,23.728,'LGAV','Pickpocketing in the centre; frequent strikes and demonstrations at Syntagma. Exarchia sees clashes with police.','Kolonaki or Syntagma.',[
+ ['Syntagma',37.9750,23.7350,.5,3.6,5.0,.8,'Parliament: main protest square; strikes stop transport.'],
+ ['Plaka · Monastiraki',37.9720,23.7280,.6,4.4,1.6,1.0,'Pickpocketing hotspot.'],
+ ['Omonia',37.9840,23.7280,.5,6.4,2.4,1.4,'Drug use and street crime.'],
+ ['Exarchia',37.9870,23.7350,.5,5.0,5.4,1.2,'Clashes between anarchists and police.'],
+ ['Kolonaki',37.9790,23.7430,.5,2.2,1.2,.5,'Upmarket. Low risk.']]],
+['BUD','Budapest','HU',47.498,19.040,'LHBP','Safe; taxi, exchange and bar scams. Large political rallies around the 2026 election.','District V or Buda Castle area.',[
+ ['District V · Belváros',47.4970,19.0500,.8,3.6,3.8,.9,'Parliament and Kossuth Square rallies; scams.'],
+ ['District VII · Party quarter',47.4980,19.0650,.7,4.8,1.6,1.4,'Ruin bars: theft, drink scams and disorder.'],
+ ['District VIII · Józsefváros',47.4900,19.0750,.8,5.2,1.6,1.2,'Higher street crime.'],
+ ['Buda · Castle',47.4960,19.0390,.7,2.0,1.0,.4,'Low risk.']]],
+['MIL','Milan','IT',45.464,9.190,'LIML','Rising street crime around Centrale and in the nightlife areas; watch and phone theft target visitors.','Brera or near the Duomo.',[
+ ['Duomo · Centro',45.4640,9.1900,.7,4.6,3.2,1.0,'Theft and scams; rallies at the Duomo.'],
+ ['Stazione Centrale',45.4850,9.2040,.6,6.6,2.0,1.4,'Robberies and knife incidents around the station.'],
+ ['Brera',45.4720,9.1880,.5,3.0,1.2,.8,'Upmarket nightlife; watch snatching.'],
+ ['Linate',45.4450,9.2770,1.0,1.8,.8,.3,'Low risk.']]],
+['ROM','Rome','IT',41.900,12.496,'LIRA','Pickpocketing around tourist sites and Termini. Strikes and marches are frequent.','Centro Storico, Prati or Parioli.',[
+ ['Centro Storico',41.8990,12.4770,.9,4.8,3.6,1.0,'Pickpocketing; protests near Parliament.'],
+ ['Termini · Esquilino',41.9010,12.5010,.7,6.4,2.2,1.4,'Theft, robbery and drug activity.'],
+ ['Prati · Vatican',41.9070,12.4580,.8,3.6,1.6,.7,'Crowds; theft.'],
+ ['Ciampino',41.7990,12.5950,1.0,2.4,.8,.4,'Low risk.']]],
+['VIE','Vienna','AT',48.208,16.373,'LOWW','Very safe; elevated terrorism threat after the 2020 attack and the 2024 Taylor Swift plot.','Innere Stadt.',[
+ ['Innere Stadt',48.2080,16.3730,.8,2.6,2.8,.6,'Low crime; demonstrations at the Ring.'],
+ ['Praterstern',48.2180,16.3920,.5,5.4,1.4,1.3,'Weapons-ban zone after violence.'],
+ ['Favoriten',48.1750,16.3800,1.0,4.6,2.0,1.1,'Youth gang clashes reported.'],
+ ['Schwechat',48.1100,16.5700,1.2,1.4,.6,.2,'Airport. Low risk.']]],
+['GVA','Geneva','CH',46.204,6.143,'LSGG','Safe, but thefts target wealthy visitors and climate activists have targeted the business aviation terminal.','Rive gauche or the lakefront.',[
+ ['Pâquis · Station',46.2120,6.1480,.6,5.0,2.0,1.3,'Theft, drug dealing and sex work.'],
+ ['Rive gauche · Old Town',46.2010,6.1480,.7,2.6,2.2,.6,'Watch theft targeting visitors.'],
+ ['UN · Nations',46.2240,6.1400,.7,2.0,3.6,.4,'Demonstrations at the Place des Nations.'],
+ ['Airport · business terminal',46.2370,6.1090,1.0,2.6,2.6,.4,'Activist action at the business aviation terminal.']]],
+['ZRH','Zurich','CH',47.377,8.540,'LSZH','Very safe; occasional unrest on May Day and at climate rallies.','Altstadt or near the lake.',[
+ ['Hauptbahnhof · Langstrasse',47.3790,8.5300,.7,4.4,2.4,1.2,'Nightlife and drug scene.'],
+ ['Altstadt · Bahnhofstrasse',47.3700,8.5400,.7,2.0,2.4,.5,'Low risk; rallies.'],
+ ['Kloten · airport',47.4580,8.5550,1.2,1.0,.6,.2,'Low risk.']]],
+['IST','Istanbul','TR',41.008,28.978,'LTFM','Generally safe for visitors; protests are banned and broken up with force, as in March 2025.','Beşiktaş, Şişli or Nişantaşı.',[
+ ['Sultanahmet',41.0060,28.9770,.8,4.0,1.4,.9,'Scams and pickpocketing.'],
+ ['Taksim · Beyoğlu',41.0370,28.9850,.8,5.0,5.0,1.3,'Protests banned and dispersed with force; nightlife crime.'],
+ ['Beşiktaş · Nişantaşı',41.0500,29.0000,1.0,2.6,2.6,.6,'Upmarket.'],
+ ['Saraçhane · Fatih',41.0150,28.9550,.6,3.4,5.4,.8,'City hall: centre of the March 2025 protests.'],
+ ['Istanbul Airport',41.2620,28.7420,1.5,1.4,.6,.2,'Low risk.']]],
+['SJD','Los Cabos','MX',23.050,-109.700,'MMSD','Resort areas are guarded; cartel violence occurs away from the tourist corridor.','Resort hotels on the corridor.',[
+ ['Tourist corridor',22.9600,-109.8000,2.0,3.0,.8,.8,'Guarded resorts.'],
+ ['Cabo San Lucas centre',22.8900,-109.9100,.8,4.6,1.0,1.3,'Nightlife; drug crime.'],
+ ['Airport',23.1520,-109.7210,1.0,2.4,.4,.4,'Timeshare touts; use pre-booked transport.']]],
+['MEX','Mexico City','MX',19.433,-99.133,'MMTO','Express kidnapping and robbery risks; use vetted transport from Toluca.','Polanco or Santa Fe.',[
+ ['Polanco',19.4330,-99.1950,.9,4.2,1.6,1.0,'Upmarket; watch robberies.'],
+ ['Centro Histórico',19.4330,-99.1330,.9,6.0,5.0,1.3,'Zócalo protests; theft.'],
+ ['Santa Fe',19.3600,-99.2600,1.2,3.8,1.0,.9,'Business district.'],
+ ['Toluca airport',19.3370,-99.5660,1.2,5.4,1.0,1.3,'Evening transfers on the highway: robbery risk.']]],
+['RUH','Riyadh','SA',24.713,46.675,'OERK','Low street crime; missile and drone threat from the regional conflict.','Olaya or the diplomatic quarter.',[
+ ['Olaya',24.6900,46.6850,1.2,2.0,1.0,.4,'Business district. Low crime.'],
+ ['Diplomatic Quarter',24.6800,46.6250,1.0,1.4,1.0,.3,'Secured.'],
+ ['King Khalid airport',24.9580,46.6990,1.5,1.4,2.0,.2,'Air defence alerts.']]],
+['DXB','Dubai','AE',25.204,55.270,'OMDB','Very low crime; regional strikes and airspace closures are the risk.','Downtown or DIFC.',[
+ ['Downtown · DIFC',25.2000,55.2750,1.0,1.4,1.6,.3,'Very low crime.'],
+ ['Deira',25.2700,55.3100,1.0,2.6,1.2,.6,'Busy old town; theft.'],
+ ['Dubai Marina',25.0800,55.1400,1.0,1.6,1.0,.4,'Low risk.'],
+ ['DXB airport',25.2530,55.3640,1.2,1.0,2.6,.2,'Air defence alerts close airspace.']]],
+['DOH','Doha','QA',25.286,51.533,'OTHH','Very safe; Qatar hosts the largest US base in the region.','West Bay.',[
+ ['West Bay',25.3200,51.5300,1.2,1.0,1.0,.2,'Very low crime.'],
+ ['Souq Waqif',25.2870,51.5330,.6,1.6,.8,.4,'Crowds; low risk.'],
+ ['Hamad airport',25.2730,51.6080,1.2,.8,2.4,.1,'Airspace closures during regional escalations.']]],
+['TYO','Tokyo','JP',35.682,139.769,'RJTT','Very safe; earthquakes and typhoons are the main risks.','Marunouchi, Ginza or Roppongi.',[
+ ['Marunouchi · Ginza',35.6760,139.7650,1.0,1.2,1.0,.3,'Very low crime.'],
+ ['Roppongi · Kabukichō',35.6630,139.7310,1.0,3.6,.8,1.4,'Drink-spiking and bill scams in bars.'],
+ ['Haneda',35.5490,139.7800,1.2,.8,.4,.1,'Very low risk.']]],
+['SAO','São Paulo','BR',-23.550,-46.633,'SBGR','High robbery risk, including phone snatching from motorbikes and arrastões. Helicopter and armoured transfers are common.','Jardins, Itaim Bibi or Faria Lima; vetted transport.',[
+ ['Jardins · Itaim Bibi',-23.5800,-46.6700,1.2,4.6,1.6,1.1,'Upmarket; motorbike robberies.'],
+ ['Centro · Sé',-23.5500,-46.6330,1.0,7.6,3.4,1.5,'Cracolândia and street robbery. Avoid.'],
+ ['Avenida Paulista',-23.5630,-46.6540,.8,5.0,4.4,1.1,'Main protest avenue.'],
+ ['Guarulhos',-23.4350,-46.4730,1.5,5.6,1.0,1.3,'Express kidnapping risk on the airport road.']]],
+['SXM','Sint Maarten','SX',18.040,-63.110,'TNCM','Low risk in resort areas; armed robberies are reported, mostly at night.','Simpson Bay or Maho resorts.',[
+ ['Philipsburg',18.0260,-63.0450,.7,4.0,1.0,1.1,'Cruise-day crowds; theft.'],
+ ['Simpson Bay · Maho',18.0400,-63.1100,1.0,3.4,.6,1.0,'Resorts; robberies at night.'],
+ ['Princess Juliana airport',18.0410,-63.1090,.8,1.6,.4,.3,'Low risk.']]],
+['BOM','Mumbai','IN',19.076,72.877,'VABB','Generally safe for visitors; severe congestion and monsoon flooding. Terrorism history (2008).','Colaba, Nariman Point or Bandra.',[
+ ['Colaba · Nariman Point',18.9200,72.8300,1.2,3.2,2.0,.7,'Hotels; scams.'],
+ ['Bandra · BKC',19.0600,72.8600,1.2,3.0,1.6,.7,'Business district.'],
+ ['Dharavi',19.0400,72.8550,.8,4.6,1.6,1.0,'Dense informal settlement.'],
+ ['Airport · Andheri',19.0900,72.8680,1.2,3.0,1.0,.6,'Congestion; touts.']]],
+['HKG','Hong Kong','HK',22.300,114.170,'VHHH','Very low street crime. National security laws restrict protest and speech.','Central or Tsim Sha Tsui.',[
+ ['Central · Admiralty',22.2800,114.1600,.8,1.6,2.0,.4,'Government offices; no protests are tolerated.'],
+ ['Tsim Sha Tsui',22.2980,114.1720,.8,2.6,1.0,.8,'Touts and scams.'],
+ ['Mong Kok',22.3190,114.1690,.7,3.4,2.0,1.0,'Crowded; 2016 and 2019 unrest.'],
+ ['Chek Lap Kok',22.3080,113.9180,1.5,.8,.4,.1,'Very low risk.']]],
+['SIN','Singapore','SG',1.290,103.850,'WSSL','Very safe; strict laws on drugs and behaviour.','Marina Bay or Orchard.',[
+ ['Marina Bay',1.2830,103.8600,1.0,.8,.4,.2,'Very low risk.'],
+ ['Orchard',1.3040,103.8320,.8,1.2,.4,.3,'Very low risk.'],
+ ['Geylang',1.3130,103.8870,.7,2.8,.6,1.0,'Red-light district; minor crime.'],
+ ['Seletar',1.4170,103.8680,1.0,.6,.2,.1,'Business aviation airport. Very low risk.']]],
+['SYD','Sydney','AU',-33.868,151.209,'YSSY','Safe; large pro-Palestinian protests since 2023. The December 2025 Hanukkah attack at Bondi Beach raised the terrorism focus.','CBD or Circular Quay.',[
+ ['CBD · Circular Quay',-33.8620,151.2100,1.0,2.6,2.6,.7,'Protests at Town Hall and Hyde Park.'],
+ ['Kings Cross · Darlinghurst',-33.8750,151.2230,.7,4.2,1.0,1.3,'Nightlife; assaults at night.'],
+ ['Bondi',-33.8910,151.2740,.8,2.6,1.6,.6,'Beach suburb; site of the December 2025 attack.'],
+ ['Airport · Mascot',-33.9400,151.1750,1.0,1.4,.6,.2,'Low risk.']]]
+];
+
+/* =====================================================================
+   v5: winter operations (real METAR/TAF), NOTAMs, decision log, what-if,
+   crew reach via Aware, network cities with district assessments,
+   top bar and layer rail refinements
+   ===================================================================== */
+const H5=36e5;const h32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};const r1=v=>Math.round(v*10)/10;
+/* ---------- top bar: trend inside the score box, no dots ---------- */
+TRI.flat=['<path d="M6.5 2.5h11L12 8.5z" fill="currentColor" stroke="none"/><path d="M6.5 21.5h11L12 15.5z" fill="currentColor" stroke="none"/><rect x="4.5" y="11" width="15" height="2" rx="1" fill="currentColor" stroke="none"/>','Stable'];
+TRI.up=['<path d="M12 3l7 8.5h-4.5V21h-5v-9.5H5z" fill="currentColor" stroke="none"/>','Rising'];
+TRI.down=['<path d="M12 21l7-8.5h-4.5V3h-5v9.5H5z" fill="currentColor" stroke="none"/>','Easing'];
+const svg24=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;const nu=unread().length;const tr=trendWin();const ti=TRI[tr];
+ $('#kpis').innerHTML=`<div class="tb3 tb5"><div class="hz" title="Look-ahead window for the overall score, act and watch">${[24,48,72].map(h=>`<button data-hz="${h}" class="${HZ===h?'on':''}">${h}h</button>`).join('')}</div>
+ <button class="t3 sc" data-tb="risk" title="Driven by ${esc(T.s.title)}, peak ${plus(T.h).toLowerCase()}. ${ti[1]} over the ${fmtHz()}."><span class="scb" style="--c:${col(T.v)};--ca:${colA(T.v,.17)}"><b>${f1(T.v)}</b><span class="trd ${tr}" aria-label="${ti[1]}">${svg24(ti[0])}</span></span><span class="tx"><b>${bandWord(T.v)}</b><i>${esc(T.s.short)}</i></span></button>
+ <span class="tsep"></span>
+ <button class="t3 c a${na?'':' zero'}" data-tb="act" title="Items at act level, ${fmtHz()}"><b>${na}</b><span>Act</span></button>
+ <button class="t3 c w${nw?'':' zero'}" data-tb="watch" title="Items at watch level, ${fmtHz()}"><b>${nw}</b><span>Watch</span></button>
+ <button class="t3 c al${nu?'':' zero'}" data-tb="alerts" title="Unread alerts from the last 48 hours">${IC.bell}<b>${nu}</b><span>Alerts</span></button></div>`;drawPnav()};
+
+/* ---------- layer rail: ALL and the expand arrow stay fixed on top ---------- */
+{const i=LRAIL.findIndex(x=>x[0]==='city');const CITYIC=SV('<path d="M4 20V9l5-3v14M9 20V4l6 3v13M15 20v-9l5 2v7M3 20h18"/>');
+ LRAIL.splice(i,1,['ncity','Cities and districts',CITYIC,'Cities you fly to, with a risk assessment per district']);
+ const j=LRAIL.findIndex(x=>x[0]==='dis');
+ LRAIL.splice(j+1,0,['wx','Winter weather (METAR and TAF)',SV('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>'),'Snow, freezing precipitation, fog and de-icing at your network airports, from real METAR and TAF'],
+  ['ntm','NOTAM areas',SV('<path d="M5 4h10l4 4v12H5z"/><path d="M8 11h8M8 14.5h8M8 18h5"/>'),'Drone, military and restricted areas from NOTAMs']);
+ S.layers.city=false;S.layers.wx=true;S.layers.ntm=true;S.layers.ncity=false}
+LAYN.ncity='Cities and districts';LAYN.wx='Winter weather';LAYN.ntm='NOTAM areas';
+{const _ra5=resetAll;resetAll=function(){_ra5();S.layers.city=false;S.layers.wx=true;S.layers.ntm=true;renderMap();drawRail()}}
+drawRail=function(){const r=$('#lrail');if(!r)return;const allOn=LRAIL.every(([k])=>S.layers[k]);r.classList.toggle('ex',LREX);
+ r.innerHTML=`<div class="lrh"><button class="lr all${allOn?' on':''}" data-lr="__all" data-tip="${allOn?'Turn all layers off':'Turn all layers on'}"><span class="li"><b>ALL</b></span><span class="ln">${allOn?'All layers on':'Some layers off'}</span></button><button class="lr tog" data-lr="__ex" data-tip="${LREX?'Collapse':'Show layer names'}"><span class="li">${SV(LREX?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>')}</span></button></div><span class="lrs"></span><div class="lrb">`+
+ LRAIL.map(([k,n,ic,help])=>`<button class="lr${S.layers[k]?' on':''}" data-lr="${k}" data-tip="${esc(n)}"${help?` title="${esc(help)}"`:''}><span class="li">${ic}</span><span class="ln">${esc(n)}</span></button>${k==='cty'&&LREX&&S.layers.cty?`<select id="lrlens" aria-label="Country shading">${LENS.map(([v,t])=>`<option value="${v}"${S.lens===v?' selected':''}>${esc(t)}</option>`).join('')}</select>`:''}`).join('')+`</div>`};
+drawRail();
+
+/* =====================================================================
+   1. Winter operations: real METAR and TAF
+   ===================================================================== */
+const WX_REF=Date.parse('2026-12-16T20:40:00Z');const WX_ASOF='Wed 16 Dec 2026, 20:40 UTC';
+const WX_SHIFT=(Date.now()-WX_REF)>6*H5?Date.now()-WX_REF:0;/* older snapshots are replayed as "now" */
+const wxReplay=()=>WX_SHIFT>0;
+const wxClock=h=>T0+h*H5-WX_SHIFT;/* the real clock that the snapshot is read at */
+function wxVis(t){if(t==='CAVOK')return 10000;if(/^\d{4}$/.test(t))return t==='9999'?10000:+t;const m=t.match(/^(P|M)?(\d+)?(?:(\d)\/(\d))?SM$/);if(m){const v=(+(m[2]||0))+(m[3]?m[3]/m[4]:0);return Math.round((m[1]==='P'?Math.max(v,6):v)*1609)}return null}
+const WXRE=/^(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)?(MI|BC|PR|DR|BL|SH|TS|FZ)?((DZ|RA|SN|SG|PL|GR|GS|UP|BR|FG|FU|HZ|SQ|DU|SA)+)?$/;
+function wxTokens(tokens,c){let wx=null;for(const t of tokens){if(t==='CAVOK'){c.vis=10000;c.cig=99999;c.wx=[];continue}if(t==='NSW'){wx=[];continue}if(t==='NSC'||t==='SKC'||t==='NCD'||t==='CLR'){c.cig=99999;continue}
+  const v=wxVis(t);if(v!=null){c.vis=v;continue}
+  let m=t.match(/^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?KT$/);if(m){c.wind=+m[2];c.gust=m[3]?+m[3]:0;continue}
+  m=t.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3})/);if(m){const h=+m[2]*100;if(m[1]==='BKN'||m[1]==='OVC'||m[1]==='VV'){if(c._cl!==c){c.cig=99999;c._cl=c}c.cig=Math.min(c.cig,h)}continue}
+  if(t==='TS'||(t.length>=2&&WXRE.test(t)&&/[A-Z]{2}/.test(t)&&!/^(TEMPO|BECMG|PROB|FM|TX|TN|RMK|NOSIG|AMD|COR|NIL)/.test(t))){(wx=wx||[]).push(t);continue}}
+ if(wx)c.wx=wx;delete c._cl;return c}
+function tafTime(ddhh,ref){const d=+ddhh.slice(0,2),h=+ddhh.slice(2,4),mi=ddhh.length>4?+ddhh.slice(4,6):0;const r=new Date(ref);let y=r.getUTCFullYear(),mo=r.getUTCMonth();if(d<r.getUTCDate()-15){mo++;if(mo>11){mo=0;y++}}return Date.UTC(y,mo,d,0,0)+h*H5+mi*6e4}
+const WXP={};
+function wxParsed(ic){if(WXP[ic]!==undefined)return WXP[ic];const W=WX[ic];if(!W){WXP[ic]=null;return null}
+ const met=wxTokens(W.m.split(' ').slice(3),{vis:10000,cig:99999,wx:[],wind:0,gust:0});met.tp=W.tp;
+ let taf=null;if(W.t){const tk=W.t.split(' ');const ref=Date.parse(W.tt+':00Z');const vm=tk[2]&&tk[2].match(/^(\d{4})\/(\d{4})$/);
+  if(vm){const segs=[];let cur={k:'BASE',f:tafTime(vm[1],ref),to:tafTime(vm[2],ref),tok:[]};const end=cur.to;
+   for(let i=3;i<tk.length;i++){const t=tk[i];if(t==='RMK')break;let m;
+    if(t==='BECMG'||t==='TEMPO'||/^PROB\d\d$/.test(t)||/^FM\d{6}$/.test(t)){segs.push(cur);let k=t,p=1;if(/^PROB/.test(t)){p=+t.slice(4)/100;if(tk[i+1]==='TEMPO'){i++}k='PROB'}
+     if(/^FM/.test(t)){cur={k:'FM',f:tafTime(t.slice(2),ref),to:end,tok:[],p:1};continue}
+     const w=tk[i+1]&&tk[i+1].match(/^(\d{4})\/(\d{4})$/);if(w)i++;cur={k,f:w?tafTime(w[1],ref):0,to:w?tafTime(w[2],ref):end,tok:[],p:k==='TEMPO'?.9:k==='PROB'?p:1};continue}
+    if(/^T[XN]M?\d/.test(t))continue;cur.tok.push(t)}
+   segs.push(cur);taf={from:segs[0].f,to:end,segs}}}
+ WXP[ic]={met,taf,raw:W};return WXP[ic]}
+const cpy=c=>({vis:c.vis,cig:c.cig,wx:[...(c.wx||[])],wind:c.wind,gust:c.gust});
+function wxCond(ic,ms){const P=wxParsed(ic);if(!P)return null;const out={prev:null,poss:[]};
+ const useMet=Math.abs(ms-Date.parse(P.raw.mt+':00Z'))<1.5*H5;
+ if(P.taf&&ms>=P.taf.from&&ms<P.taf.to){let c=null;for(const s of P.taf.segs){if(s.k==='BASE'||s.k==='FM'){if(s.f<=ms){c=wxTokens(s.tok,{vis:10000,cig:99999,wx:[],wind:0,gust:0})}}else if(s.k==='BECMG'&&s.f<=ms&&c){c=wxTokens(s.tok,cpy(c))}}
+  if(useMet)c=cpy(P.met);out.prev=c;
+  for(const s of P.taf.segs){if((s.k==='TEMPO'||s.k==='PROB')&&s.f<=ms&&ms<s.to&&c){out.poss.push({c:wxTokens(s.tok,cpy(c)),p:s.p,k:s.k})}}}
+ else if(useMet)out.prev=cpy(P.met);else return null;
+ return out}
+function wxHaz(c,tp){const W=(c.wx||[]).join(' ');const r=[];const add=(v,n)=>r.push({v,n});
+ if(/FZRA/.test(W))add(8,'Freezing rain');if(/FZDZ/.test(W))add(7,'Freezing drizzle');if(/\+\w*SN/.test(W))add(7,'Heavy snow');else if(/(^|\s)(SH)?SN|[A-Z]SN/.test(W)&&!/-\w*SN/.test(W))add(6,'Snow');else if(/SN/.test(W))add(4.5,'Light snow');
+ if(/PL|SG|GR/.test(W))add(6,'Ice pellets or hail');if(/FZFG/.test(W))add(6,'Freezing fog');if(/TS/.test(W))add(5.5,'Thunderstorm');
+ if(c.vis<550||c.cig<200)add(5.5,'Low visibility procedures');else if(c.vis<1500||c.cig<500)add(4,'Low visibility');
+ if(c.gust>=40)add(6,`Gusts ${c.gust} kt`);else if(c.gust>=30)add(4.5,`Gusts ${c.gust} kt`);
+ const moist=/DZ|RA|SN|FG|BR|SG|PL/.test(W)||c.cig<1000;const de=/FZ|SN|PL|SG/.test(W)||(tp!=null&&tp<=3&&moist)?'Likely':(tp!=null&&tp<=5&&moist)?'Possible':'Unlikely';
+ if(de==='Likely'&&!r.some(x=>x.v>=6))add(3.5,'De-icing likely');
+ r.sort((a,b)=>b.v-a.v);return{v:r[0]?r[0].v:0,list:r,de}}
+const WXM=new Map();
+function wxAt(ic,h){const key=ic+'@'+Math.round(h);if(WXM.has(key))return WXM.get(key);const P=wxParsed(ic);let res=null;
+ if(P){const ms=wxClock(h);const C=wxCond(ic,ms);if(C&&C.prev){const tp=P.met.tp;const a=wxHaz(C.prev,tp);let b={v:0,list:[]},pk=null;for(const x of C.poss){const z=wxHaz(x.c,tp);const v=z.v*x.p;if(v>b.v){b={...z,v};pk=x}}
+  const v=Math.max(a.v,b.v);res={v,a,b,pk,de:a.de==='Likely'||b.de==='Likely'?'Likely':a.de==='Possible'||b.de==='Possible'?'Possible':'Unlikely',c:C.prev,why:(a.v>=b.v?a.list[0]&&a.list[0].n:b.list[0]&&(b.list[0].n+(pk.k==='TEMPO'?', at times':', '+Math.round(pk.p*100)+'% chance')))||'No significant weather'}}}
+ if(WXM.size>6000)WXM.clear();WXM.set(key,res);return res}
+function wxWin(ic,t0,t1){let best=null;for(let h=Math.max(0,Math.floor(t0));h<=t1;h++){const w=wxAt(ic,h);if(!w)continue;if(!best||w.v>best.w.v)best={w,h}}return best}
+const fcatC={VFR:'#30d1a0',MVFR:'#5ab8ff',IFR:'#ff9f0a',LIFR:'#ff453a'};
+function wxCard(ic){const P=wxParsed(ic);if(!P)return`<div class="card wxc"><div class="eyebrow">Weather</div><p class="small m2">No METAR or TAF in the snapshot for ${ic}.</p></div>`;
+ const t=S.t;const now=wxAt(ic,t);const nx=wxWin(ic,t,t+24);const W=P.raw;const fc=W.c||'';
+ const hours=[];for(let h=Math.floor(t);h<=Math.floor(t)+24;h+=2){const w=wxAt(ic,h);hours.push({h,w})}
+ return`<div class="card wxc"><div class="wxh"><div class="eyebrow">Winter operations · weather</div>${fc?`<span class="pill" style="color:${fcatC[fc]||'inherit'}">${fc}</span>`:''}</div>
+ <div class="wxk"><div><span>Now</span><b style="color:${now&&now.v>=4?col(now.v):'var(--ink)'}">${now?esc(now.why):'No forecast'}</b></div><div><span>Next 24 h</span><b style="color:${nx&&nx.w.v>=4?col(nx.w.v):'var(--ink)'}">${nx?esc(nx.w.why)+(nx.h>t+.5?' · '+plus(nx.h).toLowerCase():''):'No forecast'}</b></div><div><span>De-icing</span><b>${nx?nx.w.de:'–'}</b></div><div><span>Temperature</span><b>${P.met.tp!=null?P.met.tp+' °C':'–'}</b></div></div>
+ <div class="wxs">${hours.map(({h,w})=>`<i title="${esc(utc(h))}: ${w?esc(w.why):'no forecast'}" style="background:${w&&w.v>=3.5?col(w.v):w?'rgba(255,255,255,.14)':'rgba(255,255,255,.05)'}"></i>`).join('')}</div><div class="wxsl"><span>${hhmm(Math.floor(t))}</span><span>+12h</span><span>+24h</span></div>
+ <details class="raw"><summary>METAR and TAF</summary><code>${esc(W.m)}</code>${W.t?`<code>TAF ${esc(W.t)}</code>`:''}</details>
+ <p class="cap">Real METAR and TAF from aviationweather.gov, snapshot of ${WX_ASOF}${wxReplay()?', replayed as the current weather for this demo':''}. Scores consider TEMPO and PROB groups. De-icing is likely with freezing or frozen precipitation, or at 3 °C or below with visible moisture.</p></div>`}
+
+/* =====================================================================
+   2. NOTAMs: real, from the FAA NOTAM Search (international NOTAMs)
+   ===================================================================== */
+const NOTAM_ASOF='Wed 16 Dec 2026, 21:00 UTC';
+const ntT=s=>s==='PERM'?Infinity:s?Date.UTC(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6),+s.slice(6,8)):0;
+const NOTAMS=NOTAM_RAW.map(([loc,id,q,b,c,p,e],i)=>{const s=(q||'').slice(1,3);const E=e.toUpperCase();let k='Info',v=1.5;
+ if(/UAS|UAV|UNMANNED|DRONE|RPAS/.test(E)){k='Drones';v=3.5}else if(s[0]==='G'||/GNSS|GPS/.test(E)){k='GNSS';v=5}else if(s[0]==='R'){k='Restricted area';v=3}else if(s[0]==='W'){k='Warning';v=2}
+ if(k==='Info'){if((s==='MR'||s==='FA')&&/CLSD/.test(E)){k=s==='MR'?'Runway closed':'Aerodrome closed';v=s==='FA'?6.5:5}else if(s==='MR'){k='Runway';v=2.5}else if(s[0]==='I'){k='ILS';v=/U\/S|NOT AVBL/.test(E)?4.5:2.5}else if(s[0]==='N'){k='Navaid';v=2.5}else if(/DE-?ICING|ICE SHEDDING/.test(E)){k='De-icing';v=2.5}else if(s==='MX'){k='Taxiway';v=1.5}else if(s[0]==='O'){k='Obstacle';v=1.5}else if(s[0]==='P'){k='Procedures';v=2.5}else if(s==='FA'){k='Aerodrome';v=2}}
+ if(k==='Drones'&&s[0]==='R')k='Drone restriction';
+ return{i,loc,id,q,f:ntT(b),to:ntT(c),p,e,k,v,fir:!!p}});
+const ntNow=()=>T0+S.t*H5;
+const ntOn=(n,ms)=>ms>=n.f&&ms<n.to;
+const ntWhen=n=>{const f=n.f?UTCD(n.f):'',t=n.to===Infinity?'permanent':UTCD(n.to);return`${f} to ${t}`};
+function ntFor(ic){const A=AP[ic];const now=ntNow();const end=now+72*H5;const mine=NOTAMS.filter(n=>n.loc===ic&&n.to>now&&n.f<end);
+ const area=A?NOTAMS.filter(n=>n.fir&&n.to>now&&n.f<end&&hav(A[2],A[3],n.p[0],n.p[1])<=n.p[2]*1.852+15):[];return{mine,area}}
+function ntRow(n){const on=ntOn(n,ntNow());return`<div class="ntm${on?' on':''}"><div class="nh"><span class="nk" style="color:${n.v>=4.5?col(n.v):n.v>=3?'#ffc266':'var(--ink3)'}">${esc(n.k)}</span><b>${esc(n.loc)} ${esc(n.id)}</b><span class="nw">${on?'In force':'From '+UTCD(n.f)}</span></div><p>${esc(n.e)}</p><span class="nt">${esc(ntWhen(n))}${n.p?` · up to FL${String(n.p[4]).padStart(3,'0')} · radius ${n.p[2]} NM`:''}</span></div>`}
+function ntCard(ic){const{mine,area}=ntFor(ic);const n=mine.length+area.length;
+ return`<div class="card ntc"><div class="wxh"><div class="eyebrow">NOTAMs · next 72 hours</div><span class="pill">${n}</span></div>
+ ${mine.length?mine.sort((a,b)=>b.v-a.v).map(ntRow).join(''):'<p class="small m2" style="margin:8px 0 0">No significant aerodrome NOTAMs in the snapshot.</p>'}
+ ${area.length?`<div class="sec" style="margin:12px 0 4px">Airspace around ${ic}<em>${area.length}</em></div>${area.sort((a,b)=>b.v-a.v).map(ntRow).join('')}`:''}
+ <p class="cap">Operationally relevant NOTAMs selected from the FAA NOTAM Search, checked ${NOTAM_ASOF}. Routine procedure amendments and opening hours are left out. Not for flight planning: always use the official briefing.</p></div>`}
+function ntMarks(){if(!S.layers.ntm)return'';const ms=ntNow();let h='';
+ for(const n of NOTAMS){if(!n.p||n.p[2]>60||!ntOn(n,ms)&&!(n.f>ms&&n.f<ms+24*H5))continue;const p=toS(proj(n.p[0],n.p[1]));const q=toS(proj(n.p[0]+n.p[2]*1.852/111,n.p[1]));const r=Math.max(4,Math.abs(p[1]-q[1]));
+  if(p[0]<-r||p[1]<-r||p[0]>MWd+r||p[1]>MHd+r)continue;const c=n.k.startsWith('Drone')?'#ff7ad9':n.k==='GNSS'?'#ff9f0a':'#c792ea';
+  h+=`<g class="ntmk mk" data-k="ntm" data-id="${n.i}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" fill-opacity="${ntOn(n,ms)?.12:.05}" stroke="${c}" stroke-width="1.2" stroke-dasharray="${ntOn(n,ms)?'':'4 3'}"/></g>`}return h}
+
+/* airport risk gets weather and NOTAM drivers */
+{const _ar=aptRisk;aptRisk=function(ic){const R=_ar(ic);if(R._v5)return R;const t=S.t;
+ const w=wxWin(ic,t,t+24);R.d.splice(4,0,{k:'wx',n:'Winter weather',v:w?r1(w.w.v):0,why:w?`${w.w.why}${w.h>t+.5?', '+plus(w.h).toLowerCase():', now'} · de-icing ${w.w.de.toLowerCase()}`:'No METAR or TAF',nav:null});
+ const{mine,area}=ntFor(ic);const all=[...mine,...area.map(n=>({...n,v:n.v*.8}))];const top=all.sort((a,b)=>b.v-a.v)[0];
+ R.d.splice(5,0,{k:'ntm',n:'NOTAMs',v:top?r1(top.v):0,why:top?`${top.k}: ${top.e.slice(0,70).toLowerCase()}${top.e.length>70?'…':''}`:'None significant',nav:null});
+ R.v=Math.max(...R.d.map(x=>x.v));R.top=[...R.d].sort((a,b)=>b.v-a.v).filter(x=>x.v>0);R._v5=1;return R}}
+/* act and watch: winter weather at network airports */
+{const _ai5=attItems;attItems=function(){const it=_ai5();const t=S.t;const hz=Math.min(HZ,24);
+ for(const{ic}of netAps()){const w=wxWin(ic,t,t+hz);if(!w||w.w.v<5.5)continue;it.push({k:'wx',st:w.w.v>=7?'act':'watch',v:w.w.v,ic,w})}return it}}
+BKN.wx='Winter weather';
+{const _br5=bRow;bRow=function(x){if(x.k!=='wx')return _br5(x);const A=AP[x.ic];return`<button class="row" data-nav="site:${x.ic}"><span class="sv" style="background:${col(x.w.w.v)}"></span><div class="m"><b>${x.ic} ${esc(x.w.w.why)}</b><span>${esc(A[1])} · ${x.w.h>S.t+.5?plus(x.w.h):'Now'} · de-icing ${x.w.w.de.toLowerCase()}</span></div>${IC.chev}</button>`}}
+bSev=function(st,title,items,none){const tabOf={sit:'sit',fl:'fl',loc:'loc',chk:'duty',dis:'dis',wx:'apt'};
+ let h=`<div class="bsev ${st}" id="br_${st}"><span class="dot"></span><b>${title}</b><em>${items.length}</em></div>`;if(!items.length)return h+`<div class="bnone">${none}</div>`;
+ for(const k of['sit','fl','wx','dis','loc','chk']){const g=items.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||(a.L&&b.L?a.L.dep-b.L.dep:0));if(!g.length)continue;
+  h+=`<div class="bgh"><b>${BKN[k]}</b><em>${g.length}</em><button data-sb="${tabOf[k]}">All ${IC.chev}</button></div><div class="list">${g.map(bRow).join('')}</div>`}return h};
+/* weather markers on the map */
+function wxMarks(){if(!S.layers.wx)return'';const t=S.t;let h='';
+ for(const{ic}of netAps()){const w=wxAt(ic,t);if(!w||w.v<3.5)continue;const A=AP[ic];const p=toS(proj(A[2],A[3]));if(p[0]<-20||p[1]<-20||p[0]>MWd+20||p[1]>MHd+20)continue;const c=col(w.v);
+  h+=`<g class="wxm mk" data-k="site" data-id="${ic}" transform="translate(${(p[0]-11).toFixed(1)} ${(p[1]+10).toFixed(1)})"><title>${ic}: ${esc(w.why)}</title><circle r="7.5" fill="#0b1220" stroke="${c}" stroke-width="1.4"/><g transform="translate(-5 -5) scale(.42)" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></g>`}return h}
+
+/* =====================================================================
+   3. Decision log: a tamper-evident audit trail
+   ===================================================================== */
+if(!OPS.log)OPS.log=[];if(!OPS.user)OPS.user=NORRA?'Security duty officer':'Duty manager';
+function logHash(e,prev){const x=prev+'|'+e.t+'|'+e.user+'|'+e.kind+'|'+e.what+'|'+(e.ref||'')+'|'+(e.why||'');return(h32(x).toString(16).padStart(8,'0')+h32(x+'#').toString(16).padStart(8,'0'))}
+function logAct(kind,what,ref,why){const prev=OPS.log.length?OPS.log[OPS.log.length-1].h:'genesis';const e={id:uid('L'),t:Date.now(),user:OPS.user,kind,what,ref:ref||'',why:why||'',p:prev};e.h=logHash(e,prev);OPS.log.push(e);if(OPS.log.length>500)OPS.log.shift();saveOps()}
+function logVerify(){for(let i=0;i<OPS.log.length;i++){const e=OPS.log[i];if(logHash(e,e.p)!==e.h||(i>0&&e.p!==OPS.log[i-1].h))return{ok:false,i}}return{ok:true}}
+let LOGP=null;/* the action that the next toast confirms */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-apply]');if(!b)return;const x=b.dataset.x||'';const ap=b.dataset.apply;
+ if(ap){const n=(b.closest('.act')||{}).querySelector?b.closest('.act').querySelector('b'):null;LOGP={at:Date.now(),kind:'Plan',ref:ap,what:'Added to the operations plan: '+(n?n.textContent:ap)};return}
+ const[a,r]=x.split(':');const K={savera:'Risk assessment',delra:'Risk assessment',hosave:'Shift handover',saveadv:'Advisory',deladv:'Advisory',savemon:'Monitoring',delmon:'Monitoring',savefl:'Schedule',saveac:'Fleet',savecrew:'Crew',delfl:'Schedule',delac:'Fleet',delcrew:'Crew',impgo:'Data import',import:'Data import',saveprof:'Settings',resetdata:'Settings',mk:'Monitoring'}[a];
+ if(K)LOGP={at:Date.now(),kind:K,ref:r||''};if(a==='opr'&&r&&r!==OPR)logAct('Settings',`Switched operator to ${r==='norra'?'Norra':'Corvane'}`,'')},true);
+{const _to=toast;toast=function(m){_to(m);if(LOGP&&Date.now()-LOGP.at<4000&&!/blocked|first|nothing|already/i.test(m)){logAct(LOGP.kind,LOGP.what||m,LOGP.ref)}LOGP=null}}
+{const _mr=markRead;markRead=function(id){const was=OPS.read[id];_mr(id);if(!was){const a=alertFeed().find(x=>x.id===id);if(a&&a.sev==='act')logAct('Alert',`Opened act alert: ${a.title}`,a.nav)}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-x="alrall"]')){const n=unread().length;if(n)logAct('Alert',`Marked ${n} alerts as read`,'')}},true);
+function logCsv(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const rows=[['Time (UTC)','User','Category','Action','Reference','Rationale','Hash']];
+ for(const e of OPS.log)rows.push([new Date(e.t).toISOString().slice(0,19).replace('T',' '),e.user,e.kind,e.what,e.ref,e.why,e.h]);return rows.map(r=>r.map(q).join(',')).join('\r\n')}
+function logDownload(){const b=new Blob(['\ufeff'+logCsv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`birdseye-decision-log-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);logAct('Export','Exported the decision log as CSV','')}
+function logPdf(){const v=logVerify();const html=`<div class="rh"><div><div class="rk">${esc(CLIENT.name||CLIENT.short)} · Birdseye</div><h1>Decision log</h1><p class="rs">${OPS.log.length} entries · exported ${UTCD(Date.now())} UTC by ${esc(OPS.user)} · hash chain ${v.ok?'verified':'BROKEN at entry '+(v.i+1)}</p></div></div>
+ <p class="rp">Record of decisions and actions taken in Birdseye, with time, user and rationale. Kept as evidence for information-security risk management under EASA Part-IS (Regulation (EU) 2023/203) and for incident handling under NIS2.</p>
+ <table class="rt"><thead><tr><th>Time (UTC)</th><th>User</th><th>Category</th><th>Action and rationale</th><th>Hash</th></tr></thead><tbody>${OPS.log.slice().reverse().map(e=>`<tr><td>${UTCD(e.t)}</td><td>${esc(e.user)}</td><td>${esc(e.kind)}</td><td><b>${esc(e.what)}</b>${e.why?`<br><span class="mut">Rationale: ${esc(e.why)}</span>`:''}</td><td style="font-family:ui-monospace,monospace;font-size:9px">${e.h}</td></tr>`).join('')}</tbody></table>`;
+ printDoc('Birdseye decision log',html);logAct('Export','Exported the decision log as PDF','')}
+let LOGNOTE=null;
+function vLog(){const v=logVerify();const L=OPS.log.slice().reverse();const byDay={};for(const e of L){const d=UTCD(e.t).split(' ').slice(0,3).join(' ');(byDay[d]=byDay[d]||[]).push(e)}
+ return`<div class="pills"><span class="pill cy">Audit trail</span><span class="pill ${v.ok?'p-ok':'p-watch'}">${v.ok?'Hash chain verified':'Chain broken'}</span></div><h2 class="t">Decision log</h2><p class="sub">${OPS.log.length} entries. Every decision and action in Birdseye is recorded with time, user and rationale.</p>
+ <div class="card"><div class="awrow"><span>Signed in as</span><b><input id="lg_user" class="lgu" value="${esc(OPS.user)}" aria-label="User name"></b></div><p class="small m2" style="margin:8px 0 0">Kept as evidence for EASA Part-IS (Regulation (EU) 2023/203, applicable since 22 February 2026) and NIS2 incident handling. Each entry is chained to the previous one by a hash, so later edits are detectable.</p>
+ <div class="btns"><button class="btn gh" data-x="logcsv">Export CSV</button><button class="btn gh" data-x="logpdf">PDF</button><button class="btn gh" data-x="lognew">Add a decision</button></div></div>
+ ${LOGNOTE==='new'?`<div class="card lgf"><div class="lbl">Decision</div><input id="lg_what" placeholder="For example: keep the evening EKCH rotation, add 20 min holding fuel"><div class="lbl">Rationale</div><textarea id="lg_why" rows="3" placeholder="Why, and on what information"></textarea><div class="btns"><button class="btn" data-x="logsave">Save to log</button><button class="btn gh" data-x="logcancel">Cancel</button></div></div>`:''}
+ ${Object.entries(byDay).map(([d,es])=>`<div class="sec">${d}<em>${es.length}</em></div><div class="list lgl">${es.map(e=>`<div class="lge"><span class="lt">${UTCD(e.t).split(' ').pop()}</span><div class="m"><b>${esc(e.what)}</b><span>${esc(e.kind)} · ${esc(e.user)}${e.ref&&/^(site|ac|crew|sit|dis|ra|adv|msg|whatif):/.test(e.ref)?` · <button class="lnk" data-nav="${esc(e.ref)}">open</button>`:''}</span>${e.why?`<span class="why">${esc(e.why)}</span>`:LOGNOTE===e.id?`<span class="lgn"><input id="lg_n" placeholder="Rationale for this decision"><button class="btn sm" data-x="lognote:${e.id}">Save</button></span>`:`<button class="lgr" data-x="logwhy:${e.id}">Add rationale</button>`}</div><span class="lh" title="Hash">${e.h.slice(0,6)}</span></div>`).join('')}</div>`).join('')||'<div class="bnone">Nothing logged yet. Decisions appear here as you work.</div>'}`}
+/* rationale edits are themselves logged, so the chain stays intact */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const[a,r]=b.dataset.x.split(':');
+ const done=()=>{e.stopPropagation();e.preventDefault();renderPanel(false)};
+ if(a==='logcsv'){logDownload();return done()}if(a==='logpdf'){logPdf();return done()}
+ if(a==='lognew'){LOGNOTE='new';return done()}if(a==='logcancel'){LOGNOTE=null;return done()}
+ if(a==='logsave'){const w=($('#lg_what')||{}).value||'';if(w.trim().length<3){toast('Describe the decision first');return done()}logAct('Decision',w.trim(),'',(($('#lg_why')||{}).value||'').trim());LOGNOTE=null;toast('Decision logged');return done()}
+ if(a==='logwhy'){LOGNOTE=r;done();setTimeout(()=>{const i=$('#lg_n');if(i)i.focus()},30);return}
+ if(a==='lognote'){const v=(($('#lg_n')||{}).value||'').trim();const o=OPS.log.find(x=>x.id===r);if(v&&o){logAct('Rationale',`Rationale added to: ${o.what}`,o.ref,v)}LOGNOTE=null;return done()}
+ if(a==='openlog'){closeModal();if(cur().v==='log')S.stack.pop();nav({v:'log'});return done()}
+ if(a==='openwhatif'){closeModal();if(cur().v==='whatif')S.stack.pop();nav({v:'whatif',ap:r||WIF.ap});return done()}},true);
+document.addEventListener('change',e=>{if(e.target.id==='lg_user'){OPS.user=e.target.value.trim()||OPS.user;saveOps();toast('Signed in as '+OPS.user)}});
+
+/* =====================================================================
+   4. What-if: an airport closes for X hours
+   ===================================================================== */
+const SEATS=t=>/ATR 72-500/.test(t)?68:/ATR 72-600/.test(t)?72:/E190/.test(t)?100:/E195/.test(t)?132:12;
+const SCHED=()=>NORRA;/* scheduled airline vs business aviation */
+const WIFA={lf:()=>SCHED()?.78:.35,care2:15,care5:35,cancel:60,hotel:120,crewHotel:140,acH:t=>/ATR/.test(t)?1600:/E19/.test(t)?2600:3800};
+let WIF={ap:null,st:1,dur:4,cause:'ext'};
+function wifRun(ap,st,dur,cause){const s=S.t+st,e=s+dur;const out=[];const legs=[];
+ for(const a of AC){let d=0;let skip=0;const ls=a.legs;for(let i=0;i<ls.length;i++){const L=ls[i];if(L.arr<S.t-.1)continue;if(skip){skip--;legs.push({a,L,st:'cancel',why:'Return leg of a cancelled rotation',d:0});continue}
+   let dep=L.dep+d,arr=L.arr+d;let own=0;
+   if(L.f===ap&&dep>=s&&dep<e)own=e-dep;else if(L.t===ap&&arr>=s&&arr<e)own=e-arr;
+   if(own>0){if(own>3){legs.push({a,L,st:'cancel',why:L.f===ap?`Departs during the closure`:`Would arrive during the closure`,d:0});const nx=ls[i+1];if(nx&&nx.f===L.t&&nx.t===L.f){skip=1}d=0;continue}
+    d=Math.max(d,own);legs.push({a,L,st:'delay',why:L.f===ap?'Holds until reopening':'Departure held to arrive after reopening',d});d=Math.max(0,d);continue}
+   if(d>.01){legs.push({a,L,st:'knock',why:'Knock-on delay from an earlier leg',d});d=Math.max(0,d-.35)}}}
+ const acs=[...new Set(legs.map(x=>x.a.tail))];const crew=[...new Set(legs.flatMap(x=>x.a.crew))];
+ const pax=x=>Math.round(SEATS(x.a.type)*WIFA.lf());let P=0,care=0,canc=0,comp=0,acCost=0,hotels=0;
+ for(const x of legs){const n=pax(x);P+=n;const km=hav(AP[x.L.f][2],AP[x.L.f][3],AP[x.L.t][2],AP[x.L.t][3]);
+  if(x.st==='cancel'){canc+=n*WIFA.cancel;if(SCHED()&&((dAt(x.L.dep).getUTCHours()+2)%24>=19))hotels+=n*WIFA.hotel;if(SCHED()&&cause==='own')comp+=n*(km<=1500?250:400)}
+  else{if(x.d>=2)care+=n*(x.d>=5?WIFA.care5:WIFA.care2);if(SCHED()&&cause==='own'&&x.d>=3)comp+=n*(km<=1500?250:400);acCost+=x.d*WIFA.acH(x.a.type)}}
+ const strand=SCHED()?legs.filter(x=>x.st==='cancel'&&x.L.t!==x.a.base).length:0;const crewH=strand*3*WIFA.crewHotel;
+ const tot=care+canc+comp+acCost+hotels+crewH;
+ return{ap,s,e,dur,cause,legs:legs.sort((a,b)=>a.L.dep-b.L.dep),acs,crew,P,cost:{care,canc,comp,acCost,hotels,crewH,tot}}}
+const eur=v=>'€'+(v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':Math.round(v));
+function vWhatIf(tv){const aps=netAps().sort((a,b)=>b.n-a.n);if(tv.ap&&!tv._used){WIF.ap=tv.ap;tv._used=1}if(!WIF.ap||!AP[WIF.ap])WIF.ap=aps[0].ic;
+ const R=wifRun(WIF.ap,WIF.st,WIF.dur,WIF.cause);const A=AP[WIF.ap];const C=R.cost;
+ const nC=R.legs.filter(x=>x.st==='cancel').length,nD=R.legs.length-nC;
+ const lrow=x=>`<button class="row" data-nav="ac:${x.a.tail}"><span class="sv" style="background:${x.st==='cancel'?STC.act:x.st==='delay'?STC.watch:'#8fa3bf'}"></span><div class="m"><b>${x.a.tail} ${x.L.f} → ${x.L.t} <span class="tl">${dayStr(x.L.dep)} ${hhmm(x.L.dep)}</span></b><span>${x.st==='cancel'?'Cancelled':'Delayed '+Math.round(x.d*60)+' min'} · ${esc(x.why)}</span></div>${IC.chev}</button>`;
+ return`<div class="pills"><span class="pill cy">What-if</span><span class="pill">Scenario, not a forecast</span></div><h2 class="t">What if ${WIF.ap} closes?</h2><p class="sub">${esc(A?A[0]:'')} · ${utc(R.s)} to ${hhmm(R.e)} UTC</p>
+ <div class="card wif"><div class="wfg"><label>Airport<select id="wf_ap">${aps.map(a=>`<option value="${a.ic}"${a.ic===WIF.ap?' selected':''}>${a.ic} ${esc(AP[a.ic][1])}</option>`).join('')}</select></label>
+ <label>Starts<select id="wf_st">${[0,1,2,3,4,6,8,12,18,24,36,48].map(h=>`<option value="${h}"${h===WIF.st?' selected':''}>${h?'In '+h+' h':'Now'}</option>`).join('')}</select></label>
+ <label>Duration<select id="wf_du">${[1,2,3,4,6,8,12,24].map(h=>`<option value="${h}"${h===WIF.dur?' selected':''}>${h} h</option>`).join('')}</select></label>
+ <label>Cause<select id="wf_ca"><option value="ext"${WIF.cause==='ext'?' selected':''}>Weather, ATC, drones, security</option><option value="own"${WIF.cause==='own'?' selected':''}>Own staff strike or technical</option></select></label></div></div>
+ <div class="tiles"><div class="tile"><div class="l">Legs</div><div class="v" style="color:${nC?STC.act:'var(--ink)'}">${R.legs.length}</div><div class="d">${nC} cancelled · ${nD} delayed</div></div><div class="tile"><div class="l">Aircraft</div><div class="v">${R.acs.length}</div><div class="d">of ${AC.length}</div></div><div class="tile"><div class="l">Crew</div><div class="v">${R.crew.length}</div><div class="d">to notify</div></div><div class="tile"><div class="l">${SCHED()?'Passengers':'Passengers, est.'}</div><div class="v">${R.P.toLocaleString('en-GB')}</div><div class="d">at ${Math.round(WIFA.lf()*100)}% load</div></div></div>
+ <div class="card"><div class="wxh"><div class="eyebrow">Indicative cost</div><b class="wft">${eur(C.tot*.75)} to ${eur(C.tot*1.25)}</b></div>
+ <div class="awrow"><span>Cancellation handling and rebooking</span><b>${eur(C.canc)}</b></div><div class="awrow"><span>Meals and care for delays</span><b>${eur(C.care)}</b></div>${SCHED()?`<div class="awrow"><span>Hotels for cancelled evening flights</span><b>${eur(C.hotels)}</b></div><div class="awrow"><span>EU261 compensation</span><b>${WIF.cause==='own'?eur(C.comp):'Not due'}</b></div><div class="awrow"><span>Crew hotels away from base</span><b>${eur(C.crewH)}</b></div>`:''}<div class="awrow"><span>Aircraft delay cost</span><b>${eur(C.acCost)}</b></div>
+ <p class="cap">Demo assumptions: closures over 3 hours cancel the leg and its return; shorter ones delay it to reopening, with 20 minutes absorbed per turnaround. ${SCHED()?`Care €${WIFA.care2} per passenger over 2 h and €${WIFA.care5} over 5 h, rebooking €${WIFA.cancel}, hotel €${WIFA.hotel}. EU261 compensation of €250 or €400 is not due for extraordinary circumstances such as weather, ATC or security closures.`:'Business aviation: EU261 does not apply; cost is mainly aircraft and crew time.'} Hourly aircraft cost €${WIFA.acH(AC[0].type).toLocaleString('en-GB')} for ${AC[0].type}. Revenue loss is not included.</p></div>
+ <div class="btns"><button class="btn" data-x="wifmsg">${IC.bell}Notify ${R.crew.length} crew via Aware</button><button class="btn gh" data-x="wiflog">Log this assessment</button></div>
+ <div class="sec">Affected legs<em>${R.legs.length}</em></div>${R.legs.length?`<div class="list">${R.legs.slice(0,60).map(lrow).join('')}</div>`:'<div class="bnone">No flights touch this airport in that window.</div>'}`}
+document.addEventListener('change',e=>{const id=e.target.id;if(!['wf_ap','wf_st','wf_du','wf_ca'].includes(id))return;const v=e.target.value;if(id==='wf_ap')WIF.ap=v;if(id==='wf_st')WIF.st=+v;if(id==='wf_du')WIF.dur=+v;if(id==='wf_ca')WIF.cause=v;const tv=cur();if(tv.v==='whatif')tv.ap=WIF.ap;renderPanel(false);onSelChange()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x="wiflog"],[data-x="wifmsg"]');if(!b)return;e.stopPropagation();const R=wifRun(WIF.ap,WIF.st,WIF.dur,WIF.cause);
+ const what=`What-if: ${WIF.ap} closed ${WIF.dur} h from ${utc(R.s)}: ${R.legs.length} legs, ${R.crew.length} crew, ${R.P} passengers, ${eur(R.cost.tot*.75)} to ${eur(R.cost.tot*1.25)}`;
+ if(b.dataset.x==='wiflog'){logAct('What-if',what,'site:'+WIF.ap);toast('Assessment saved to the decision log');renderPanel(false);return}
+ GRP.wif={title:`${WIF.ap} closure ${hhmm(R.s)} to ${hhmm(R.e)} UTC`,body:`${AP[WIF.ap][0]} may close from ${utc(R.s)} for ${WIF.dur} hours. Your rotation may be delayed or cancelled. Stand by for crew control and acknowledge this message.`,crew:R.crew,ref:'site:'+WIF.ap};openAlert('grp:wif')},true);
+
+/* =====================================================================
+   5. Crew reach via Aware: delivery, read and acknowledgement
+   ===================================================================== */
+if(!OPS.msgs)OPS.msgs=[];const GRP={};let LAST_AL=null;
+{const _ac=alertCtx;alertCtx=function(ref){const[k,id]=ref.split(':');if(k==='grp'){const g=GRP[id];return{sit:null,crew:g.crew,title:g.title,body:g.body,score:0}}return _ac(ref)}}
+{const _oa=openAlert;openAlert=function(ref){LAST_AL=ref;_oa(ref)}}
+document.addEventListener('click',e=>{if(!e.target.closest('#sendBtn')||!LAST_AL)return;const c=alertCtx(LAST_AL);const[k,id]=LAST_AL.split(':');
+ const ref=k==='grp'?(GRP[id].ref||''):k==='sit'?'sit:'+id:k==='ac'?'ac:'+id:'crew:'+id;const t0=Date.now();
+ const m={id:uid('M'),t:t0,by:OPS.user,title:c.title,body:c.body,ref,r:c.crew.map(cid=>{const h=h32(cid+t0);const cr=CREWBY[cid];const slow=cr&&(cr.chkH>12)?3:1;return{id:cid,dl:t0+(3+h%12)*1e3,rd:t0+(18+h%90)*1e3*slow,ak:(h%9===0||cr&&cr.chkH>12)?0:t0+(40+(h>>4)%200)*1e3*slow}})};
+ OPS.msgs.unshift(m);if(OPS.msgs.length>40)OPS.msgs.pop();saveOps();logAct('Crew message',`Sent "${c.title}" to ${c.crew.length} crew via Aware`,'msg:'+m.id);
+ setTimeout(()=>{const n=$('#deliv');if(n&&!n.querySelector('a'))n.insertAdjacentHTML('afterend',`<button class="btn gh sm" data-x="openmsg:${m.id}" style="margin-top:8px">Track acknowledgements</button>`)},400)},true);
+const ESC_MIN=5;/* minutes without acknowledgement before escalation */
+function msgSt(m,r,now=Date.now()){if(r.esc&&now>=r.esc+45e3)return'ack';if(r.ak&&now>=r.ak)return'ack';if(now>=r.rd)return now-m.t>ESC_MIN*6e4?'over':'read';if(now>=r.dl)return now-m.t>ESC_MIN*6e4?'over':'del';return'sent'}
+const MSTW={sent:'Sent',del:'Delivered',read:'Read',ack:'Acknowledged',over:'No acknowledgement'};const MSTC={sent:'#8fa3bf',del:'#5ab8ff',read:'#5cd8f7',ack:'#30d1a0',over:'#ff9f0a'};
+function msgSum(m){const c={sent:0,del:0,read:0,ack:0,over:0};for(const r of m.r)c[msgSt(m,r)]++;return c}
+function msgCard(m){const c=msgSum(m);const n=m.r.length;return`<button class="row msgr" data-nav="msg:${m.id}"><span class="ic" style="color:${c.over?STC.watch:c.ack===n?STC.ok:'var(--cyan)'}">${IC.bell}</span><div class="m"><b>${esc(m.title)}</b><span>${ago((m.t-Date.now())/H5)} · ${c.ack} of ${n} acknowledged${c.over?` · <em style="color:${STC.watch};font-style:normal">${c.over} overdue</em>`:''}</span><span class="mbar">${['ack','read','del','sent','over'].map(k=>c[k]?`<i style="flex:${c[k]};background:${MSTC[k]}"></i>`:'').join('')}</span></div>${IC.chev}</button>`}
+function vMsg(tv){const m=OPS.msgs.find(x=>x.id===tv.id);if(!m)return'<div class="bnone">Message not found</div>';const c=msgSum(m);const now=Date.now();const T=ms=>{const d=new Date(ms);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())};
+ const rows=m.r.map(r=>{const st=msgSt(m,r,now);const cr=CREWBY[r.id];return{r,st,cr}}).sort((a,b)=>['over','sent','del','read','ack'].indexOf(a.st)-['over','sent','del','read','ack'].indexOf(b.st));
+ return`<div class="pills"><span class="pill cy">Aware</span><span class="pill">Sent ${UTCD(m.t)} UTC</span></div><h2 class="t">${esc(m.title)}</h2><p class="sub">${esc(m.body)}</p>
+ <div class="tiles">${['del','read','ack','over'].map(k=>{const v=k==='del'?m.r.filter(r=>r.dl<=now).length:k==='read'?m.r.filter(r=>r.rd<=now||msgSt(m,r,now)==='ack').length:c[k];return`<div class="tile"><div class="l">${MSTW[k]}</div><div class="v" style="color:${MSTC[k]}">${v}</div><div class="d">of ${m.r.length}</div></div>`}).join('')}</div>
+ ${c.over?`<div class="card od"><p class="small" style="margin:0;color:#ffc266">${c.over} crew have not acknowledged within ${ESC_MIN} minutes. Escalate to crew control for a phone call, then to the duty manager.</p><div class="btns"><button class="btn" data-x="msgesc:${m.id}">Escalate ${c.over} to crew control</button></div></div>`:''}
+ <div class="sec">Recipients<em>${m.r.length}</em></div><div class="list">${rows.map(({r,st,cr})=>`<button class="row" data-nav="crew:${r.id}"><span class="sv" style="background:${MSTC[st]}"></span><div class="m"><b>${esc(cr?cr.name:r.id)}</b><span>${cr?cr.role+(cr.tail?' · '+cr.tail:''):''} · ${MSTW[st]}${st==='ack'?' '+T(r.ak&&r.ak<=now?r.ak:r.esc+45e3):st==='read'?' '+T(r.rd):''}${r.esc?' · escalated '+T(r.esc):''}</span></div>${IC.chev}</button>`).join('')}</div>
+ <p class="cap">Demo: delivery, read and acknowledgement times are simulated. In production they come from the Aware app, with escalation by phone through crew control.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const[a,r]=b.dataset.x.split(':');
+ if(a==='openmsg'){e.stopPropagation();closeModal();nav({v:'msg',id:r});return}
+ if(a==='msgesc'){e.stopPropagation();const m=OPS.msgs.find(x=>x.id===r);if(!m)return;const now=Date.now();let n=0;for(const x of m.r){if(msgSt(m,x,now)==='over'){x.esc=now;n++}}saveOps();logAct('Escalation',`Escalated ${n} unacknowledged crew to crew control: ${m.title}`,'msg:'+m.id);toast(`${n} crew escalated to crew control`);renderPanel(false)}},true);
+setInterval(()=>{const v=cur().v;if(v==='msg'||(v==='ov'&&ovTab(S.stack[0])==='duty'))renderPanel(false)},5000);
+/* duty of care: crew messages */
+{const _dc=dutyCard;dutyCard=function(){const h=_dc();const M=OPS.msgs.slice(0,6);return h+(M.length?`<div class="card"><div class="eyebrow">Crew messages via Aware</div><div class="list" style="margin-top:8px">${M.map(msgCard).join('')}</div></div>`:'')}}
+/* unacknowledged messages raise an alert */
+{const _af5=alertFeed;alertFeed=function(){const out=_af5();const now=Date.now();
+ for(const m of OPS.msgs){if(now-m.t>48*H5)continue;const c=msgSum(m);if(c.over)out.push({id:'msg:'+m.id+':'+c.over,h:-(now-m.t)/H5,sev:'watch',kind:'Crew reach',title:`${c.over} crew have not acknowledged: ${m.title}`,sub:`Sent ${UTCD(m.t)} UTC`,nav:'msg:'+m.id})}
+ for(const{ic}of netAps()){const w=wxWin(ic,S.t,S.t+12);if(w&&w.w.v>=7)out.push({id:`wx:${ic}:${w.w.why}`,h:0,sev:'act',kind:'Winter weather',title:`${ic} ${w.w.why}`,sub:`${AP[ic][1]} · ${w.h>S.t+.5?plus(w.h):'now'} · de-icing ${w.w.de.toLowerCase()}`,nav:'site:'+ic})}
+ const ms=ntNow();for(const n of NOTAMS){if(n.v<5||!ntOn(n,ms))continue;if(!n.fir&&!netAps().some(a=>a.ic===n.loc))continue;out.push({id:'ntm:'+n.id,h:Math.max(-47,(n.f-ms)/H5),sev:'watch',kind:'NOTAM',title:`${n.loc} ${n.k}: ${n.e.slice(0,60)}${n.e.length>60?'…':''}`,sub:ntWhen(n),nav:n.fir?'ntm:'+n.i:'site:'+n.loc})}
+ return out}}
+
+/* =====================================================================
+   6. Network cities with district assessments
+   ===================================================================== */
+const NC=NCITY_DB.map(([id,city,cc,lat,lon,aps,sum,hot,ds])=>({id,city,cc,ll:[lat,lon],ap:aps.split(','),sum,hot,d:ds.map(([n,la,lo,r,cr,un,nb,note],i)=>({i,n,ll:[la,lo],r,cr,un,nb,note}))}));
+const NCBY=Object.fromEntries(NC.map(c=>[c.id,c]));
+let NETC=null;function netCities(){if(NETC)return NETC;const net=new Set(netAps().map(a=>a.ic));NETC=NC.filter(c=>c.ap.some(a=>net.has(a)));return NETC}
+const isNight=(c,h)=>{const lh=(dAt(h).getUTCHours()+dAt(h).getUTCMinutes()/60+c.ll[1]/15+24)%24;return lh>=20||lh<6};
+const localT=(c,h)=>{const d=new Date(T0+h*H5+Math.round(c.ll[1]/15)*H5);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+function dScore(c,d,h){const nt=isNight(c,h);let v=.62*d.cr+.38*d.un+(nt?d.nb:0);
+ /* situations and own advisories raise unrest locally */
+ for(const s of SITS){if(!s.zones)continue;for(const z of s.zones){const zc=zC(z);const r=interp(z.r,h);if(r>0&&hav(d.ll[0],d.ll[1],zc[0],zc[1])<=r){v=Math.max(v,Math.min(9,sitScore(s,h)*z.w*.85))}}}
+ return Math.min(10,r1(v))}
+function cScore(c,h){const v=c.d.map(d=>dScore(c,d,h));const mx=Math.max(...v),mn=v.reduce((a,b)=>a+b,0)/v.length;return r1(.55*mx+.45*mn)}
+function vNCity(tv){const c=NCBY[tv.id];if(!c)return'';const t=S.t;const v=cScore(c,t);const C=CBY[c.cc];const nt=isNight(c,t);const prof=CITIES.find(x=>x.ap.some(a=>c.ap.includes(a))||x.city===c.city);
+ const ds=c.d.map(d=>({d,v:dScore(c,d,t)})).sort((a,b)=>b.v-a.v);const sel=tv.di!=null?tv.di:null;
+ return`<div class="pills"><span class="pill">${c.ap.join(' · ')}</span><span class="pill">${esc(C?C.name:c.cc)}</span><span class="pill cy">Network city</span></div><h2 class="t">${esc(c.city)}</h2><p class="sub">Local time ${localT(c,t)} · ${nt?'night-time scores':'daytime scores'}${t>=.5?' · at +'+Math.round(t)+'h':''}</p>
+ <div class="scorebox" style="--c:${col(v)};--ca:${colA(v,.09)};--cb:${colA(v,.35)}"><div class="eyebrow" style="color:${col(v)}">City RiskScore</div><div class="srow"><div class="bigscore"><b>${f1(v)}</b><span><strong>${bandWord(v)}</strong>${c.d.length} districts assessed</span></div>${gauge(v)}</div></div>
+ <div class="card"><p style="font-size:15px;margin:0">${esc(c.sum)}</p></div>
+ <div class="card hotc"><div class="eyebrow">Crew hotels and transfers</div><p style="margin:6px 0 0">${esc(c.hot)}</p></div>
+ <div class="sec">Districts<em>${ds.length}</em></div><div class="list dlist">${ds.map(({d,v})=>`<button class="row dst${sel===d.i?' on':''}" data-x="dist:${c.id}:${d.i}">${badge(v,'sm')}<div class="m"><b>${esc(d.n)}</b><span class="dbars"><i>Crime <u style="--w:${d.cr*10}%;--c:${col(d.cr)}"></u></i><i>Unrest <u style="--w:${d.un*10}%;--c:${col(d.un)}"></u></i>${d.nb>=1?'<i class="nb">Worse at night</i>':''}</span><span class="dn">${esc(d.note)}</span></div></button>`).join('')}</div>
+ <div class="sec">Airports</div><div class="list">${c.ap.filter(a=>AP[a]).map(a=>aptRow(a,(netAps().find(x=>x.ic===a)||{}).n)).join('')}</div>
+ ${prof?`<div class="list" style="margin-top:8px"><button class="row" data-nav="city:${prof.id}">${badge(prof.score,'sm')}<div class="m"><b>Full city and airport profile</b><span>${esc(prof.apn)}</span></div>${IC.chev}</button></div>`:''}
+ ${ctyRow(c.cc,'Country')}
+ <p class="cap">District scores combine crime and unrest (0 to 10), with a night-time uplift, and rise when a situation zone covers the district. They are Manukai analyst judgements from public reporting for this demo, not validated statistics. District areas on the map are approximate.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x^="dist:"]');if(!b)return;e.stopPropagation();const[,cid,di]=b.dataset.x.split(':');const tv=cur();if(tv.v==='ncity'&&tv.id===cid){tv.di=tv.di===+di?null:+di;renderPanel(false);renderMap();const d=NCBY[cid].d[+di];const p=proj(d.ll[0],d.ll[1]);const k=d.r/111*2;fitBox([p[0]-k*1.6,p[1]-k*1.6,p[0]+k*1.6,p[1]+k*1.6],true,400)}},true);
+function ncMarks(){const sel=selection();const k=V.k;let h='';const show=S.layers.ncity;const placed=[];
+ const cs=show?netCities():sel.ncity?[NCBY[sel.ncity]]:[];const t=S.t;
+ for(const c of cs){const isSel=sel.ncity===c.id;const deep=isSel||show&&k>=40;
+  if(deep){for(const d of c.d){const p=toS(proj(d.ll[0],d.ll[1]));const q=toS(proj(d.ll[0]+d.r/111,d.ll[1]));const r=Math.max(6,Math.abs(p[1]-q[1]));if(p[0]<-r||p[1]<-r||p[0]>MWd+r||p[1]>MHd+r)continue;const v=dScore(c,d,t);const on=isSel&&sel.di===d.i;
+    h+=`<g class="dmk mk" data-k="dist" data-id="${c.id}:${d.i}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${col(v)}" fill-opacity="${on?.38:.2}" stroke="${on?'#fff':col(v)}" stroke-width="${on?2:1}"/>${r>=14?`<text x="${p[0].toFixed(1)}" y="${(p[1]+3).toFixed(1)}" text-anchor="middle">${esc(d.n.split(' · ')[0])}</text>`:''}</g>`}}
+  if(!show&&!isSel)continue;const p=toS(proj(c.ll[0],c.ll[1]));if(p[0]<-40||p[1]<-40||p[0]>MWd+40||p[1]>MHd+40)continue;if(k<.85&&!isSel)continue;
+  const v=cScore(c,t);const lw=c.city.length*6.6+30;const free=isSel||!placed.some(q=>Math.abs(q[0]-p[0])<(lw+q[2])/2+4&&Math.abs(q[1]-p[1])<14);if(free)placed.push([p[0],p[1],lw]);
+  h+=`<g class="ncm mk${isSel?' sel':''}" data-k="ncity" data-id="${c.id}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="h" r="14" style="fill:transparent;stroke:none"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="${col(v)}" stroke="#0b1220" stroke-width="1.5"/>${isSel?'<rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)" fill="none" stroke="#fff" stroke-width="1.4"/>':''}${free?`<text x="-10" y="4" text-anchor="end">${esc(c.city)} <tspan fill="${col(v)}">${f1(v)}</tspan></text>`:''}</g>`}
+ return h}
+{const _ro5=renderOverlay;renderOverlay=function(){_ro5();ov.insertAdjacentHTML('afterbegin',ntMarks());ov.insertAdjacentHTML('beforeend',ncMarks()+wxMarks())}}
+{const _sel5=selection;selection=function(){const s=_sel5();for(const v of S.stack){if(v.v==='ncity'){s.ncity=v.id;s.di=v.di}if(v.v==='whatif')s.site=WIF.ap}return s}}
+{const _tap5=onMapTap;onMapTap=function(target,e){const g=target.closest&&target.closest('[data-k]');if(g){const k=g.dataset.k,id=g.dataset.id;
+  if(k==='ncity'){if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id});return}
+  if(k==='dist'){const[cid,di]=id.split(':');const tv=cur();if(tv.v==='ncity'&&tv.id===cid){tv.di=+di;renderPanel(false);renderMap()}else{if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id:cid,di:+di})}return}
+  if(k==='ntm'){if(cur().v==='ntm')S.stack.pop();nav({v:'ntm',id:+id});return}}
+ _tap5(target,e)}}
+{const _osc5=onSelChange;onSelChange=function(w){_osc5(w);const tv=cur();
+ if(tv.v==='ncity'){const c=NCBY[tv.id];if(c){let b=[1e9,1e9,-1e9,-1e9];for(const d of c.d){const p=proj(d.ll[0],d.ll[1]);const k=d.r/111;b=[Math.min(b[0],p[0]-k),Math.min(b[1],p[1]-k),Math.max(b[2],p[0]+k),Math.max(b[3],p[1]+k)]}fitBox(b,true,400)}}
+ if(tv.v==='ntm'){const n=NOTAMS[tv.id];if(n&&n.p){const p=proj(n.p[0],n.p[1]);const k=Math.max(.3,n.p[2]*1.852/111*1.4);fitBox([p[0]-k,p[1]-k,p[0]+k,p[1]+k],true,200)}}
+ if(tv.v==='whatif'&&AP[WIF.ap]){const A=AP[WIF.ap];const p=proj(A[2],A[3]);fitBox([p[0]-4,p[1]-4,p[0]+4,p[1]+4],true,40)}}}
+/* a NOTAM area view */
+function vNtm(tv){const n=NOTAMS[tv.id];if(!n)return'';return`<div class="pills"><span class="pill cy">NOTAM</span><span class="pill">${esc(n.k)}</span></div><h2 class="t">${esc(n.loc)} ${esc(n.id)}</h2><p class="sub">${esc(ntWhen(n))}</p><div class="card">${ntRow(n)}</div><p class="cap">From the FAA NOTAM Search, checked ${NOTAM_ASOF}. Not for flight planning.</p>`}
+/* countries pane lists network cities first */
+{const _vo5=vOverview;vOverview=function(tv){const h=_vo5(tv);if(ovTab(tv)!=='cty')return h;const cs=[...netCities()].sort((a,b)=>cScore(b,S.t)-cScore(a,S.t));
+ return`<div class="sec" style="margin-top:2px">Cities in your network<em>${cs.length}</em></div><div class="list">${cs.slice(0,LISTX.nc?99:6).map(c=>{const v=cScore(c,S.t);const w=c.d.map(d=>({d,v:dScore(c,d,S.t)})).sort((a,b)=>b.v-a.v)[0];return`<button class="row" data-nav="ncity:${c.id}">${badge(v,'sm')}<div class="m"><b>${esc(c.city)} <span class="tl">${c.ap.join(' ')}</span></b><span>Highest: ${esc(w.d.n)} ${f1(w.v)}</span></div>${IC.chev}</button>`}).join('')}${cs.length>6?`<button class="row more" data-x="ncmore"><div class="m"><b>${LISTX.nc?'Show fewer':'Show all '+cs.length+' cities'}</b></div></button>`:''}</div>`+h}}
+const LISTX={};document.addEventListener('click',e=>{if(e.target.closest('[data-x="ncmore"]')){e.stopPropagation();LISTX.nc=!LISTX.nc;renderPanel(false)}},true);
+
+/* airport card: weather, NOTAMs, city and what-if */
+{const _ac5=aptCard;aptCard=function(ic){const c=NC.find(x=>x.ap.includes(ic));return _ac5(ic).replace(/<div class="btns">/,`<div class="btns"><button class="btn gh" data-x="openwhatif:${ic}">What if it closes?</button>`)+wxCard(ic)+ntCard(ic)+(c?`<div class="sec">City</div><div class="list"><button class="row" data-nav="ncity:${c.id}">${badge(cScore(c,S.t),'sm')}<div class="m"><b>${esc(c.city)}</b><span>${c.d.length} districts assessed · crew hotel guidance</span></div>${IC.chev}</button></div>`:'')}}
+
+/* views and back-button names */
+{const _pp5=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp5(stack,anim);const V5={ncity:vNCity,whatif:vWhatIf,log:vLog,msg:vMsg,ntm:vNtm};
+ if(stack.length>1&&V5[tv.v])r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${V5[tv.v](tv)}</div>`;
+ const pv=stack[stack.length-2];const PN={ncity:pv&&NCBY[pv.id]?NCBY[pv.id].city:'City',whatif:'What-if',log:'Decision log',msg:'Message',ntm:'NOTAM'};if(pv&&PN[pv.v])r.head=r.head.replace(/Back<\/button>/,PN[pv.v]+'</button>');
+ if(stack.length===1&&ovTab(stack[0])==='brief'){const B=(x,n,p)=>`<button class="mngb" data-x="${x}">${svgI(p)}${n}</button>`;r.head=r.head.replace('<span class="hbtns">','<span class="hbtns">'+B('openwhatif','What-if','<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 13.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 6.5c2 0 3.5 1.3 3.5 3 0 2.4-2.6 2.4-2.6 4.4h-1.8c0-3 2.6-3 2.6-4.4 0-.8-.7-1.4-1.7-1.4s-1.7.6-1.8 1.5H8.4C8.5 8 10 6.5 12 6.5z"/>')+B('openlog','Log','<path d="M5 3h11l3 3v15H5zm3 6v1.6h8V9zm0 4v1.6h8V13zm0 4v1.6h5V17z"/>'))}
+ return r}}
+/* network report and handover mention winter weather */
+{const _rn=rptNetwork;rptNetwork=function(){logAct('Report','Created the network PDF report','');return _rn()}}
+
+/* =====================================================================
+   7. Demo controls: reset alerts, stress scenario
+   ===================================================================== */
+{const _dh=demoHtml;demoHtml=function(){return`<div class="eyebrow">Demo controls</div><h3>Reset and scenarios</h3>
+ <div class="card dctl"><div class="dcr"><div><b>Reset alerts</b><p class="small m2">Marks every alert as unread again and restarts the 48 hour expiry.</p></div><button class="btn gh" data-x="rsalerts">Reset alerts</button></div>
+ <div class="dcr"><div><b>Stress scenario</b><p class="small m2">Adds fictional high-impact forecasts: ${NORRA?'a violent protest at the Copenhagen crew hotel, a Russian build-up at the Finnish border, climate activists on the Helsinki apron, a bomb threat against an Oulu departure and ransomware on check-in systems':'a violent protest at the Paris crew hotel, climate activists at Geneva, a bomb threat at Teterboro and ransomware on FBO systems'}. Clearly marked as fictional. The app reloads.</p></div><button class="btn${XTREME?'':' gh'}" data-x="xtreme">${XTREME?'On · turn off':'Turn on'}</button></div>
+ <div class="dcr"><div><b>Reset crew messages and decision log</b><p class="small m2">Clears demo messages and the log on this device.</p></div><button class="btn gh" data-x="rslog">Clear</button></div></div>`+_dh()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x="rsalerts"],[data-x="xtreme"],[data-x="rslog"]');if(!b)return;e.stopPropagation();const a=b.dataset.x;
+ if(a==='rsalerts'){OPS.read={};OPS.seen={};saveOps();WMEMO.clear();logAct('Settings','Reset all alerts to unread','');drawTop();renderPanel(false);toast('Alerts reset: all unread');return}
+ if(a==='xtreme'){const on=!XTREME;localStorage.setItem('be_xtreme',on?'1':'0');logAct('Settings',on?'Turned on the stress scenario (fictional events)':'Turned off the stress scenario','');OPS.read={};OPS.seen={};saveOps();location.reload();return}
+ if(a==='rslog'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';return}OPS.msgs=[];OPS.log=[];saveOps();toast('Messages and log cleared');drawSettings&&drawSettings()}},true);
+/* fictional situations are labelled everywhere */
+{const _vs=vSit;vSit=function(tv){const h=_vs(tv);const s=SITBY[tv.id];return s&&s.xt?`<div class="xtb">Fictional stress-test scenario</div>`+h:h}}
+if(XTREME){const p=document.createElement('div');p.id='xtflag';p.textContent='Stress scenario: includes fictional events';document.body.appendChild(p)}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
