@@ -1077,7 +1077,7 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 .rolebtn svg{width:17px;height:17px}.rolebtn i{font-style:normal;color:var(--ink3);font-size:11px}.rolebtn:hover{background:rgba(255,255,255,.08)}
 #oprmenu.rolem{min-width:320px}
 #tspan{margin:0 8px;height:30px;border-radius:9px;border:1px solid var(--line);background:#172131;color:var(--ink);font:600 12.5px/1 inherit;padding:0 6px;cursor:pointer}
-.lrb{margin:0 0 10px;padding:10px 12px;border-color:rgba(92,216,247,.35)!important}.lrb p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}.lrb .lre .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.lrbn{margin:0 0 10px;padding:10px 12px;border-color:rgba(92,216,247,.35)!important}.lrbn p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}.lrbn .lre .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .rseg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.rseg button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}.rseg button.on{border-color:rgba(92,216,247,.6);background:rgba(92,216,247,.1)}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.rgrid .card{padding:12px}.rgrid .card>b{display:block;margin-bottom:8px}
 .rchk{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;cursor:pointer}.rchk input{width:16px;height:16px;accent-color:#5cd8f7}
@@ -1092,6 +1092,17 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 .rh-tools [data-x="openwhatif"],.rh-tools [data-x="openlog"],.rh-tools [data-x="handover"],.rh-tools [data-x^="openwhatif:"]{display:none!important}
 .rh-reports [data-x^="rpt:"]{display:none!important}
 .rh-raw details.raw{display:none!important}
+/* v5.4.1 compact top bar, readout and role button */
+.tb5 .t3.sc .tx i{display:none!important}
+.tb5 .t3.sc .tx{justify-content:center;height:100%}.tb5 .t3.sc .tx b{line-height:1;font-size:15px}
+.tb5 .t3.c.a,.tb5 .t3.c.w{min-width:0!important;padding:0 7px!important;gap:5px!important}
+.tb5 .t3.c.al{min-width:0!important}
+.rolebtn{padding:0 10px;gap:5px;font-weight:800;letter-spacing:.06em;font-size:12.5px}
+#readout{min-width:0!important;width:auto!important;max-width:150px;text-align:right}
+#readout em{display:block;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+#readout b{display:block;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#readout span{display:none}
+#ticks span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4880,10 +4891,10 @@ const RLAY0={
  ops:['sit','ghost','trk','ac','crew','apt','dis','wx','ntm','gnss','easa','tfr','firl'],
  pilot:['sit','trk','ac','apt','wx','ntm','gnss','easa','sadv','tfr','firl','firu']};
 const ROLE0={
- exec:{n:'Executive',d:'Overall network picture, little detail',maxH:4380,defH:720,off:['wxbtn','tab_fl','tab_ac','tab_crew','k_fl','k_wx','k_chk','tools','raw']},
- sec:{n:'Security director',d:'Everything, out to 6 months',maxH:4380,defH:72,off:[]},
- ops:{n:'Operations (OCC)',d:'Operational picture, up to 72 hours',maxH:72,defH:72,off:['outlook']},
- pilot:{n:'Pilot',d:'Route network and what matters in flight, up to 72 hours',maxH:72,defH:24,off:['tab_crew','tab_loc','kpis','k_loc','k_chk','tools','reports','outlook']}};
+ exec:{s:'EXEC',n:'Executive',d:'Overall network picture, little detail',maxH:4380,defH:720,off:['wxbtn','tab_fl','tab_ac','tab_crew','k_fl','k_wx','k_chk','tools','raw']},
+ sec:{s:'SEC',n:'Security director',d:'Everything, out to 6 months',maxH:4380,defH:72,off:[]},
+ ops:{s:'OCC',n:'Operations (OCC)',d:'Operational picture, up to 72 hours',maxH:72,defH:72,off:['outlook']},
+ pilot:{s:'CREW',n:'Flight crew (pilot)',d:'Route network and what matters in flight, up to 72 hours',maxH:72,defH:24,off:['tab_crew','tab_loc','kpis','k_loc','k_chk','tools','reports','outlook']}};
 const RKEYS=['exec','sec','ops','pilot'];
 function roleCfg(r){const d=ROLE0[r];const o=((OPS.roles||{})[r])||{};const info={};RINFO.forEach(([k])=>info[k]=o.info&&k in o.info?!!o.info[k]:!d.off.includes(k));
  const lay={};LRAIL.forEach(([k])=>lay[k]=o.layers&&k in o.layers?!!o.layers[k]:RLAY0[r].includes(k));
@@ -4897,33 +4908,54 @@ function applyRole(full){const c=roleCfg(ROLE());const b=document.body;
  try{WMEMO.clear()}catch(e){}drawSpanSel();drawRoleBtn()}
 /* the role button next to Settings */
 function drawRoleBtn(){let b=$('#roleBtn');const pb=$('#platBtn');if(!pb)return;if(!b){pb.insertAdjacentHTML('beforebegin','<button id="roleBtn" class="rolebtn" aria-haspopup="menu" title="Switch the user role"></button>');b=$('#roleBtn')}
- b.innerHTML=`${SV('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>')}<span>${esc(roleCfg(ROLE()).n)}</span><i>▾</i>`}
+ b.innerHTML=`${SV('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>')}<span>${esc(roleCfg(ROLE()).s)}</span><i>▾</i>`;b.title=roleCfg(ROLE()).n+': switch the user role'}
 document.addEventListener('click',e=>{const b=e.target.closest('#roleBtn');if(!b)return;e.stopPropagation();let m=$('#oprmenu');if(m){const was=m.classList.contains('rolem');m.remove();if(was)return}
- m=document.createElement('div');m.id='oprmenu';m.className='rolem';m.innerHTML=RKEYS.map(r=>{const c=roleCfg(r);return`<button data-role="${r}" class="${r===ROLE()?'on':''}"><b>${esc(c.n)}</b><span>${esc(c.d)} · timeline up to ${SPANN(c.maxH)}</span></button>`}).join('');
+ m=document.createElement('div');m.id='oprmenu';m.className='rolem';m.innerHTML=RKEYS.map(r=>{const c=roleCfg(r);return`<button data-role="${r}" class="${r===ROLE()?'on':''}"><b>${esc(c.s)} · ${esc(c.n)}</b><span>${esc(c.d)} · timeline up to ${SPANN(c.maxH)}</span></button>`}).join('');
  document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-320)+'px';m.style.top=(r.bottom+6)+'px';
  m.addEventListener('click',ev=>{ev.stopPropagation();const x=ev.target.closest('[data-role]');if(!x)return;m.remove();setRole(x.dataset.role)})});
 function setRole(r){if(r===ROLE())return;OPS.display={...(OPS.display||{}),role:r};saveOps();try{stopPlay()}catch(e){}S.t=0;applyRole(true);setT(0);logAct('Settings',`Switched the view to the ${roleCfg(r).n} role`,'');refreshAll();drawRail();toast(`${roleCfg(r).n} view`)}
 /* timeline span */
 function spanTicks(sp){if(sp<=24)return[0,6,12,18,24].map(h=>[h,h?'+'+h+'h':'Now']);if(sp<=72)return[0,12,24,36,48,60,72].map(h=>[h,h?'+'+h+'h':'Now']);
- if(sp<=336)return[0,2,4,6,8,10,12,14].map(d=>[d*24,d?'+'+d+'d':'Now']);if(sp<=720)return[0,7,14,21,28].map(d=>[d*24,d?'+'+d/7+'w':'Now']);
- const n=Math.round(sp/730);return Array.from({length:n+1},(_,i)=>[i*730,i?'+'+i+' mo':'Now'])}
+ const out=[[0,'Now']];const d0=new Date(T0);const md=x=>(x.getTime()-T0)/3600e3;
+ if(sp<=336){for(let i=2;i<=14;i+=2){const d=new Date(d0);d.setUTCDate(d.getUTCDate()+i);d.setUTCHours(0,0,0,0);out.push([md(d),d.getUTCDate()+' '+MON[d.getUTCMonth()]])}}
+ else if(sp<=720){for(let i=7;i<=28;i+=7){const d=new Date(d0);d.setUTCDate(d.getUTCDate()+i);d.setUTCHours(0,0,0,0);out.push([md(d),d.getUTCDate()+' '+MON[d.getUTCMonth()]])}}
+ else{const d=new Date(Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth()+1,1));for(;md(d)<=sp;d.setUTCMonth(d.getUTCMonth()+(sp>2200?1:1))){const h=md(d);if(h>sp*.04)out.push([h,MON[d.getUTCMonth()]+(d.getUTCMonth()===0?' '+String(d.getUTCFullYear()).slice(2):'')])}}
+ return out.filter(x=>x[0]<=sp)}
 function setSpan(h,quiet){TSPAN=h;const r=$('#trange');if(r){r.max=h;r.step=h<=72?1:h/730}
  const tk=$('#ticks');if(tk)tk.innerHTML=spanTicks(h).map(([x,l])=>`<span style="left:${x/h*100}%">${l}</span>`).join('');
- if(S.t>h)S.t=h;if(!quiet){drawSpanSel();setT(S.t)}else{try{drawTime();drawTgraph()}catch(e){}}}
+ if(S.t>h)S.t=h;if(!quiet){drawSpanSel();setT(S.t)}try{drawTgraph();drawTime()}catch(e){}}
 function drawSpanSel(){const tb=$('#timebar');if(!tb)return;let s=$('#tspan');if(!s){const ro=$('#readout');(ro||tb).insertAdjacentHTML(ro?'beforebegin':'beforeend','<select id="tspan" aria-label="Timeline length" title="Timeline length"></select>');s=$('#tspan');s.addEventListener('change',()=>{stopPlay();setSpan(+s.value);logAct('Display',`Set the timeline to ${SPANN(+s.value)}`,'')})}
  const mx=roleCfg(ROLE()).maxH;s.innerHTML=SPANS.filter(x=>x[0]<=mx).map(([h,l])=>`<option value="${h}"${h===TSPAN?' selected':''}>${l}</option>`).join('');s.style.display=mx<=24?'none':''}
-/* long range: each situation settles toward its baseline after 72 hours (analyst judgement) */
-SITS.forEach(s=>{const k=s.score;if(!k||!k.length||k[k.length-1][0]>72)return;const v72=k[k.length-1][1];const lo=Math.min(...k.map(x=>x[1]));
- const persist=/gnss|cyber|data|phish|border/i.test((s.title||'')+' '+(s.cats||[]).join(' '));const base=persist?Math.max(lo,v72-.6):Math.max(2.5,lo-1.2);
- [[96,.8],[168,.5],[336,.2],[720,0],[4380,0]].forEach(([h,f])=>k.push([h,+(base+(v72-base)*f).toFixed(2)]))});
-/* long-range events: known or expected dates, planning assumptions */
-const LRD=(iso)=>(Date.parse(iso)-T0)/3600e3;
+/* long range (beyond 72 hours): an illustrative, fictional outlook per situation.
+   A seeded wave around a baseline, plus bumps for the outlook events below. */
+const LRD=(iso)=>(Date.parse(iso)-T0)/3600e3;const DY=24;
 const LRE=[
- {ops:'corvane',d:'2027-01-18',d2:'2027-01-23',v:5.6,ap:'LSZH',t:'World Economic Forum, Davos (expected 18 to 22 Jan)',w:'Airspace restrictions over Graubünden, heavy business aviation demand at Zurich and protests. Dates are a planning assumption.'},
- {ops:'corvane',d:'2027-02-12',d2:'2027-02-15',v:5.3,ap:'EDDM',t:'Munich Security Conference (expected mid-February)',w:'Security measures and demonstrations around Munich; restrictions possible for business aviation. Dates are a planning assumption.'},
- {ops:'norra',d:'2027-03-05',d2:'2027-03-09',v:5.4,ap:'EETN',t:'Estonian parliamentary election (first Sunday of March)',w:'Raised risk of disinformation, cyber attacks and hybrid incidents around the vote. Tallinn is on the network.'},
- {ops:'norra',d:'2027-04-14',d2:'2027-04-20',v:5.2,ap:'EFHK',t:'Finnish parliamentary election (April 2027, date to confirm)',w:'Raised risk of influence operations and hybrid incidents; GNSS and drone activity near the eastern border may increase.'}
-].map(e=>({...e,h:LRD(e.d+'T06:00:00Z'),h2:LRD(e.d2+'T18:00:00Z')})).filter(e=>e.ops===OPR&&e.h2>0);
+ {ops:'corvane',sit:'S3',h:9*DY,h2:13*DY,v:6.8,b:1.3,t:'GNSS spoofing surge over the Baltic',w:'Illustrative: stronger and wider spoofing, more lost RNP approaches.'},
+ {ops:'corvane',sit:'S5',h:18*DY,h2:20*DY,v:6.9,b:1.8,t:'Wave of hoax threats at US Northeast FBOs',w:'Illustrative: emailed threats against several FBOs in one week.'},
+ {ops:'corvane',sit:'S2',h:24*DY,h2:27*DY,v:6.7,b:1.5,t:'Series of drone sightings at Nordic airports',w:'Illustrative: night closures at Copenhagen and Oslo.'},
+ {ops:'corvane',sit:'S1',real:1,d:'2027-01-18',d2:'2027-01-23',v:5.8,b:1.2,t:'World Economic Forum, Davos (expected 18 to 22 Jan)',w:'Airspace restrictions over Graubünden, heavy demand at Zurich and protests. Dates are a planning assumption.'},
+ {ops:'corvane',sit:'S4',h:35*DY,h2:40*DY,v:7.2,b:1.5,t:'Phishing campaign against crew portals',w:'Illustrative: credential theft attempts aimed at crew rostering logins.'},
+ {ops:'corvane',sit:'S6',h:50*DY,h2:54*DY,v:6.6,b:1.6,t:'Robbery series on Toluca crew transfers',w:'Illustrative: armed robberies on the Toluca to Mexico City road.'},
+ {ops:'corvane',sit:'S1',real:1,d:'2027-02-12',d2:'2027-02-15',v:5.5,b:.8,t:'Munich Security Conference (expected mid-February)',w:'Security measures and demonstrations around Munich. Dates are a planning assumption.'},
+ {ops:'corvane',sit:'S1',h:62*DY,h2:67*DY,v:7.6,b:2.2,t:'Spring campaign of climate actions at jet terminals',w:'Illustrative: coordinated actions at several European business aviation terminals.'},
+ {ops:'corvane',sit:'S3',h:118*DY,h2:126*DY,v:6.9,b:1.2,t:'GNSS interference spreads to the southern Baltic',w:'Illustrative.'},
+ {ops:'corvane',sit:'S5',h:150*DY,h2:153*DY,v:6.4,b:1.4,t:'Second hoax threat wave, US Northeast',w:'Illustrative.'},
+ {ops:'norra',sit:'S3',h:9*DY,h2:13*DY,v:7.0,b:1.4,t:'GNSS spoofing surge over the Gulf of Finland',w:'Illustrative: stronger spoofing on approach to Helsinki, Tallinn and Turku.'},
+ {ops:'norra',sit:'S2',h:24*DY,h2:27*DY,v:6.9,b:1.6,t:'Series of drone sightings at Nordic airports',w:'Illustrative: night closures at Copenhagen and Oslo, diversions for the evening bank.'},
+ {ops:'norra',sit:'S7',h:40*DY,h2:42*DY,v:7.1,b:2.0,t:'Wave of hoax bomb emails to Baltic and Finnish airports',w:'Illustrative: terminal evacuations at two or three airports on one day.'},
+ {ops:'norra',sit:'S7',real:1,d:'2027-03-05',d2:'2027-03-09',v:6.0,b:1.0,t:'Estonian parliamentary election (first Sunday of March)',w:'Raised risk of disinformation, cyber attacks and hybrid incidents around the vote. Tallinn is on the network.'},
+ {ops:'norra',sit:'S3',h:75*DY,h2:82*DY,v:7.4,b:1.8,t:'Large Russian exercise near the Finnish border',w:'Illustrative: GNSS jamming and military air activity close to the eastern border.'},
+ {ops:'norra',sit:'S3',real:1,d:'2027-04-14',d2:'2027-04-20',v:6.2,b:.8,t:'Finnish parliamentary election (April 2027, date to confirm)',w:'Raised risk of influence operations and hybrid incidents.'},
+ {ops:'norra',sit:'S2',h:112*DY,h2:115*DY,v:6.5,b:1.4,t:'Drone sightings close Copenhagen at night',w:'Illustrative.'},
+ {ops:'norra',sit:'S7',h:150*DY,h2:152*DY,v:6.6,b:1.6,t:'Hoax threats during the early summer travel peak',w:'Illustrative.'}
+].map(e=>e.real?{...e,h:LRD(e.d+'T06:00:00Z'),h2:LRD(e.d2+'T18:00:00Z')}:e).filter(e=>e.ops===OPR&&e.h2>0&&e.h<=4380).sort((a,b)=>a.h-b.h);
+function lrSeed(id){let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))>>>0;return x}
+SITS.forEach(s=>{const k=s.score;if(!k||!k.length||k[k.length-1][0]>72)return;const v72=k[k.length-1][1];const lo=Math.min(...k.map(x=>x[1]));
+ const persist=/gnss|cyber|data|phish|border/i.test((s.title||'')+' '+(s.cats||[]).join(' '));const base=persist?Math.max(lo,v72-.5):Math.max(3,lo-.9);
+ const sd=lrSeed(s.id);const ph=[sd%628/100,(sd>>3)%628/100,(sd>>6)%628/100];const amp=persist?.45:.7;const ev=LRE.filter(e=>e.sit===s.id);
+ for(let h=84;h<=4380;h+=12){const settle=Math.exp(-(h-72)/120);let v=base+(v72-base)*settle+(1-settle)*amp*(.55*Math.sin(2*Math.PI*h/168+ph[0])+.3*Math.sin(2*Math.PI*h/(23*DY)+ph[1])+.25*Math.sin(2*Math.PI*h/(61*DY)+ph[2]));
+  for(const e of ev){const m=(e.h+e.h2)/2,w=Math.max(18,(e.h2-e.h)/2+12);const d=(h-m)/w;if(Math.abs(d)<2.5)v+=e.b*Math.exp(-d*d*1.4)}
+  k.push([h,+clamp(v,1,9.6).toFixed(2)])}});
 const lrOn=h=>LRE.filter(e=>h>=e.h&&h<=e.h2);
 {const _oa54=overallAt;overallAt=function(h){const v=_oa54(h);if(h<=72||!RON('outlook'))return v;return Math.max(v,...lrOn(h).map(e=>e.v))}}
 /* the timeline graph and markers follow the span */
@@ -4932,14 +4964,16 @@ const lrOn=h=>LRE.filter(e=>h>=e.h&&h<=e.h2);
  b+=`<line id="tgcur" x1="${S.t/step*10+5}" x2="${S.t/step*10+5}" y1="0" y2="30" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;g.innerHTML=b;
  let ev=tlEvents().filter(e=>e.h<=sp);if(sp>72&&RON('outlook'))ev=ev.concat(LRE.filter(e=>e.h<=sp).map(e=>({h:Math.max(e.h,0),c:col(e.v),k:'lr',lr:e,t:`${e.t}: ${f1(e.v)}`})));TEV=ev;
  const lanes=[];$('#tevs').innerHTML=TEV.map((e,i)=>{let lane=0;while(lanes[lane]!=null&&(e.h-lanes[lane])/sp*100<1.2)lane++;lanes[lane]=e.h;return`<button class="tev" data-tev="${i}" style="left:${(e.h/sp*100).toFixed(2)}%;--c:${e.c};--l:${Math.min(lane,2)}" title="${esc(e.t)}" aria-label="${esc(e.t)}"><i></i></button>`}).join('')}}
-$('#tevs')&&$('#tevs').addEventListener('click',e=>{const b=e.target.closest('[data-tev]');if(!b)return;const x=TEV[+b.dataset.tev];if(!x||x.k!=='lr')return;e.stopPropagation();e.stopImmediatePropagation();stopPlay();setT(Math.max(0,x.lr.h)+1);toast(x.lr.t)},true);
-{const _dt54=drawTime;drawTime=function(){_dt54();try{const c=$('#tgcur');if(c){const sp=TSPAN,N=sp<=72?sp+1:73,step=sp/(N-1);const x=S.t/step*10+5;c.setAttribute('x1',x);c.setAttribute('x2',x)}}catch(e){}}}
+$('#tevs')&&$('#tevs').addEventListener('click',e=>{const b=e.target.closest('[data-tev]');if(!b)return;const x=TEV[+b.dataset.tev];if(!x||x.k!=='lr')return;e.stopPropagation();e.stopImmediatePropagation();stopPlay();setT(Math.max(0,(x.lr.h+x.lr.h2)/2));if(x.lr.sit&&SITBY[x.lr.sit])openSit(x.lr.sit);toast(x.lr.t)},true);
+{const _dt54=drawTime;drawTime=function(){_dt54();try{const sp=TSPAN,N=sp<=72?sp+1:73,step=sp/(N-1);const c=$('#tgcur');if(c){const x=S.t/step*10+5;c.setAttribute('x1',x);c.setAttribute('x2',x)}[...$('#tgraph').querySelectorAll('rect')].forEach((r,i)=>r.setAttribute('fill-opacity',i*step<S.t-.01?.35:.85));
+ const t=S.t,fc=t>=.5,ro=$('#readout');const d=dAt(t);ro.title=fc?utc(t):'Live · '+liveLocal();
+ ro.innerHTML=fc?`<em>${t>72?'OUTLOOK':'FORECAST'} ${esc(hzPlus(t))}</em><b>${t>72?d.getUTCDate()+' '+MON[d.getUTCMonth()]:DAYS[d.getUTCDay()]+' '+hhmm(t)+'Z'}</b>`:`<em>NOW · LIVE</em><b>${liveUTC()}Z</b>`}catch(e){}}}
 /* beyond 72 hours there is no flight schedule: aircraft, crew and tracks stay off the map */
 function lrHide(fn){return function(){if(S.t<=72)return fn.apply(this,arguments);const k={ac:S.layers.ac,crew:S.layers.crew,trk:S.layers.trk};S.layers.ac=S.layers.crew=S.layers.trk=false;try{return fn.apply(this,arguments)}finally{Object.assign(S.layers,k)}}}
 renderOverlay=lrHide(renderOverlay);if(typeof renderTracks==='function')renderTracks=lrHide(renderTracks);
 /* the Network view explains the outlook mode */
 function lrBanner(){if(S.t<=72)return'';const ev=lrOn(S.t);const nx=LRE.filter(e=>e.h>S.t).slice(0,2);
- return`<div class="card lrb"><b>Outlook ${esc(hzPlus(S.t))} · ${esc(dayStr(S.t))}</b><p>Beyond 72 hours there is no flight schedule, so flights, aircraft and crew are hidden. Situation scores show where each threat is expected to settle. This is analyst judgement, not a forecast.</p>${RON('outlook')&&ev.length?ev.map(e=>`<p class="lre"><span class="dot" style="background:${col(e.v)}"></span><b>${esc(e.t)}</b> ${esc(e.w)}</p>`).join(''):''}${RON('outlook')&&nx.length?`<p class="cap">Next on the outlook: ${nx.map(e=>esc(e.t)+' ('+esc(hzPlus(e.h))+')').join('; ')}</p>`:''}</div>`}
+ return`<div class="card lrbn"><b>Outlook ${esc(hzPlus(S.t))} · ${esc(dayStr(S.t))}</b><p>Beyond 72 hours there is no flight schedule, so flights, aircraft and crew are hidden. Situation scores follow an illustrative long-range outlook: a demo scenario, not a forecast.</p>${RON('outlook')&&ev.length?ev.map(e=>`<p class="lre"><span class="dot" style="background:${col(e.v)}"></span><b>${esc(e.t)}</b> ${esc(e.w)}</p>`).join(''):''}${RON('outlook')&&nx.length?`<p class="cap">Next on the outlook: ${nx.map(e=>esc(e.t)+' ('+esc(hzPlus(e.h))+')').join('; ')}</p>`:''}</div>`}
 {const _pp54=panelParts;panelParts=function(stack,anim){const r=_pp54(stack,anim);if(stack.length===1&&ovTab(stack[0])==='brief'&&S.t>72){const bn=lrBanner();r.body=/^<div[^>]*>/.test(r.body)?r.body.replace(/^(<div[^>]*>)/,'$1'+bn):bn+r.body}return r}}
 /* act and watch follow the role */
 {const _ai54=attItems;attItems=function(){const it=_ai54();const c=roleCfg(ROLE()).info;return it.filter(x=>c['k_'+x.k]!==false)}}
@@ -4948,7 +4982,7 @@ function lrBanner(){if(S.t<=72)return'';const ev=lrOn(S.t);const nx=LRE.filter(e
 let RSEL=null;
 function rolesHtml(){const r=RSEL||ROLE();const c=roleCfg(r);const groups=[...new Set(RINFO.map(x=>x[2]))];
  return`<p class="lead">Choose what each role sees. The role is picked with the button next to Settings. Changes are saved on this device.</p>
- <div class="seg rseg">${RKEYS.map(k=>`<button data-rlsel="${k}" class="${k===r?'on':''}">${esc(ROLE0[k].n)}${k===ROLE()?' ·  active':''}</button>`).join('')}</div>
+ <div class="seg rseg">${RKEYS.map(k=>`<button data-rlsel="${k}" class="${k===r?'on':''}">${esc(ROLE0[k].s)} · ${esc(ROLE0[k].n)}${k===ROLE()?' (active)':''}</button>`).join('')}</div>
  <div class="rgrid"><div class="card"><b>Timeline</b><label class="rrow">Longest view<select data-rlh="maxH">${SPANS.map(([h,l])=>`<option value="${h}"${h===c.maxH?' selected':''}>${l}</option>`).join('')}</select></label>
  <label class="rrow">Opens at<select data-rlh="defH">${SPANS.filter(x=>x[0]<=c.maxH).map(([h,l])=>`<option value="${h}"${h===c.defH?' selected':''}>${l}</option>`).join('')}</select></label></div>
  ${groups.map(g=>`<div class="card"><b>${esc(g)}</b>${RINFO.filter(x=>x[2]===g).map(([k,n])=>`<label class="rchk"><input type="checkbox" data-rli="${k}"${c.info[k]?' checked':''}>${esc(n)}</label>`).join('')}</div>`).join('')}
