@@ -1167,6 +1167,9 @@ html,body{background:#101925}
 .yd2 .yv{display:flex;align-items:baseline;gap:8px;margin-top:8px}
 .yd2 .yv b{font-size:20px;font-weight:800;color:#fff}.yd2 .yv strong{font-size:14px;color:var(--cyan,#8bdbf7)}
 .yd2 .yv span{font-size:12px;color:var(--ink4,#8193a8)}
+/* large screen (wide mode): all interface text and panels about 20% smaller, more room for the map */
+#app.wide{--pw:300px;--dw:330px;--th:52px}
+#app.wide :is(#top,#panel,#dpane,#timebar,#legend,#mapctl,#laypop,#zpan,#hint,#lrail,#sbar){zoom:.8}
 </style>
 </head>
 <body>
