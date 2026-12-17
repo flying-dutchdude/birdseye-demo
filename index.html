@@ -2155,7 +2155,7 @@ function renderZones(){const sel=selection();
 function renderTracks(){const sel=selection();let h='';const t=S.t;
  if(S.layers.trk||sel.ac)for(const a of AC){const isSel=sel.ac===a.tail;
   if(isSel){for(const L of a.legs){if(L.arr<t-.01||L.dep>72)continue;const m=legMax(a,L);const pts=L.pts.map(p=>proj(p[0],p[1]));h+=`<path class="trk" d="${pathOf(pts)}" stroke="${STC[stOf(m)]}" stroke-width="2.6" stroke-dasharray="${t<L.dep?'6 6':'none'}" opacity=".95"/>`}continue}
-  if(!S.layers.trk||!S.layers.ac)continue;const p=acAt(a,t);if(!p.air)continue;const L=p.leg;const n=Math.round(p.f*48);
+  if(!S.layers.trk)continue;const p=acAt(a,t);if(!p.air)continue;const L=p.leg;const n=Math.round(p.f*48);
   const done=L.pts.slice(0,n+1).map(q=>proj(q[0],q[1]));done.push(proj(p.lat,p.lon));const rest=[proj(p.lat,p.lon),...L.pts.slice(n+1).map(q=>proj(q[0],q[1]))];
   h+=`<path class="trk${sel.sit||sel.ac?' dim':''}" d="${pathOf(done)}" stroke="rgba(92,216,247,.85)" stroke-width="1.6"/><path class="trk${sel.sit||sel.ac?' dim':''}" d="${pathOf(rest)}" stroke="rgba(92,216,247,.5)" stroke-width="1.3" stroke-dasharray="3 5"/>`}
  $('#trks').innerHTML=h}
@@ -2179,7 +2179,7 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=lab
  // ground sites: aircraft on ground by airport, crew on ground by hotel
  const sites={};const add=(key,ll,kind,id,st)=>{const s=sites[key]||(sites[key]={key,ll,ac:[],crew:[],st:'ok'});s[kind].push(id);if(st==='act'||(st==='watch'&&s.st==='ok'))s.st=st};
  const air=[];
- if(S.layers.ac)for(const a of AC){const e=expo('ac',a.tail,t);const st=stOf(e.s);if(e.pos.air)air.push({a,e,st});else add('A'+e.pos.ap,apLL(e.pos.ap),'ac',a.tail,st)}
+ if(S.layers.ac||S.layers.trk)for(const a of AC){const e=expo('ac',a.tail,t);const st=stOf(e.s);if(e.pos.air)air.push({a,e,st});else if(S.layers.ac)add('A'+e.pos.ap,apLL(e.pos.ap),'ac',a.tail,st)}
  if(S.layers.crew)for(const c of CREW){const e=expo('crew',c.id,t);if(e.pos.air)continue;add('H'+e.pos.ap,hotelLL(e.pos.ap),'crew',c.id,stOf(e.s))}
  // screen clustering
  let items=Object.values(sites).map(s=>{const p=toS(proj(...s.ll));return{...s,x:p[0],y:p[1],keys:[s.key],n:1}});
