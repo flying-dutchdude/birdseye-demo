@@ -1072,6 +1072,26 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 #map .sz.on{stroke-width:3;stroke-dasharray:none;fill-opacity:.32}
 .sacard{padding:10px 12px;margin-bottom:8px}.sacard .sah{display:flex;align-items:center;gap:8px;margin-bottom:4px}.sacard p{margin:0 0 6px;font-size:13px;line-height:1.45}
 .sapts{margin:6px 0 0 16px;padding:0;font-size:12px;color:var(--ink2)}
+/* v5.4 roles */
+.rolebtn{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;margin-right:8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 13px/1 var(--ui,inherit);cursor:pointer;white-space:nowrap}
+.rolebtn svg{width:17px;height:17px}.rolebtn i{font-style:normal;color:var(--ink3);font-size:11px}.rolebtn:hover{background:rgba(255,255,255,.08)}
+#oprmenu.rolem{min-width:320px}
+#tspan{margin:0 8px;height:30px;border-radius:9px;border:1px solid var(--line);background:#172131;color:var(--ink);font:600 12.5px/1 inherit;padding:0 6px;cursor:pointer}
+.lrb{margin:0 0 10px;padding:10px 12px;border-color:rgba(92,216,247,.35)!important}.lrb p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}.lrb .lre .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.rseg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.rseg button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}.rseg button.on{border-color:rgba(92,216,247,.6);background:rgba(92,216,247,.1)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.rgrid .card{padding:12px}.rgrid .card>b{display:block;margin-bottom:8px}
+.rchk{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;cursor:pointer}.rchk input{width:16px;height:16px;accent-color:#5cd8f7}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:13px}.rrow select{background:#172131;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.rlay{grid-column:1/-1}.rlay{columns:3 200px}.rlay>b{column-span:all}
+.rh-score #kpis .scb,.rh-score #kpis .tsc{display:none!important}
+.rh-actwatch #kpis [data-tb="act"],.rh-actwatch #kpis [data-tb="watch"]{display:none!important}
+.rh-alerts #kpis [data-tb="alerts"]{display:none!important}
+.rh-wxbtn #kpis [data-tb="wx"]{display:none!important}
+.rh-tab_fl #pnav [data-sb="fl"],.rh-tab_apt #pnav [data-sb="apt"],.rh-tab_ac #pnav [data-sb="ac"],.rh-tab_crew #pnav [data-sb="crew"],.rh-tab_loc #pnav [data-sb="loc"]{display:none!important}
+.rh-kpis .ktiles{display:none!important}
+.rh-tools [data-x="openwhatif"],.rh-tools [data-x="openlog"],.rh-tools [data-x="handover"],.rh-tools [data-x^="openwhatif:"]{display:none!important}
+.rh-reports [data-x^="rpt:"]{display:none!important}
+.rh-raw details.raw{display:none!important}
 </style>
 </head>
 <body>
@@ -2034,7 +2054,8 @@ function hhmm(h,off=0){const d=dAt(h,off);return pad(d.getUTCHours())+':'+pad(d.
 function dayStr(h,off=0){const d=dAt(h,off);return DAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]}
 const utc=h=>dayStr(h)+', '+hhmm(h)+' UTC';
 function ago(h){const a=-h;if(a<1)return'just now';if(a<48)return Math.round(a)+'h ago';if(a<24*45)return Math.round(a/24)+' days ago';return Math.round(a/730)+' months ago'}
-const plus=h=>h<0.5?'Now':'+'+Math.round(h)+'h';
+var TSPAN=72;function hzPlus(h){if(h<0.5)return'Now';if(h<=72)return'+'+Math.round(h)+'h';const d=h/24;if(d<14)return'+'+Math.round(d)+(Math.round(d)===1?' day':' days');if(d<60)return'+'+Math.round(d/7)+' weeks';return'+'+Math.round(d/30.4)+' months'}
+const plus=h=>h<0.5?'Now':h>72?hzPlus(h):'+'+Math.round(h)+'h';
 
 /* ---------- geo ---------- */
 const {W:MW,H:MH,Y84:MY84}=WORLD;const MR=MW/(2*Math.PI);
@@ -2280,17 +2301,17 @@ setInterval(()=>{if(S.t<.5)drawTime()},10000);
 // re-anchor the scenario to real time after a long pause (iPad asleep, app in background)
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>20*60e3)location.reload()});
 if(Date.now()-T0>0)setInterval(()=>{if(Date.now()-T0>3*3600e3&&S.t<.5&&!document.querySelector('#modal.on'))location.reload()},60e3);
-function drawTime(){const t=S.t,fc=t>=.5;const pct=t/72*100;$('#thumb').style.left=pct+'%';$('#tfill').style.width=pct+'%';$('#tl').classList.toggle('fc',fc);$('#trange').value=Math.round(t);
- $('#readout').className='readout'+(fc?' fc':'');$('#readout').innerHTML=fc?`<em>FORECAST</em><b>+${Math.round(t)}h</b><span>${utc(t)}</span>`:`<em>NOW · LIVE</em><b>${liveUTC()} UTC</b><span>${liveLocal()}</span>`;
+function drawTime(){const t=S.t,fc=t>=.5;const pct=t/TSPAN*100;$('#thumb').style.left=pct+'%';$('#tfill').style.width=pct+'%';$('#tl').classList.toggle('fc',fc);$('#trange').value=t;
+ $('#readout').className='readout'+(fc?' fc':'');$('#readout').innerHTML=fc?`<em>FORECAST</em><b>${hzPlus(t)}</b><span>${utc(t)}</span>`:`<em>NOW · LIVE</em><b>${liveUTC()} UTC</b><span>${liveLocal()}</span>`;
  $('#nowBtn').disabled=!fc;drawLegend()}
 let lastPanelT=-1;
-function setT(t,fromPlay){S.t=clamp(t,0,72);drawTime();renderMap();drawTop();const it=Math.round(S.t);if(!fromPlay||it!==lastPanelT){lastPanelT=it;renderPanel(false)}}
+function setT(t,fromPlay){S.t=clamp(t,0,TSPAN);drawTime();renderMap();drawTop();const it=Math.round(S.t);if(!fromPlay||it!==lastPanelT){lastPanelT=it;renderPanel(false)}}
 $('#trange').addEventListener('input',e=>{stopPlay();setT(+e.target.value)});
 $('#nowBtn').addEventListener('click',()=>{stopPlay();setT(0)});
 let playRaf=0,playLast=0;
 function stopPlay(){S.playing=false;cancelAnimationFrame(playRaf);$('#playBtn').innerHTML=IC.play}
-$('#playBtn').addEventListener('click',()=>{if(S.playing){stopPlay();return}if(S.t>=71.9)setT(0);S.playing=true;$('#playBtn').innerHTML=IC.pause;playLast=performance.now();
- const st=now=>{const dt=(now-playLast)/1000;playLast=now;const nt=S.t+dt*7;if(nt>=72){setT(72,true);stopPlay();renderPanel(false);return}setT(nt,true);playRaf=requestAnimationFrame(st)};playRaf=requestAnimationFrame(st)});
+$('#playBtn').addEventListener('click',()=>{if(S.playing){stopPlay();return}if(S.t>=TSPAN-.1)setT(0);S.playing=true;$('#playBtn').innerHTML=IC.pause;playLast=performance.now();
+ const st=now=>{const dt=(now-playLast)/1000;playLast=now;const nt=S.t+dt*7*TSPAN/72;if(nt>=TSPAN){setT(TSPAN,true);stopPlay();renderPanel(false);return}setT(nt,true);playRaf=requestAnimationFrame(st)};playRaf=requestAnimationFrame(st)});
 
 /* ---------- top bar ---------- */
 $('#clientName').textContent=CLIENT.name;
@@ -2345,7 +2366,7 @@ function crewLine(c,t){const p=crewAt(c,t);if(p.air)return`Flying · ${p.tail}`;
 function panelParts(stack,anim){const tv=stack[stack.length-1];let head='',body='';
  const prev=stack[stack.length-2];
  const prevName=prev?({ov:'Overview',sit:SITBY[prev.id]?.short,ac:prev.id,crew:CREWBY[prev.id]?.name,evt:'Event',sig:'Source',site:String(prev.id).includes(',')?'Group':AP[prev.id]?.[0],cty:CBY[prev.id]?.name,exp:'Exposed',city:CITYBY[prev.id]?.city,gnss:'GNSS cell',easa:'EASA',tfr:'TFR',geo:'Outlook',adv:'Advisory',mon:'Monitoring',fl:'Flights'}[prev.v]||'Back'):'';
- head=prev?`<button class="back" data-back>${IC.back}${esc(prevName)}</button><div class="ttl"></div><button class="x" data-home aria-label="Close">${IC.x}</button>`:`<div class="ttl">Global operations</div><span class="pill ${S.t>=.5?'fc':'cy'}" style="margin-right:4px">${S.t>=.5?'Forecast +'+Math.round(S.t)+'h':'Live picture'}</span>`;
+ head=prev?`<button class="back" data-back>${IC.back}${esc(prevName)}</button><div class="ttl"></div><button class="x" data-home aria-label="Close">${IC.x}</button>`:`<div class="ttl">Global operations</div><span class="pill ${S.t>=.5?'fc':'cy'}" style="margin-right:4px">${S.t>=.5?'Forecast '+hzPlus(S.t):'Live picture'}</span>`;
  if(tv.v==='ov')body=vOverview(tv);else if(tv.v==='sit')body=vSit(tv);else if(tv.v==='evt')body=vEvt(tv);else if(tv.v==='sig')body=vSig(tv);else if(tv.v==='ac')body=vAc(tv);else if(tv.v==='crew')body=vCrew(tv);else if(tv.v==='site')body=vSite(tv);else if(tv.v==='cty')body=vCty(tv);else if(tv.v==='exp')body=vExp(tv);else if(tv.v==='city')body=vCity(tv);else if(tv.v==='gnss')body=vGnss(tv);else if(tv.v==='easa')body=vEasa(tv);else if(tv.v==='tfr')body=vTfr(tv);else if(tv.v==='geo')body=vGeo(tv);else if(tv.v==='adv')body=vAdv(tv);else if(tv.v==='mon')body=vMon(tv);
  return{head,body:`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${body}</div>`}}
 function renderPanel(anim){const DH=$('#dhead'),DB=$('#dbody');
@@ -3326,7 +3347,7 @@ PB.addEventListener('click',e=>{if(e.target.closest('[data-locadd]')){e.stopProp
 function showTab(k){closeModal();if(k==='exp'){S.stack=[S.stack[0],{v:'exp'}];renderPanel('in');renderMap();drawSbar();return}
  S.stack=[{v:'ov',tab:k}];PB.scrollTop=0;renderPanel('back');onSelChange(false);drawSbar()}
 function drawTop2(){const t=S.t;const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;
- $('#kpis').innerHTML=`<span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast +'+Math.round(t)+'h':'Live picture'}</span>
+ $('#kpis').innerHTML=`<span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast '+hzPlus(t):'Live picture'}</span>
  <button class="tsc" data-tb="risk" title="Open the situation that drives the overall score">${badge(T.v)}<span><b>${bandWord(T.v)} overall</b><i>Driven by ${esc(T.s.short)}</i></span></button>
  <div class="tat"><button data-tb="act" title="Show the items at act level"><span class="n a">${na}</span><b>Act</b></button><button data-tb="watch" title="Show the items at watch level"><span class="n w">${nw}</span><b>Watch</b></button></div>`;drawSbar()}
 const PNAV=[['brief','SitRep','<path d="M3 13h4l2.2-6 4.3 12 2.4-6H21v-2h-3.7l-2.6-6.4-4.2 11.7L8.4 10.5 6.6 11H3z"/>'],['fl','Flights','<path d="M2.5 19h19v2h-19zM22 9.6c-.2-.8-1-1.3-1.8-1.1L14.9 9.9 8 3.5l-1.9.5 4.1 7.1-5 1.3-2-1.5-1.4.4 2.6 4.5 16.3-4.4c.9-.2 1.4-1 1.3-1.8z"/>'],['ac','Aircraft',null],['crew','Crew',null],['loc','Places','<path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>']];
@@ -3768,7 +3789,7 @@ drawSbar=function(){const el=$('#sbar');if(!el)return;const t=S.t;const tab=S.st
 
 /* ---------- top bar: act and watch ---------- */
 drawTop2=function(){const t=S.t;const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;
- $('#kpis').innerHTML=`<span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast +'+Math.round(t)+'h':'Live picture'}</span>
+ $('#kpis').innerHTML=`<span class="pill tmode ${t>=.5?'fc':'cy'}">${t>=.5?'Forecast '+hzPlus(t):'Live picture'}</span>
  <button class="tsc" data-tb="risk" title="Open the situation that drives the overall score">${badge(T.v)}<span><b>${bandWord(T.v)} overall</b><i>Driven by ${esc(T.s.short)}</i></span></button>
  <div class="aw2"><button data-tb="act" class="a${na?'':' zero'}" title="Items that need action now"><b>${na}</b><span>Act now</span></button><button data-tb="watch" class="w${nw?'':' zero'}" title="Items to keep an eye on"><b>${nw}</b><span>Watch</span></button></div>`;drawSbar()};
 
@@ -4837,8 +4858,113 @@ function saRows(cc){const As=SA_AREAS.filter(A=>A.cc===cc);if(!As.length)return'
  return`<div class="sec">Other authorities<em>FAA · FR · DE</em></div><div class="list">${As.map(A=>`<button class="row" data-nav="sadv:${A.k}"><span class="ez big" style="--c:${EASA_CAT[A.cat][1]}"></span><div class="m"><b>${esc(saName(A))}</b><span>${esc(EASA_CAT[A.cat][0])} · ${A.auth.join(', ')}${saVsEasa(A)==='stricter'?' · stricter than EASA':''}</span></div>${IC.chev}</button>`).join('')}</div>`}
 {const _ve53=vEasa;vEasa=function(tv){const z=CZIBS[tv.id];return _ve53(tv)+(z?z.cc.map(saRows).join(''):'')}}
 /* legend */
-{const _dl53=typeof drawLegend==='function'?drawLegend:null;if(_dl53)drawLegend=function(){_dl53();const L=$('#legend');if(!L||!S.layers.sadv||L.querySelector('.salg'))return;L.insertAdjacentHTML('beforeend',`<div class="r salg"><span class="ez" style="--c:${EASA_CAT.no[1]};border-style:solid"></span>Other authorities, strictest (FAA, FR, DE)</div>`)}}
+{const _dl53=typeof drawLegend==='function'?drawLegend:null;if(_dl53)drawLegend=function(){_dl53();const L=$('#legend .lgb')||$('#legend');if(!L||!S.layers.sadv||L.querySelector('.salg'))return;L.insertAdjacentHTML('beforeend',`<div class="r salg"><span class="ez" style="--c:${EASA_CAT.no[1]};border-style:solid"></span>Other authorities, strictest (FAA, FR, DE)</div>`)}}
 try{drawRail()}catch(e){}
+
+/* =====================================================================
+   v5.4 User roles (executive, security director, operations, pilot)
+   and a timeline that reaches out to 6 months
+   ===================================================================== */
+const SPANS=[[24,'24h'],[72,'72h'],[336,'2 weeks'],[720,'1 month'],[2160,'3 months'],[4380,'6 months']];
+const SPANN=h=>(SPANS.find(x=>x[0]===h)||[h,h+'h'])[1];
+const RINFO=[
+ ['score','Overall risk score','Top bar'],['actwatch','Act and Watch counts','Top bar'],['alerts','Alerts','Top bar'],['wxbtn','WX switch (weather in scores)','Top bar'],
+ ['tab_fl','Flights','Left panel tabs'],['tab_apt','Airports','Left panel tabs'],['tab_ac','Aircraft','Left panel tabs'],['tab_crew','Crew','Left panel tabs'],['tab_loc','Places','Left panel tabs'],
+ ['kpis','Key figures (situations, flights, exposed, disruptions)','Network view'],
+ ['k_sit','Situations','Act and Watch lists'],['k_fl','Flights at risk','Act and Watch lists'],['k_wx','Winter weather','Act and Watch lists'],['k_dis','Airport disruptions','Act and Watch lists'],['k_loc','Places and hotels','Act and Watch lists'],['k_chk','Crew duty','Act and Watch lists'],
+ ['tools','What-if, decision log and handover','Tools'],['reports','PDF reports','Tools'],
+ ['raw','Raw METAR and TAF text','Detail'],['outlook','Long-range outlook (beyond 72 hours)','Timeline']];
+const RLAY0={
+ exec:['sit','apt','dis','easa','sadv','cty'],
+ sec:['sit','ghost','ac','crew','apt','ncity','dis','ntm','gnss','easa','sadv','tfr','adv','mon','cty'],
+ ops:['sit','ghost','trk','ac','crew','apt','dis','wx','ntm','gnss','easa','tfr','firl'],
+ pilot:['sit','trk','ac','apt','wx','ntm','gnss','easa','sadv','tfr','firl','firu']};
+const ROLE0={
+ exec:{n:'Executive',d:'Overall network picture, little detail',maxH:4380,defH:720,off:['wxbtn','tab_fl','tab_ac','tab_crew','k_fl','k_wx','k_chk','tools','raw']},
+ sec:{n:'Security director',d:'Everything, out to 6 months',maxH:4380,defH:72,off:[]},
+ ops:{n:'Operations (OCC)',d:'Operational picture, up to 72 hours',maxH:72,defH:72,off:['outlook']},
+ pilot:{n:'Pilot',d:'Route network and what matters in flight, up to 72 hours',maxH:72,defH:24,off:['tab_crew','tab_loc','kpis','k_loc','k_chk','tools','reports','outlook']}};
+const RKEYS=['exec','sec','ops','pilot'];
+function roleCfg(r){const d=ROLE0[r];const o=((OPS.roles||{})[r])||{};const info={};RINFO.forEach(([k])=>info[k]=o.info&&k in o.info?!!o.info[k]:!d.off.includes(k));
+ const lay={};LRAIL.forEach(([k])=>lay[k]=o.layers&&k in o.layers?!!o.layers[k]:RLAY0[r].includes(k));
+ const maxH=o.maxH||d.maxH;return{...d,maxH,defH:Math.min(o.defH||d.defH,maxH),info,lay}}
+function ROLE(){const r=(OPS.display||{}).role;return ROLE0[r]?r:'sec'}
+function RON(k){return roleCfg(ROLE()).info[k]}
+/* apply: body classes, layers, timeline span */
+function applyRole(full){const c=roleCfg(ROLE());const b=document.body;
+ RINFO.forEach(([k])=>b.classList.toggle('rh-'+k,!c.info[k]));
+ if(full){LRAIL.forEach(([k])=>S.layers[k]=c.lay[k]);setSpan(c.defH,true)}else if(TSPAN>c.maxH)setSpan(c.maxH,true);
+ try{WMEMO.clear()}catch(e){}drawSpanSel();drawRoleBtn()}
+/* the role button next to Settings */
+function drawRoleBtn(){let b=$('#roleBtn');const pb=$('#platBtn');if(!pb)return;if(!b){pb.insertAdjacentHTML('beforebegin','<button id="roleBtn" class="rolebtn" aria-haspopup="menu" title="Switch the user role"></button>');b=$('#roleBtn')}
+ b.innerHTML=`${SV('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>')}<span>${esc(roleCfg(ROLE()).n)}</span><i>▾</i>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#roleBtn');if(!b)return;e.stopPropagation();let m=$('#oprmenu');if(m){const was=m.classList.contains('rolem');m.remove();if(was)return}
+ m=document.createElement('div');m.id='oprmenu';m.className='rolem';m.innerHTML=RKEYS.map(r=>{const c=roleCfg(r);return`<button data-role="${r}" class="${r===ROLE()?'on':''}"><b>${esc(c.n)}</b><span>${esc(c.d)} · timeline up to ${SPANN(c.maxH)}</span></button>`}).join('');
+ document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-320)+'px';m.style.top=(r.bottom+6)+'px';
+ m.addEventListener('click',ev=>{ev.stopPropagation();const x=ev.target.closest('[data-role]');if(!x)return;m.remove();setRole(x.dataset.role)})});
+function setRole(r){if(r===ROLE())return;OPS.display={...(OPS.display||{}),role:r};saveOps();applyRole(true);logAct('Settings',`Switched the view to the ${roleCfg(r).n} role`,'');refreshAll();drawRail();toast(`${roleCfg(r).n} view`)}
+/* timeline span */
+function spanTicks(sp){if(sp<=24)return[0,6,12,18,24].map(h=>[h,h?'+'+h+'h':'Now']);if(sp<=72)return[0,12,24,36,48,60,72].map(h=>[h,h?'+'+h+'h':'Now']);
+ if(sp<=336)return[0,2,4,6,8,10,12,14].map(d=>[d*24,d?'+'+d+'d':'Now']);if(sp<=720)return[0,7,14,21,28].map(d=>[d*24,d?'+'+d/7+'w':'Now']);
+ const n=Math.round(sp/730);return Array.from({length:n+1},(_,i)=>[i*730,i?'+'+i+' mo':'Now'])}
+function setSpan(h,quiet){TSPAN=h;const r=$('#trange');if(r){r.max=h;r.step=h<=72?1:h/730}
+ const tk=$('#ticks');if(tk)tk.innerHTML=spanTicks(h).map(([x,l])=>`<span style="left:${x/h*100}%">${l}</span>`).join('');
+ if(S.t>h)S.t=h;if(!quiet){drawSpanSel();setT(S.t)}else{try{drawTime();drawTgraph()}catch(e){}}}
+function drawSpanSel(){const tb=$('#timebar');if(!tb)return;let s=$('#tspan');if(!s){const ro=$('#readout');(ro||tb).insertAdjacentHTML(ro?'beforebegin':'beforeend','<select id="tspan" aria-label="Timeline length" title="Timeline length"></select>');s=$('#tspan');s.addEventListener('change',()=>{stopPlay();setSpan(+s.value);logAct('Display',`Set the timeline to ${SPANN(+s.value)}`,'')})}
+ const mx=roleCfg(ROLE()).maxH;s.innerHTML=SPANS.filter(x=>x[0]<=mx).map(([h,l])=>`<option value="${h}"${h===TSPAN?' selected':''}>${l}</option>`).join('');s.style.display=mx<=24?'none':''}
+/* long range: each situation settles toward its baseline after 72 hours (analyst judgement) */
+SITS.forEach(s=>{const k=s.score;if(!k||!k.length||k[k.length-1][0]>72)return;const v72=k[k.length-1][1];const lo=Math.min(...k.map(x=>x[1]));
+ const persist=/gnss|cyber|data|phish|border/i.test((s.title||'')+' '+(s.cats||[]).join(' '));const base=persist?Math.max(lo,v72-.6):Math.max(2.5,lo-1.2);
+ [[96,.8],[168,.5],[336,.2],[720,0],[4380,0]].forEach(([h,f])=>k.push([h,+(base+(v72-base)*f).toFixed(2)]))});
+/* long-range events: known or expected dates, planning assumptions */
+const LRD=(iso)=>(Date.parse(iso)-T0)/3600e3;
+const LRE=[
+ {ops:'corvane',d:'2027-01-18',d2:'2027-01-23',v:5.6,ap:'LSZH',t:'World Economic Forum, Davos (expected 18 to 22 Jan)',w:'Airspace restrictions over Graubünden, heavy business aviation demand at Zurich and protests. Dates are a planning assumption.'},
+ {ops:'corvane',d:'2027-02-12',d2:'2027-02-15',v:5.3,ap:'EDDM',t:'Munich Security Conference (expected mid-February)',w:'Security measures and demonstrations around Munich; restrictions possible for business aviation. Dates are a planning assumption.'},
+ {ops:'norra',d:'2027-03-05',d2:'2027-03-09',v:5.4,ap:'EETN',t:'Estonian parliamentary election (first Sunday of March)',w:'Raised risk of disinformation, cyber attacks and hybrid incidents around the vote. Tallinn is on the network.'},
+ {ops:'norra',d:'2027-04-14',d2:'2027-04-20',v:5.2,ap:'EFHK',t:'Finnish parliamentary election (April 2027, date to confirm)',w:'Raised risk of influence operations and hybrid incidents; GNSS and drone activity near the eastern border may increase.'}
+].map(e=>({...e,h:LRD(e.d+'T06:00:00Z'),h2:LRD(e.d2+'T18:00:00Z')})).filter(e=>e.ops===OPR&&e.h2>0);
+const lrOn=h=>LRE.filter(e=>h>=e.h&&h<=e.h2);
+{const _oa54=overallAt;overallAt=function(h){const v=_oa54(h);if(h<=72||!RON('outlook'))return v;return Math.max(v,...lrOn(h).map(e=>e.v))}}
+/* the timeline graph and markers follow the span */
+{const _tg54=drawTgraph;drawTgraph=function(){const g=$('#tgraph');if(!g)return _tg54();const sp=TSPAN;const N=sp<=72?sp+1:73;const step=sp/(N-1);g.setAttribute('viewBox',`0 0 ${N*10} 30`);let b='';
+ for(let i=0;i<N;i++){const h=i*step;let v=overallAt(h);if(step>1)for(const f of[.33,.66])v=Math.max(v,overallAt(Math.min(sp,h+step*f)));const y=30-Math.max(2,clamp((v-3)/6,0,1)*28);b+=`<rect x="${i*10+.5}" y="${y.toFixed(1)}" width="9" height="${(30-y).toFixed(1)}" rx="1.5" fill="${col(v)}" fill-opacity="${h<S.t-.01?.35:.85}"/>`}
+ b+=`<line id="tgcur" x1="${S.t/step*10+5}" x2="${S.t/step*10+5}" y1="0" y2="30" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;g.innerHTML=b;
+ let ev=tlEvents().filter(e=>e.h<=sp);if(sp>72&&RON('outlook'))ev=ev.concat(LRE.filter(e=>e.h<=sp).map(e=>({h:Math.max(e.h,0),c:col(e.v),k:'lr',lr:e,t:`${e.t}: ${f1(e.v)}`})));TEV=ev;
+ const lanes=[];$('#tevs').innerHTML=TEV.map((e,i)=>{let lane=0;while(lanes[lane]!=null&&(e.h-lanes[lane])/sp*100<1.2)lane++;lanes[lane]=e.h;return`<button class="tev" data-tev="${i}" style="left:${(e.h/sp*100).toFixed(2)}%;--c:${e.c};--l:${Math.min(lane,2)}" title="${esc(e.t)}" aria-label="${esc(e.t)}"><i></i></button>`}).join('')}}
+$('#tevs')&&$('#tevs').addEventListener('click',e=>{const b=e.target.closest('[data-tev]');if(!b)return;const x=TEV[+b.dataset.tev];if(!x||x.k!=='lr')return;e.stopPropagation();e.stopImmediatePropagation();stopPlay();setT(Math.max(0,x.lr.h)+1);toast(x.lr.t)},true);
+{const _dt54=drawTime;drawTime=function(){_dt54();try{const c=$('#tgcur');if(c){const sp=TSPAN,N=sp<=72?sp+1:73,step=sp/(N-1);const x=S.t/step*10+5;c.setAttribute('x1',x);c.setAttribute('x2',x)}}catch(e){}}}
+/* beyond 72 hours there is no flight schedule: aircraft, crew and tracks stay off the map */
+function lrHide(fn){return function(){if(S.t<=72)return fn.apply(this,arguments);const k={ac:S.layers.ac,crew:S.layers.crew,trk:S.layers.trk};S.layers.ac=S.layers.crew=S.layers.trk=false;try{return fn.apply(this,arguments)}finally{Object.assign(S.layers,k)}}}
+renderOverlay=lrHide(renderOverlay);if(typeof renderTracks==='function')renderTracks=lrHide(renderTracks);
+/* the Network view explains the outlook mode */
+function lrBanner(){if(S.t<=72)return'';const ev=lrOn(S.t);const nx=LRE.filter(e=>e.h>S.t).slice(0,2);
+ return`<div class="card lrb"><b>Outlook ${esc(hzPlus(S.t))} · ${esc(dayStr(S.t))}</b><p>Beyond 72 hours there is no flight schedule, so flights, aircraft and crew are hidden. Situation scores show where each threat is expected to settle. This is analyst judgement, not a forecast.</p>${RON('outlook')&&ev.length?ev.map(e=>`<p class="lre"><span class="dot" style="background:${col(e.v)}"></span><b>${esc(e.t)}</b> ${esc(e.w)}</p>`).join(''):''}${RON('outlook')&&nx.length?`<p class="cap">Next on the outlook: ${nx.map(e=>esc(e.t)+' ('+esc(hzPlus(e.h))+')').join('; ')}</p>`:''}</div>`}
+{const _pp54=panelParts;panelParts=function(stack,anim){const r=_pp54(stack,anim);if(stack.length===1&&ovTab(stack[0])==='brief'&&S.t>72){const bn=lrBanner();r.body=/^<div[^>]*>/.test(r.body)?r.body.replace(/^(<div[^>]*>)/,'$1'+bn):bn+r.body}return r}}
+/* act and watch follow the role */
+{const _ai54=attItems;attItems=function(){const it=_ai54();const c=roleCfg(ROLE()).info;return it.filter(x=>c['k_'+x.k]!==false)}}
+/* settings: a section to define each role */
+{const i=SECS.findIndex(x=>x[0]==='display');SECS.splice(i+1,0,['roles','User roles'])}
+let RSEL=null;
+function rolesHtml(){const r=RSEL||ROLE();const c=roleCfg(r);const groups=[...new Set(RINFO.map(x=>x[2]))];
+ return`<p class="lead">Choose what each role sees. The role is picked with the button next to Settings. Changes are saved on this device.</p>
+ <div class="seg rseg">${RKEYS.map(k=>`<button data-rlsel="${k}" class="${k===r?'on':''}">${esc(ROLE0[k].n)}${k===ROLE()?' ·  active':''}</button>`).join('')}</div>
+ <div class="rgrid"><div class="card"><b>Timeline</b><label class="rrow">Longest view<select data-rlh="maxH">${SPANS.map(([h,l])=>`<option value="${h}"${h===c.maxH?' selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="rrow">Opens at<select data-rlh="defH">${SPANS.filter(x=>x[0]<=c.maxH).map(([h,l])=>`<option value="${h}"${h===c.defH?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ ${groups.map(g=>`<div class="card"><b>${esc(g)}</b>${RINFO.filter(x=>x[2]===g).map(([k,n])=>`<label class="rchk"><input type="checkbox" data-rli="${k}"${c.info[k]?' checked':''}>${esc(n)}</label>`).join('')}</div>`).join('')}
+ <div class="card rlay"><b>Layers on when the role opens</b>${LRAIL.map(([k,n])=>`<label class="rchk"><input type="checkbox" data-rll="${k}"${c.lay[k]?' checked':''}>${esc(n)}</label>`).join('')}</div></div>
+ <div class="btns"><button class="btn gh" data-rlreset="${r}">Restore defaults for ${esc(ROLE0[r].n)}</button></div>`}
+{const _ds54=drawSettings;drawSettings=function(){try{_ds54()}catch(e){}if(SEC==='roles'){const b=$('#sbody');if(b)b.innerHTML=rolesHtml();const t=$('#stitle');if(t)t.textContent='User roles'}}}
+function rlSave(r,fn){OPS.roles=OPS.roles||{};const o=OPS.roles[r]=OPS.roles[r]||{};fn(o);saveOps();if(r===ROLE())applyRole(false);drawSettings()}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-rlsel]');if(s){RSEL=s.dataset.rlsel;drawSettings();return}
+ const x=e.target.closest('[data-rlreset]');if(x){const r=x.dataset.rlreset;if(OPS.roles)delete OPS.roles[r];saveOps();if(r===ROLE())applyRole(true),refreshAll();drawSettings();toast('Defaults restored')}});
+document.addEventListener('change',e=>{const el=e.target;const r=RSEL||ROLE();
+ if(el.dataset.rli)rlSave(r,o=>{o.info={...(o.info||{}),[el.dataset.rli]:el.checked}});
+ else if(el.dataset.rll)rlSave(r,o=>{o.layers={...(o.layers||{}),[el.dataset.rll]:el.checked}});
+ else if(el.dataset.rlh)rlSave(r,o=>{o[el.dataset.rlh]=+el.value;if(el.dataset.rlh==='maxH'&&(o.defH||ROLE0[r].defH)>+el.value)o.defH=+el.value});
+ else return;if(r===ROLE()){refreshAll();drawRail()}});
+/* start in the stored role */
+applyRole(true);
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
