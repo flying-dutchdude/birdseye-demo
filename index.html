@@ -1145,6 +1145,10 @@ html,body{background:#101925}
 #tl .ticks span{font:500 11.5px/1 var(--mono)!important;color:var(--ink3)!important;text-transform:none}
 #tl .track{background:#1b2838!important}
 #attr{bottom:118px!important}
+/* v5.5.1 lighter map with a vignette, as in AIR */
+#mapwrap{background:radial-gradient(115% 95% at 50% 42%,#192b40 0%,#15273b 45%,#101e2f 80%,#0d1a2a 100%)!important}
+#map .land{fill:#223346!important;stroke:rgba(110,140,168,.55)!important;stroke-width:.6!important}
+#bm::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 95% at 50% 42%,rgba(0,0,0,0) 45%,rgba(6,14,24,.38) 100%)}
 </style>
 </head>
 <body>
@@ -5053,10 +5057,10 @@ function drawTseg(){const tb=$('#timebar');if(!tb)return;let g=$('#tseg');if(!g)
 drawTseg();
 /* basemap: navy land and water to match */
 (function recol(){const go=()=>{if(!(typeof BM!=="undefined"&&BM.map&&BM.ready)){return setTimeout(go,800)}if(BM.recol)return;BM.recol=1;const m=BM.map;try{for(const L of m.getStyle().layers){const id=L.id.toLowerCase();
- if(L.type==='background')m.setPaintProperty(L.id,'background-color','#1d2d40');
- else if(L.type==='fill'&&/water|ocean|sea/.test(id))m.setPaintProperty(L.id,'fill-color','#112030');
- else if(L.type==='fill'&&/land|park|wood|grass|forest|green/.test(id))m.setPaintProperty(L.id,'fill-color','#1f3044');
- else if(L.type==='line'&&/boundary|admin/.test(id))m.setPaintProperty(L.id,'line-color','#3a4f68')}}catch(e){}};go()})();
+ if(L.type==='background')m.setPaintProperty(L.id,'background-color','#223346');
+ else if(L.type==='fill'&&/water|ocean|sea/.test(id))m.setPaintProperty(L.id,'fill-color','#16283c');
+ else if(L.type==='fill'&&/land|park|wood|grass|forest|green/.test(id))m.setPaintProperty(L.id,'fill-color','#25384c');
+ else if(L.type==='line'&&/boundary|admin/.test(id))m.setPaintProperty(L.id,'line-color','#4a647b')}}catch(e){}};go()})();
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
