@@ -1066,6 +1066,12 @@ details.raw code{display:block;margin-top:6px;padding:8px 10px;border-radius:8px
 #pinbox .pink{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pinbox .pink button{height:46px;border-radius:12px;background:rgba(255,255,255,.06);font-size:18px;font-weight:700;color:var(--ink)}#pinbox .pink button:hover{background:rgba(255,255,255,.12)}
 #pinbox .pinx{margin-top:12px;color:var(--ink3);font-size:13px}
 #pinbox .pinc.bad{animation:pinshake .35s}@keyframes pinshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* v5.3 other authorities */
+.sz{stroke-width:1.3;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+.sz .szb{stroke-dasharray:none!important;vector-effect:none!important}
+#map .sz.on{stroke-width:3;stroke-dasharray:none;fill-opacity:.32}
+.sacard{padding:10px 12px;margin-bottom:8px}.sacard .sah{display:flex;align-items:center;gap:8px;margin-bottom:4px}.sacard p{margin:0 0 6px;font-size:13px;line-height:1.45}
+.sapts{margin:6px 0 0 16px;padding:0;font-size:12px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -4718,6 +4724,120 @@ function dgPath(rings){return rings.map(r=>'M'+r.map(p=>{const s=toS(proj(p[0],p
 {const _vn=vNCity;vNCity=function(tv){const c=NCBY[tv.id];if(c)dgLoad(c);const G=c&&DGEO[c.id];let h=_vn(tv);
  const st=G&&G.st==='ok'?`<p class="small m2 dgst">${G.f.length} neighbourhoods on the map, boundaries © OpenStreetMap contributors. Each takes the assessment of the analyst area it lies in; areas without one get the city baseline.</p>`:'<p class="small m2 dgst">No neighbourhood boundaries in OpenStreetMap for this city yet; the map shows approximate areas.</p>';
  return h.replace('<div class="sec">Districts',st+'<div class="sec">Analyst areas')}}
+
+/* =====================================================================
+   v5.3 State advisories: conflict-zone bans and warnings from other
+   aviation authorities (FAA, France DGAC, Germany BMV), strictest per area
+   ===================================================================== */
+const SADV_META={checked:'17 Dec 2026',
+ src:{FAA:'FAA NOTAM Search, KICZ NOTAMs (US operators and US-registered aircraft)',FR:'DGAC AIC A019/26 (19 Nov 2026) and NOTAMs, conflict-zone map of 9 Dec 2026 (French operators and French-registered aircraft)',DE:'BMV Allgemeinverfügungen (German operators and German-registered aircraft)'},
+ name:{FAA:'FAA (United States)',FR:'DGAC (France)',DE:'BMV (Germany)'}};
+const SA_RANK={no:4,lvl:3,part:2,caution:1};
+const SADV=[
+ // FAA, KICZ NOTAMs
+ {a:'FAA',cc:['IR'],cat:'no',ref:'KICZ A0011/24 · SFAR 117',until:'31 Oct 2027',rec:'Prohibited in the Tehran FIR (OIIX).'},
+ {a:'FAA',cc:['IQ'],cat:'lvl',lv:'FL320',ref:'KICZ A0013/24 · SFAR 77',until:'26 Oct 2027',rec:'Prohibited in the Baghdad FIR (ORBB) from the surface up to FL320 (NOTAM limits).'},
+ {a:'FAA',cc:['BY'],cat:'no',ref:'KICZ A0003/22',until:'Permanent',rec:'Prohibited at all altitudes in the Minsk FIR (UMMV).'},
+ {a:'FAA',cc:['UA'],cat:'no',ref:'KICZ A0004/22',until:'Permanent',rec:'Prohibited in the Lviv, Kyiv, Dnipro, Simferopol and Odesa FIRs and the Kyiv UIR.'},
+ {a:'FAA',cc:['RU'],band:160,cat:'no',ref:'KICZ A0005/22',until:'Permanent',rec:'Prohibited at all altitudes in the Moscow, Samara and Rostov-na-Donu FIRs within 160 NM of the borders with Ukraine.'},
+ {a:'FAA',cc:['SO'],cat:'lvl',lv:'FL260',ref:'KICZ A0020/22 · SFAR 107',until:'7 Jan 2027',rec:'Prohibited from the surface up to FL259 in the territory and airspace of Somalia.'},
+ {a:'FAA',cc:['SY'],cat:'no',ref:'KICZ A0012/23 · SFAR 114',until:'30 Dec 2028',rec:'Prohibited in the Damascus FIR (OSTT).'},
+ {a:'FAA',cc:[],buf:'SY',bufkm:370,cat:'caution',ref:'KICZ A0009/18',until:'Permanent',rec:'Exercise caution within 200 NM of the Damascus FIR: military activity, GPS interference, communications jamming and possible errant surface-to-air missiles.',where:'Within 200 NM of Syria'},
+ {a:'FAA',cc:['KP'],cat:'no',ref:'KICZ A0003/24 · SFAR 79',until:'18 Sep 2028',rec:'Prohibited in the Pyongyang FIR (ZKKP).'},
+ {a:'FAA',cc:['YE'],cat:'part',ref:'KICZ A0022/24 · SFAR 115',until:'7 Jan 2028',rec:'Prohibited in specified areas of the Sanaa FIR (OYSC).'},
+ {a:'FAA',cc:['LY'],cat:'no',ref:'KICZ A0005/25 · SFAR 112',until:'20 Mar 2028',rec:'Prohibition against certain flights in the territory and airspace of Libya (all levels in the NOTAM limits).'},
+ {a:'FAA',cc:['AF'],cat:'lvl',lv:'FL320',ref:'KICZ A0007/25 · SFAR 119',until:'25 Jul 2028',rec:'Prohibited in the Kabul FIR (OAKX) from the surface up to FL319.'},
+ {a:'FAA',cc:['ML'],cat:'caution',ref:'KICZ A0023/26',until:'21 Feb 2027',rec:'Exercise caution at all altitudes over Mali: fighting, militant activity and an advanced air defence system.'},
+ {a:'FAA',cc:['HT'],cat:'lvl',lv:'10,000 ft',ref:'KICZ A0046/26',until:'2 Mar 2027',rec:'Prohibited from the surface to 9,999 ft MSL over the defined part of Haiti.'},
+ {a:'FAA',cc:[],gulf:true,cat:'caution',ref:'KICZ A0016/20',until:'Permanent',rec:'Exercise caution over the waters of the Persian Gulf and the Gulf of Oman (Kuwait, Jeddah, Bahrain, Emirates and Muscat FIRs).',where:'Persian Gulf and Gulf of Oman waters'},
+ {a:'FAA',cc:['SA'],cat:'caution',ref:'KICZ A0057/26',until:'10 Mar 2027',rec:'Exercise caution in the Jeddah FIR (OEJD): military activity and GNSS interference.'},
+ {a:'FAA',cc:[],pts:[[20,-115,700,'Mazatlan Oceanic FIR (A0047/26)'],[21.67,-108.38,350,'Mexico FIR, overwater (A0053/26)'],[6.22,-81.1,400,'Panama FIR, Pacific (A0048/26)'],[3.53,-80.08,400,'Bogota FIR, Pacific (A0050/26)'],[0.88,-86.42,500,'Guayaquil FIR, overwater (A0051/26)'],[-3.22,-105.07,700,'No-FIR area XX01 (A0052/26)'],[8,-90.53,500,'Central America FIR, Pacific (A0054/26)']],cat:'caution',ref:'KICZ A0047–A0054/26',until:'13 Mar 2027',rec:'Exercise caution over the eastern Pacific: military activities and GNSS interference.',where:'Eastern Pacific, overwater (areas approximate)'},
+ // France, DGAC
+ {a:'FR',cc:['IR'],cat:'no',ref:'NOTAM F2566/26',until:'13 Jan 2027',rec:'Do not enter any part of Iranian airspace (Tehran FIR).'},
+ {a:'FR',cc:['IQ'],cat:'no',ref:'NOTAM F2567/26',until:'13 Jan 2027',rec:'Do not enter any part of Iraqi airspace (Baghdad FIR).'},
+ {a:'FR',cc:['SA'],cat:'part',ref:'NOTAM F2574/26',until:'13 Jan 2027',rec:'Do not enter the Jeddah FIR, except routes north of the Wejh–Gassim–Dammam line and Red Sea routes west of M999/L677 at FL320 or above, and flights to Jeddah.'},
+ {a:'FR',cc:['OM','AE','QA','KW','BH','JO'],cat:'caution',ref:'NOTAMs F2568–F2573/26',until:'13 Jan 2027',rec:'Heightened vigilance. A robust risk assessment is required before entering the airspace.'},
+ {a:'FR',cc:['ML'],cat:'lvl',lv:'FL320',ref:'NOTAM F2462/26',until:'20 Jan 2027',rec:'Stay at FL320 or above over Mali; do not serve Bamako (GABS) or plan it as an alternate.'},
+ {a:'FR',cc:['LY'],cat:'part',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the Tripoli FIR, except routes M999, G655/M214 and 778 at FL320 or above, after a robust risk assessment.'},
+ {a:'FR',cc:['LB'],cat:'no',ref:'NOTAM F2461/26',until:'23 Feb 2027',rec:'Do not enter, except flights to Beirut (OLBA) approaching and departing over the sea, in full coordination with local ATC and after a risk assessment.'},
+ {a:'FR',cc:['UA','BY'],cat:'no',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the Lviv, Kyiv, Dnipro, Simferopol, Odesa and Minsk FIRs.'},
+ {a:'FR',cc:['RU'],band:200,cat:'no',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the Moscow and Rostov-na-Donu FIRs within 200 NM of the Ukrainian border; extreme caution beyond 200 NM. Russian airspace is also closed to EU operators.'},
+ {a:'FR',cc:['SY'],cat:'no',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter Syrian airspace (Damascus FIR).'},
+ {a:'FR',cc:['AF'],cat:'lvl',lv:'FL320',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL320 or above in the Kabul FIR.'},
+ {a:'FR',cc:['PK'],cat:'lvl',lv:'FL260',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL260 or above in the Lahore and Karachi FIRs.'},
+ {a:'FR',cc:['YE'],cat:'part',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the Sanaa FIR, except maritime routes east of B400 at FL320 or above.'},
+ {a:'FR',cc:['SD'],cat:'no',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the part of the Khartoum FIR over Sudan, and do not plan Sudanese airports as alternates.'},
+ {a:'FR',cc:['SS'],cat:'lvl',lv:'FL260',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL260 or above over South Sudan.'},
+ {a:'FR',cc:['SO'],cat:'lvl',lv:'FL260',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL260 or above in the Mogadishu FIR, except the maritime part north of 11°30′N (vigilance below 5,000 ft).'},
+ {a:'FR',cc:['KP'],cat:'caution',ref:'AIC A019/26',until:'Until further notice',rec:'Heightened vigilance in the Pyongyang FIR, especially its maritime part.'},
+ {a:'FR',cc:['ET'],cat:'part',ref:'AIC A019/26',until:'Until further notice',rec:'FL320 or above around Mekele and in the defined northern area of the Addis Ababa FIR; vigilance below FL320 in the rest.'},
+ {a:'FR',cc:['MD'],cat:'part',ref:'AIC A019/26',until:'Until further notice',rec:'Do not enter the defined eastern part of the Chisinau FIR along the Ukrainian border, and do not plan airports there as alternates.'},
+ {a:'FR',cc:['HT'],cat:'lvl',lv:'FL100',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL100 or above over Haiti and do not serve Port-au-Prince.'},
+ {a:'FR',cc:['MM'],cat:'lvl',lv:'FL260',ref:'AIC A019/26',until:'Until further notice',rec:'Stay at FL260 or above in the Yangon FIR; plan only Yangon (VYYY) as an alternate.'},
+ // Germany, BMV
+ {a:'DE',cc:['UA'],cat:'no',ref:'Allgemeinverfügung 29 Oct 2026',until:'1 Mar 2027',rec:'Flight ban (overflight, take-off and landing) in the Dnipro, Simferopol, Kyiv, Lviv and Odesa FIRs and the Kyiv UIR.'},
+ {a:'DE',cc:['SD'],cat:'no',ref:'Allgemeinverfügung 22 Oct 2026',until:'22 Feb 2027',rec:'Flight ban in the Khartoum FIR and UIR.'},
+ {a:'DE',cc:['YE'],cat:'part',ref:'Allgemeinverfügung 16 Oct 2026',until:'19 Feb 2027',rec:'Flight ban in the Sanaa FIR, except the area east of airway B400 (risk level 1 of 3 there).'}
+];
+SADV.forEach((z,i)=>z.i=i);
+/* one area per country (plus the special shapes), carrying the strictest category */
+const SA_AREAS=(()=>{const m={};SADV.forEach(z=>z.cc.forEach(cc=>{if(z.band)return;(m[cc]=m[cc]||{k:cc,cc,items:[]}).items.push(z)}));
+ const out=Object.values(m);
+ const band=SADV.filter(z=>z.band);if(band.length)out.push({k:'RU-band',cc:'RU',band:Math.max(...band.map(z=>z.band)),items:band});
+ SADV.filter(z=>z.buf||z.gulf||z.pts).forEach(z=>out.push({k:'x'+z.i,special:z,items:[z]}));
+ out.forEach(A=>{A.cat=A.items.reduce((b,z)=>SA_RANK[z.cat]>SA_RANK[b]?z.cat:b,'caution');A.auth=[...new Set(A.items.map(z=>z.a))]});return out})();
+const SA_BY=Object.fromEntries(SA_AREAS.map(A=>[A.k,A]));
+const SA_NM={IR:'Iran',IQ:'Iraq',BY:'Belarus',UA:'Ukraine',RU:'Russia',SO:'Somalia',SY:'Syria',KP:'North Korea',YE:'Yemen',LY:'Libya',AF:'Afghanistan',ML:'Mali',HT:'Haiti',SA:'Saudi Arabia',OM:'Oman',AE:'United Arab Emirates',QA:'Qatar',KW:'Kuwait',BH:'Bahrain',JO:'Jordan',LB:'Lebanon',PK:'Pakistan',SD:'Sudan',SS:'South Sudan',ET:'Ethiopia',MD:'Moldova',MM:'Myanmar'};
+function saName(A){if(A.special)return A.special.where;if(A.band)return'Western Russia, near Ukraine';const c=CBY[A.cc];return c&&c.name?c.name:(SA_NM[A.cc]||A.cc)}
+function saEasa(cc){return CZIBS.map((z,i)=>({z,i})).filter(x=>x.z.cc.includes(cc))}
+/* compare with EASA: stricter, same, or looser */
+function saVsEasa(A){if(!A.cc||A.band)return null;const ez=saEasa(A.cc);const e=ez.length?Math.max(...ez.map(x=>SA_RANK[x.z.cat]||0)):0;const s=SA_RANK[A.cat];return e===0?'only':s>e?'stricter':s<e?'looser':'same'}
+/* drawing (world coordinates, under the overlay) */
+const UA_RU=[[52.1,31.8],[52.35,33.0],[52.3,34.1],[51.5,35.3],[51.2,35.6],[50.4,36.6],[50.3,38.0],[49.9,39.7],[49.0,40.1],[48.3,39.9],[47.85,38.85],[47.1,38.2],[45.4,36.6]];
+function kmW(lat){const a=proj(lat,30),b=proj(lat+1,30);return Math.abs(a[1]-b[1])/111}
+function saPaths(){let h='';const C=k=>EASA_CAT[k][1];
+ if(CGEO.RU)h+=`<defs><clipPath id="saru"><path d="${CGEO.RU}"/></clipPath></defs>`;
+ for(const A of SA_AREAS){const c=C(A.cat);const op=A.cat==='caution'?.1:.2;const at=`class="sz" data-k="sadv" data-id="${A.k}"`;
+  if(A.band){const w=2*A.band*1.852*kmW(50);h+=`<g ${at} clip-path="url(#saru)"><path d="${pathOf(UA_RU.map(p=>proj(...p)))}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" class="szb"/></g>`;continue}
+  const z=A.special;
+  if(z&&z.buf){if(!CGEO[z.buf])continue;const w=2*z.bufkm*kmW(35);h+=`<g ${at}><path d="${CGEO[z.buf]}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-opacity="${op}" stroke-width="${w.toFixed(1)}" stroke-linejoin="round" class="szb"/></g>`;continue}
+  if(z&&z.gulf){h+=`<path ${at} d="${pathOf(GULF_B)}Z" fill="${c}" fill-opacity=".16" stroke="${c}"/>`;continue}
+  if(z&&z.pts){for(const[la,lo,r]of z.pts){const p=proj(la,lo);const rr=r*kmW(la);h+=`<circle ${at} cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="${c}" fill-opacity="${op}" stroke="${c}"/>`}continue}
+  if(!CGEO[A.cc])continue;h+=`<path ${at} d="${CGEO[A.cc]}" fill="${c}" fill-opacity="${op}" stroke="${c}"/>`}
+ return h}
+(function(){const e=$('#easa');if(!e)return;e.insertAdjacentHTML('afterend','<g id="sadv"></g>');$('#sadv').innerHTML=saPaths()})();
+let lastSA='';function paintSadv(){const g=$('#sadv');if(!g)return;const sel=selection().sadv;const k=String(S.layers.sadv)+(sel??'');if(k===lastSA)return;lastSA=k;g.style.display=S.layers.sadv?'':'none';g.querySelectorAll('.sz').forEach(e=>e.classList.toggle('on',sel!=null&&e.dataset.id===sel))}
+/* rail, layer names, defaults */
+{const j=LRAIL.findIndex(x=>x[0]==='easa');LRAIL.splice(j+1,0,['sadv','Other authorities (FAA, France, Germany)',SV('<path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M8.5 12h7M12 8.5v7"/>'),'Conflict-zone bans and warnings from the FAA, France and Germany, strictest per area']);
+ S.layers.sadv=true}
+LAYN.sadv='Other authorities (FAA, France, Germany)';
+{const _ra53=resetAll;resetAll=function(){_ra53();S.layers.sadv=true;renderMap();drawRail()}}
+{const _ro53=renderOverlay;renderOverlay=function(){_ro53();paintSadv()}}
+{const _sel53=selection;selection=function(){const s=_sel53();for(const v of S.stack)if(v.v==='sadv')s.sadv=v.id;return s}}
+{const _tap53=onMapTap;onMapTap=function(target,e){const g=target.closest&&target.closest('[data-k]');
+ if(g&&g.dataset.k==='sadv'){if(cur().v==='sadv')S.stack.pop();nav({v:'sadv',id:g.dataset.id});return}_tap53(target,e)}}
+{const _osc53=onSelChange;onSelChange=function(w){_osc53(w);const tv=cur();if(tv.v!=='sadv')return;const A=SA_BY[tv.id];if(!A)return;
+ const pts=[];if(A.band)UA_RU.forEach(p=>pts.push(proj(p[0]-3,p[1]-4),proj(p[0]+3,p[1]+5)));else if(A.special&&A.special.pts)A.special.pts.forEach(q=>{const p=proj(q[0],q[1]);const r=q[2]*kmW(q[0]);pts.push([p[0]-r,p[1]-r],[p[0]+r,p[1]+r])});else if(A.special&&A.special.gulf)pts.push(...GULF_B);else{const cc=A.cc||A.special.buf;(EZR[cc]||(CGEO[cc]?ringsOf(CGEO[cc]):[])).forEach(r=>pts.push(...r));if(A.special&&A.special.buf){const b=bboxPts(pts);const k=A.special.bufkm*kmW(35);pts.push([b[0]-k,b[1]-k],[b[2]+k,b[3]+k])}}
+ if(pts.length){const b=bboxPts(pts);const p=(b[2]-b[0])*.08;fitBox([b[0]-p,b[1]-p,b[2]+p,b[3]+p],true,20)}}}
+/* the detail view */
+function vSadv(tv){const A=SA_BY[tv.id];if(!A)return'';const c=EASA_CAT[A.cat];const vs=saVsEasa(A);
+ const VS={stricter:'Stricter than EASA',same:'Same level as EASA',looser:'EASA is stricter',only:'No EASA conflict zone here'};
+ const ez=A.cc&&!A.band?saEasa(A.cc):[];
+ const byA=['FAA','FR','DE'].map(a=>({a,zs:A.items.filter(z=>z.a===a)})).filter(x=>x.zs.length);
+ return`<div class="pills"><span class="pill">Other authorities</span>${vs?`<span class="pill"${vs==='stricter'?' style="color:#ff8a8a;border-color:#ff8a8a66"':''}>${VS[vs]}</span>`:''}</div>
+ <h2 class="t">${esc(saName(A))}</h2><p class="sub">Strictest: <b style="color:${c[1]}">${esc(c[0])}</b> · ${A.auth.map(a=>SADV_META.name[a]).join(', ')}</p>
+ ${byA.map(({a,zs})=>`<div class="sec">${esc(SADV_META.name[a])}</div>${zs.map(z=>`<div class="card sacard"><div class="sah"><span class="ez big" style="--c:${EASA_CAT[z.cat][1]}"></span><b>${esc(EASA_CAT[z.cat][0])}${z.lv?' ('+esc(z.lv)+')':''}</b></div><p>${esc(z.rec)}</p><span class="cap">${esc(z.ref)} · valid until ${esc(z.until)}</span>${z.pts?`<ul class="sapts">${z.pts.map(q=>`<li>${esc(q[3])}</li>`).join('')}</ul>`:''}</div>`).join('')}`).join('')}
+ ${ez.length?`<div class="sec">EASA, for comparison</div><div class="list">${ez.map(({z,i})=>`<button class="row" data-nav="easa:${i}"><span class="ez big" style="--c:${EASA_CAT[z.cat][1]}"></span><div class="m"><b>${esc(z.title)}</b><span>${esc(EASA_CAT[z.cat][0])}</span></div>${IC.chev}</button>`).join('')}</div>`:''}
+ <p class="cap">These rules bind operators of that state (and, for the FAA, US-registered aircraft). For an EU operator such as yours, EASA and your own authority apply; other states' bans are a signal of risk, not a rule for you. Checked ${SADV_META.checked}. Sources: ${Object.values(SADV_META.src).map(esc).join('; ')}. The UK shares its conflict-zone advice only with UK operators, so it is not included. Not for flight planning.</p>`}
+{const _pp53=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp53(stack,anim);
+ if(stack.length>1&&tv.v==='sadv')r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${vSadv(tv)}</div>`;
+ const pv=stack[stack.length-2];if(pv&&pv.v==='sadv')r.head=r.head.replace(/Back<\/button>/,'Authorities</button>');return r}}
+/* EASA view and country view: point to the other authorities */
+function saRows(cc){const As=SA_AREAS.filter(A=>A.cc===cc);if(!As.length)return'';
+ return`<div class="sec">Other authorities<em>FAA · FR · DE</em></div><div class="list">${As.map(A=>`<button class="row" data-nav="sadv:${A.k}"><span class="ez big" style="--c:${EASA_CAT[A.cat][1]}"></span><div class="m"><b>${esc(saName(A))}</b><span>${esc(EASA_CAT[A.cat][0])} · ${A.auth.join(', ')}${saVsEasa(A)==='stricter'?' · stricter than EASA':''}</span></div>${IC.chev}</button>`).join('')}</div>`}
+{const _ve53=vEasa;vEasa=function(tv){const z=CZIBS[tv.id];return _ve53(tv)+(z?z.cc.map(saRows).join(''):'')}}
+/* legend */
+{const _dl53=typeof drawLegend==='function'?drawLegend:null;if(_dl53)drawLegend=function(){_dl53();const L=$('#legend');if(!L||!S.layers.sadv||L.querySelector('.salg'))return;L.insertAdjacentHTML('beforeend',`<div class="r salg"><span class="ez" style="--c:${EASA_CAT.no[1]};border-style:solid"></span>Other authorities, strictest (FAA, FR, DE)</div>`)}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
