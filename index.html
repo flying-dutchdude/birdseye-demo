@@ -1147,7 +1147,7 @@ html,body{background:#101925}
 #attr{bottom:118px!important}
 /* v5.5.1 lighter map with a vignette, as in AIR */
 #mapwrap{background:radial-gradient(115% 95% at 50% 42%,#192b40 0%,#15273b 45%,#101e2f 80%,#0d1a2a 100%)!important}
-#map .land{fill:#223346!important;stroke:rgba(110,140,168,.55)!important;stroke-width:.6!important}
+#map .land{fill:#223346!important;stroke:none!important}
 #bm::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 95% at 50% 42%,rgba(0,0,0,0) 45%,rgba(6,14,24,.38) 100%)}
 #map .cty{stroke:rgba(110,140,168,.5)!important}
 #zpan{position:absolute;left:12px;bottom:126px;z-index:6;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:12px;gap:2px;pointer-events:auto}
@@ -5095,7 +5095,7 @@ drawTseg();
  if(L.type==='background')m.setPaintProperty(L.id,'background-color','#223346');
  else if(L.type==='fill'&&/water|ocean|sea/.test(id))m.setPaintProperty(L.id,'fill-color','#16283c');
  else if(L.type==='fill'&&/land|park|wood|grass|forest|green/.test(id))m.setPaintProperty(L.id,'fill-color','#25384c');
- else if(L.type==='line'&&/boundary|admin/.test(id))m.setPaintProperty(L.id,'line-color','#4a647b')}}catch(e){}};go()})();
+ else if(L.type==='line'&&/boundary|admin/.test(id)){m.setPaintProperty(L.id,'line-color','#4a647b');try{const f=m.getFilter(L.id);m.setFilter(L.id,f?['all',f,['!=',['get','maritime'],1]]:['!=',['get','maritime'],1])}catch(e){}}}}catch(e){}};go()})();
 
 /* =====================================================================
    5.6 District areas for every network city when zoomed in, Aware style; map zoom panel
