@@ -1170,6 +1170,11 @@ html,body{background:#101925}
 /* large screen (wide mode): all interface text and panels about 20% smaller, more room for the map */
 #app.wide{--pw:300px;--dw:330px;--th:52px}
 #app.wide :is(#top,#panel,#dpane,#timebar,#legend,#mapctl,#laypop,#zpan,#hint,#lrail,#sbar){zoom:.8}
+/* FIR/UIR boundaries: subtle solid lines (Iz, 17 Dec) */
+.fir.lo{stroke:rgba(139,219,247,.3)!important;stroke-width:.9!important;stroke-dasharray:none!important}
+.fir.up{stroke:rgba(196,150,255,.34)!important;stroke-width:.9!important;stroke-dasharray:none!important}
+.firk{border-top:2px solid rgba(139,219,247,.4)!important}.firk.up{border-top:2px solid rgba(196,150,255,.45)!important}
+.firl text{fill:rgba(150,225,255,.6)!important}
 </style>
 </head>
 <body>
