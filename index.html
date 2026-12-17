@@ -1212,6 +1212,11 @@ html,body{background:#101925}
 #srchR .sr:hover,#srchR .sr:focus{background:rgba(139,219,247,.12);outline:none}
 #srchR .sr b{font-size:13.5px;color:#fff;font-weight:700}#srchR .sr span{font-size:11.5px;color:#8193a8}
 #srchR .srn{padding:8px;color:#8193a8;font-size:13px;margin:0}
+/* 5.9.2 read/unread dot */
+.alr .rdt{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid #5f7690;background:transparent;margin:0 4px 0 0;cursor:pointer;box-sizing:border-box}
+.alr .rdt.u{background:#8bdbf7;border-color:#8bdbf7;box-shadow:0 0 0 3px rgba(139,219,247,.22)}
+.alr .rdt:hover{border-color:#fff;transform:scale(1.15)}
+.alr.new .m b{color:#fff}
 </style>
 </head>
 <body>
@@ -5241,6 +5246,13 @@ function srchOpen(){if($('#srchPop')){srchClose();return}const b=$('#srchBtn');c
 document.addEventListener('click',e=>{if(e.target.closest('#srchBtn')){e.stopPropagation();srchOpen();return}if($('#srchPop')&&!e.target.closest('#srchPop'))srchClose()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#srchPop'))srchClose();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();srchOpen()}});
 try{drawTop()}catch(e){}
+/* 5.9.2 alerts: read/unread toggle per row (filled bright dot = unread, open ring = read) */
+{const _va=vAlerts;vAlerts=function(){let h=_va();
+ h=h.replace(/<button class="row alr( new)?" data-alr="([^"]*)"([^>]*)>(<span class="sv"[^>]*><\/span>)/g,(m,nw,id,rest,sv)=>`<button class="row alr${nw||''}" data-alr="${id}"${rest}>${sv}<span class="rdt${nw?' u':''}" data-rdt="${id}" role="button" tabindex="0" aria-label="${nw?'Mark as read':'Mark as unread'}" title="${nw?'Unread: click to mark as read':'Read: click to mark as unread'}"></span>`).replace(/<i class="ud"><\/i>/g,'')
+  .replace('Opening an alert marks it as read.','Opening an alert marks it as read. Click the dot to switch between read and unread.');return h}}
+window.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-rdt]');if(!d)return;e.stopImmediatePropagation();e.preventDefault();const id=d.dataset.rdt;
+ if(OPS.read[id])delete OPS.read[id];else OPS.read[id]=Date.now();saveOps();WMEMO.clear();drawTop();renderPanel(false)},true);
+document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('[data-rdt]');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}},true);
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
