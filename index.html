@@ -4902,7 +4902,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#roleBtn');if(!b
  m=document.createElement('div');m.id='oprmenu';m.className='rolem';m.innerHTML=RKEYS.map(r=>{const c=roleCfg(r);return`<button data-role="${r}" class="${r===ROLE()?'on':''}"><b>${esc(c.n)}</b><span>${esc(c.d)} · timeline up to ${SPANN(c.maxH)}</span></button>`}).join('');
  document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-320)+'px';m.style.top=(r.bottom+6)+'px';
  m.addEventListener('click',ev=>{ev.stopPropagation();const x=ev.target.closest('[data-role]');if(!x)return;m.remove();setRole(x.dataset.role)})});
-function setRole(r){if(r===ROLE())return;OPS.display={...(OPS.display||{}),role:r};saveOps();applyRole(true);logAct('Settings',`Switched the view to the ${roleCfg(r).n} role`,'');refreshAll();drawRail();toast(`${roleCfg(r).n} view`)}
+function setRole(r){if(r===ROLE())return;OPS.display={...(OPS.display||{}),role:r};saveOps();try{stopPlay()}catch(e){}S.t=0;applyRole(true);setT(0);logAct('Settings',`Switched the view to the ${roleCfg(r).n} role`,'');refreshAll();drawRail();toast(`${roleCfg(r).n} view`)}
 /* timeline span */
 function spanTicks(sp){if(sp<=24)return[0,6,12,18,24].map(h=>[h,h?'+'+h+'h':'Now']);if(sp<=72)return[0,12,24,36,48,60,72].map(h=>[h,h?'+'+h+'h':'Now']);
  if(sp<=336)return[0,2,4,6,8,10,12,14].map(d=>[d*24,d?'+'+d+'d':'Now']);if(sp<=720)return[0,7,14,21,28].map(d=>[d*24,d?'+'+d/7+'w':'Now']);
