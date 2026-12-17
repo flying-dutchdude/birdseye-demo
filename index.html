@@ -1260,6 +1260,13 @@ const CLIENT={name:'Corvane Executive Aviation',short:'Corvane',seg:'Global priv
 
 // code: [name, city, lat, lon, utcOffset, hotel lat, hotel lon, cityKey]
 const AP={
+LFPG:['Paris Charles de Gaulle','Paris',49.0097,2.5479,1,48.86,2.35],
+LFPO:['Paris Orly','Paris',48.7233,2.3794,1,48.86,2.35],
+EDDF:['Frankfurt','Frankfurt',50.0333,8.5706,1,50.11,8.68],
+EDDL:['Düsseldorf','Düsseldorf',51.2895,6.7668,1,51.227,6.774],
+EDDK:['Cologne Bonn','Cologne',50.8659,7.1427,1,50.938,6.96],
+EGLL:['London Heathrow','London area',51.47,-0.4543,1,51.507,-0.128,'LON'],
+EGKK:['London Gatwick','London area',51.1481,-0.1903,1,51.507,-0.128,'LON'],
 EGLF:['Farnborough','London area',51.2758,-0.7763,0,51.296,-0.752,'LON'],
 EGGW:['London Luton','London area',51.8747,-0.3683,0,51.88,-0.42,'LON'],
 LSGG:['Geneva','Geneva',46.2381,6.1090,1,46.207,6.146],
@@ -4801,7 +4808,7 @@ function ncMarks(){const sel=selection();const k=V.k;let h='';const show=S.layer
   const v=cScore(c,t);const lw=c.city.length*6.6+30;const free=isSel||!placed.some(q=>Math.abs(q[0]-p[0])<(lw+q[2])/2+4&&Math.abs(q[1]-p[1])<14);if(free)placed.push([p[0],p[1],lw]);
   h+=`<g class="ncm mk${isSel?' sel':''}" data-k="ncity" data-id="${c.id}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="h" r="14" style="fill:transparent;stroke:none"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="${col(v)}" stroke="#0b1220" stroke-width="1.5"/>${isSel?'<rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)" fill="none" stroke="#fff" stroke-width="1.4"/>':''}${free?`<text x="-10" y="4" text-anchor="end">${esc(c.city)} <tspan fill="${col(v)}">${f1(v)}</tspan></text>`:''}</g>`}
  return h}
-{const _ro5=renderOverlay;renderOverlay=function(){_ro5();ov.insertAdjacentHTML('afterbegin',ntMarks());ov.insertAdjacentHTML('beforeend',ncMarks()+wxMarks())}}
+{const _ro5=renderOverlay;renderOverlay=function(){_ro5();ov.insertAdjacentHTML('afterbegin',ntMarks()+'<g class="ncl">'+ncMarks()+'</g>');ov.insertAdjacentHTML('beforeend',wxMarks())}}
 {const _sel5=selection;selection=function(){const s=_sel5();for(const v of S.stack){if(v.v==='ncity'){s.ncity=v.id;s.di=v.di}if(v.v==='whatif')s.site=WIF.ap}return s}}
 {const _tap5=onMapTap;onMapTap=function(target,e){const g=target.closest&&target.closest('[data-k]');if(g){const k=g.dataset.k,id=g.dataset.id;
   if(k==='ncity'){if(cur().v==='ncity')S.stack.pop();nav({v:'ncity',id});return}
@@ -5011,7 +5018,7 @@ const RINFO=[
  ['raw','Raw METAR and TAF text','Detail'],['outlook','Long-range outlook (beyond 72 hours)','Timeline']];
 const RLAY0={
  exec:['sit','apt','dis','easa','sadv','cty'],
- sec:['sit','ghost','ac','crew','apt','ncity','dis','ntm','gnss','easa','sadv','tfr','adv','mon','cty'],
+ sec:['sit','ghost','ac','crew','apt','dis','ntm','gnss','easa','sadv','tfr','adv','mon','cty'],
  ops:['sit','ghost','trk','ac','crew','apt','dis','wx','ntm','gnss','easa','tfr','firl'],
  pilot:['sit','trk','ac','apt','wx','ntm','gnss','easa','sadv','tfr','firl','firu']};
 const ROLE0={
@@ -5020,6 +5027,7 @@ const ROLE0={
  ops:{s:'OCC',n:'Operations (OCC)',d:'Operational picture, up to 72 hours',maxH:72,defH:72,off:['outlook']},
  pilot:{s:'CREW',n:'Flight crew (pilot)',d:'Route network and what matters in flight, up to 72 hours',maxH:72,defH:24,off:['tab_crew','tab_loc','kpis','k_loc','k_chk','tools','reports','outlook']}};
 const RKEYS=['exec','sec','ops','pilot'];
+if(!(OPS.display||{}).nc59){for(const r in (OPS.roles||{}))if(OPS.roles[r]&&OPS.roles[r].layers)delete OPS.roles[r].layers.ncity;OPS.display={...(OPS.display||{}),nc59:1};try{saveOps()}catch(e){}}
 function roleCfg(r){const d=ROLE0[r];const o=((OPS.roles||{})[r])||{};const info={};RINFO.forEach(([k])=>info[k]=o.info&&k in o.info?!!o.info[k]:!d.off.includes(k));
  const lay={};LRAIL.forEach(([k])=>lay[k]=o.layers&&k in o.layers?!!o.layers[k]:RLAY0[r].includes(k));
  const maxH=o.maxH||d.maxH;return{...d,maxH,defH:Math.min(o.defH||d.defH,maxH),info,lay}}
@@ -5146,8 +5154,8 @@ drawTseg();
 const DEEPK=28;
 function dgVisible(c){const p=toS(proj(c.ll[0],c.ll[1]));const m=Math.max(MWd,MHd)*1.2;return p[0]>-m&&p[1]>-m&&p[0]<MWd+m&&p[1]<MHd+m}
 {const _nm=ncMarks;ncMarks=function(){const sel=selection();const k=V.k;const show=S.layers.ncity;const t=S.t;
- const cs=show?netCities():sel.ncity?[NCBY[sel.ncity]]:[];let base=_nm().replace(/<g class="dpoly mk"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g class="dlab">[\s\S]*?<\/g>/g,'');let poly='',lab='';
- for(const c of cs){const isSel=sel.ncity===c.id;if(!(isSel||show&&k>=DEEPK))continue;if(typeof DGEO_RAW==='undefined'||!DGEO_RAW[c.id])continue;if(!dgVisible(c))continue;
+ const cs=show?netCities():sel.ncity?[NCBY[sel.ncity]]:[];let base=_nm().replace(/<g class="dpoly mk"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g class="dlab">[\s\S]*?<\/g>/g,'');if(!show)base=base.replace(/<g class="dmk mk"[^>]*>[\s\S]*?<\/g>/g,'');let poly='',lab='';
+ for(const c of cs){const isSel=sel.ncity===c.id;if(!(show&&(isSel||k>=DEEPK)))continue;if(typeof DGEO_RAW==='undefined'||!DGEO_RAW[c.id])continue;if(!dgVisible(c))continue;
   dgLoad(c);const G=DGEO[c.id];if(!G||G.st!=='ok')continue;
   base=base.replace(new RegExp('<g class="dmk mk" data-k="dist" data-id="'+c.id+':\\d+">.*?</g>','g'),'');
   for(const f of G.f){const v=dgScore(c,f,t);const on=isSel&&sel.di!=null&&f.di===sel.di;const an=f.di!=null;
