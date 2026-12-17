@@ -1187,6 +1187,8 @@ html,body{background:#101925}
 /* overview tiles: clearer frames (Iz, 17 Dec) */
 .ktile{background:#131d2a!important;border:1px solid #34485f!important}
 .ktile:hover{background:#18263a!important;border-color:#4a6683!important}
+/* airborne aircraft: dark disc with status ring so en-route flights stand out */
+#map .ac .acbg{fill:rgba(11,18,32,.88);stroke-width:1.6;vector-effect:non-scaling-stroke}
 </style>
 </head>
 <body>
@@ -2062,6 +2064,16 @@ SCN_FLEET.forEach(([tail,type])=>{const roles=TYPES[type].roles?[...TYPES[type].
 for(const[id,r,ap]of STANDBY){const[f,l]=_nm();DEF_CREW.push(crewProfile({id,name:f+' '+l,role:r,ap,standby:true,leak:LEAK.standby.includes(id)},f,l,DEF_CREW.length))}
 /* once the fleet, crew or schedule has been edited, the stored copy replaces the scenario.
    Scenario flights keep moving with the clock (rel, scenario hours); flights entered or changed by hand are fixed in UTC (abs). */
+/* v5.7.3: busier Corvane demo schedule. Adds out-and-back legs in the gaps of each scenario aircraft (illustrative), so more flights are en route at any time. */
+if(!NORRA){(function(){const R=Math.PI/180;const km=(a,b)=>{const d1=(b[0]-a[0])*R,d2=(b[1]-a[1])*R;const h=Math.sin(d1/2)**2+Math.cos(a[0]*R)*Math.cos(b[0]*R)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+ const ll=k=>[AP[k][2],AP[k][3]];const keys=Object.keys(AP).filter(k=>!/^EF|^EE|^EV|^EY/.test(k)||k==='EFHK');
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(const f of FLEET){const spd=((TYPES[f[1]]||{}).spd)||800;const legs=f[3].slice().sort((a,b)=>a[2]-b[2]);const out=[];let at=legs.length?legs[0][0]:f[2];let free=-7-rnd()*3;
+  const fill=(until,stay)=>{let guard=0;while(guard++<6){const c=keys.filter(k=>k!==at&&AP[k]&&(()=>{const d=km(ll(at),ll(k));return d>350&&d<Math.min(2600,spd*3.2)})());if(!c.length)return;const d=c[Math.floor(rnd()*c.length)];const dur=km(ll(at),ll(d))/spd+.35;
+    const dep=free+1.5+rnd()*6;const back=dep+dur+2.5+rnd()*4;if(back+dur+1.5>until)return;out.push([at,d,+dep.toFixed(2)],[d,at,+back.toFixed(2)]);free=back+dur}};
+  for(const L of legs){if(L[0]===at)fill(L[2]-1.5);const dur=km(ll(L[0]),ll(L[1]))/spd+.35;free=Math.max(free,L[2]+dur);at=L[1];out.push(L)}
+  fill(74);f[3]=out.sort((a,b)=>a[2]-b[2])}})()}
+
 const REN=OPS.ren||{},GONE=new Set(OPS.gone||[]);
 if(OPS.fleet){FLEET.length=0;for(const a of OPS.fleet){const legs=(OPS.flights||[]).filter(f=>f.tail===a.tail&&AP[f.f]&&AP[f.t]).map(f=>f.abs!=null?[f.f,f.t,(f.abs-T0)/3600e3+H0,true]:[f.f,f.t,f.rel]).sort((x,y)=>x[2]-y[2]);FLEET.push([a.tail,a.type,AP[a.base]?a.base:'EGLF',legs])}}
 const CREW_SRC=OPS.crew||DEF_CREW;
@@ -2321,8 +2333,8 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=lab
  // airborne aircraft
  for(const{a,e,st}of air){const p=toS(proj(e.pos.lat,e.pos.lon)),q=toS(proj(e.pos.q[0],e.pos.q[1]));if(p[0]<-30||p[1]<-30||p[0]>MWd+30||p[1]>MHd+30)continue;
   const ang=Math.atan2(q[0]-p[0],-(q[1]-p[1]))/RAD;const isSel=sel.ac===a.tail;const dim=(selSitAssets&&!selSitAssets.has(a.tail))||(sel.ac&&!isSel);
-  const lab=(k>2.4||isSel)?`<g class="acl"><text x="15" y="4">${a.tail}</text></g>`:'';
-  h+=`<g class="ac mk" data-k="ac" data-id="${a.tail}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" opacity="${dim?.35:1}"><circle class="h" r="20"/>${isSel?'<circle class="sel-ring" r="17"/>':''}<g transform="rotate(${ang.toFixed(0)}) translate(-11 -11) scale(.92)" fill="${STC[st]}">${IC.plane.replace('<path','<path')}</g>${lab}</g>`}
+  const lab=(k>1.1||isSel)?`<g class="acl"><text x="17" y="4">${a.tail}</text></g>`:'';
+  h+=`<g class="ac mk" data-k="ac" data-id="${a.tail}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" opacity="${dim?.35:1}"><circle class="h" r="20"/><circle class="acbg" r="13.5" stroke="${STC[st]}"/>${isSel?'<circle class="sel-ring" r="17"/>':''}<g transform="rotate(${ang.toFixed(0)}) translate(-11 -11) scale(.92)" fill="${STC[st]}">${IC.plane.replace('<path','<path')}</g>${lab}</g>`}
  // city and airport markers
  if(S.layers.city&&(k>=.85||sel.city||sel.cty)){for(const c of CITIES){if(sel.cty&&k<.85&&c.cc!==sel.cty)continue;if(typeof aptHide==='function'&&aptHide(c))continue;let p=toS(proj(...c.ll));if(p[0]<-40||p[1]<-40||p[0]>MWd+40||p[1]>MHd+40)continue;const hit=cl.some(q=>Math.abs(q.x-p[0])<48&&Math.abs(q.y-p[1])<22);const dy=hit?26:0;const isSel=sel.city===c.id;const col1=col(c.score);
   h+=`<g class="cm mk${isSel?' sel':''}" data-k="city" data-id="${c.id}" transform="translate(${p[0].toFixed(1)} ${(p[1]+dy).toFixed(1)})"><circle class="h" r="20"/>${dy?`<line y1="${-dy+12}" y2="-7" stroke="rgba(255,255,255,.35)"/>`:''}<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${col1}" stroke="#0b1220" stroke-width="1.5"/>${isSel?'<rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="none" stroke="#fff" stroke-width="1.5"/>':''}<text class="cml" x="12" y="5">${c.icao||c.iata} <tspan fill="${col1}">${f1(c.score)}</tspan></text></g>`}}
