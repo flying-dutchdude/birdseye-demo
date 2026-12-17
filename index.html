@@ -4838,6 +4838,7 @@ function saRows(cc){const As=SA_AREAS.filter(A=>A.cc===cc);if(!As.length)return'
 {const _ve53=vEasa;vEasa=function(tv){const z=CZIBS[tv.id];return _ve53(tv)+(z?z.cc.map(saRows).join(''):'')}}
 /* legend */
 {const _dl53=typeof drawLegend==='function'?drawLegend:null;if(_dl53)drawLegend=function(){_dl53();const L=$('#legend');if(!L||!S.layers.sadv||L.querySelector('.salg'))return;L.insertAdjacentHTML('beforeend',`<div class="r salg"><span class="ez" style="--c:${EASA_CAT.no[1]};border-style:solid"></span>Other authorities, strictest (FAA, FR, DE)</div>`)}}
+try{drawRail()}catch(e){}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
