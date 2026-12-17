@@ -1175,6 +1175,15 @@ html,body{background:#101925}
 .fir.up{stroke:rgba(196,150,255,.34)!important;stroke-width:.9!important;stroke-dasharray:none!important}
 .firk{border-top:2px solid rgba(139,219,247,.4)!important}.firk.up{border-top:2px solid rgba(196,150,255,.45)!important}
 .firl text{fill:rgba(150,225,255,.6)!important}
+/* 5.7 hover read-outs */
+#htip{position:fixed;z-index:9999;display:none;pointer-events:none;background:#0d1724;border:1px solid #2c3d55;border-radius:10px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12px;color:#cfd8e3;max-width:260px}
+#htip .ht1{font-size:11px;color:#8193a8;font-weight:600}#htip .ht1 em{font-style:normal}
+#htip .ht2{display:flex;align-items:baseline;gap:6px;margin-top:3px}#htip .ht2 b{font-size:18px;font-weight:800}#htip .ht2 span{font-weight:700;color:#fff}
+#htip .ht3{margin-top:3px;color:#e6edf5}#htip .ht4{margin-top:2px;font-size:11px;color:#8193a8}
+#tgraph rect.hv{fill-opacity:1!important;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.strip.sx{gap:1px}.strip.sx i{cursor:default}.strip.sx i:hover{filter:brightness(1.35)}
+.stlg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:var(--ink4,#8193a8)}
+.stlg span{display:inline-flex;align-items:center;gap:5px}.stlg i{width:10px;height:10px;border-radius:2px;display:inline-block}
 </style>
 </head>
 <body>
@@ -5115,6 +5124,33 @@ function zoomNet(){const L=netAps().map(x=>AP[x.ic]).filter(Boolean);if(!L.lengt
  z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('wheel',e=>e.stopPropagation());
  $('#mapwrap').appendChild(z)}
 try{renderMap()}catch(e){}
+
+/* =====================================================================
+   5.7 Hover read-outs: timeline bars and exposure strips
+   ===================================================================== */
+const HTIP=document.createElement('div');HTIP.id='htip';document.body.appendChild(HTIP);
+function htipShow(html,x,y,above){HTIP.innerHTML=html;HTIP.style.display='block';const w=HTIP.offsetWidth,hh=HTIP.offsetHeight;let l=Math.min(innerWidth-w-8,Math.max(8,x-w/2));let t=above?y-hh-10:y+14;if(t<8)t=y+14;HTIP.style.left=l+'px';HTIP.style.top=t+'px'}
+function htipHide(){HTIP.style.display='none'}
+function whenLbl(h){return(h<0.5?'Now':hzPlus(h))+' · '+UTCD(Date.now()+h*36e5)+' UTC'}
+/* timeline: RiskScore per bar */
+function tgBar(i){const sp=TSPAN;const N=sp<=72?sp+1:73;const step=sp/(N-1);const h=i*step;let v=overallAt(h),hv=h;
+ if(step>1)for(const f of[.33,.66]){const hx=Math.min(sp,h+step*f);const x=overallAt(hx);if(x>v){v=x;hv=hx}}
+ let top=null,tv=0;for(const s of SITS){const x=sitScore(s,hv);if(x>tv){tv=x;top=s}}let lr=null;if(hv>72&&typeof lrOn==='function'&&RON('outlook'))for(const e of lrOn(hv))if(e.v>tv){tv=e.v;lr=e}
+ return{h,v,step,drv:lr?lr.t:top?top.short||top.title:null}}
+{const tl=$('#tl');if(tl){let last=-1;
+ tl.addEventListener('mousemove',e=>{if(e.target.closest('.tev')){htipHide();return}const r=tl.getBoundingClientRect();const sp=TSPAN;const N=sp<=72?sp+1:73;const i=clamp(Math.floor((e.clientX-r.left)/r.width*N),0,N-1);
+  const b=tgBar(i);const rs=$('#tgraph').querySelectorAll('rect');if(last!==i){rs.forEach((x,j)=>x.classList.toggle('hv',j===i));last=i}
+  htipShow(`<div class="ht1">${esc(whenLbl(b.h))}${b.step>1?` <em>to ${esc(hzPlus(b.h+b.step))}</em>`:''}</div><div class="ht2"><b style="color:${col(b.v)}">${f1(b.v)}</b><span>${bandWord(b.v)}</span></div>${b.drv?`<div class="ht3">Highest: ${esc(b.drv)}</div>`:''}<div class="ht4">${b.step>1?'Peak RiskScore in this period':'Overall RiskScore, highest situation'}</div>`,r.left+(i+.5)/N*r.width,r.top,true)});
+ tl.addEventListener('mouseleave',()=>{htipHide();last=-1;$('#tgraph').querySelectorAll('rect.hv').forEach(x=>x.classList.remove('hv'))})}}
+/* exposure strips: one cell per hour, with a legend and a hover read-out */
+strip=function(series,t){const cells=series.slice(0,72).map((e,h)=>{const on=e.s>0;const b=on&&e.by[0];
+  const tip=on?`${f1(e.s)}|${bandWord(e.s)}|${b.why}|${b.sit.short||b.sit.title}`:'';
+  return`<i data-sh="${h}" data-st="${esc(tip)}" style="background:${on?col(e.s):'rgba(255,255,255,.1)'}"></i>`}).join('');
+ return`<div class="strip sx">${cells}</div><div class="stripax"><span>Now</span><span>+24h</span><span>+48h</span><span>+72h</span></div><div class="stlg"><span><i style="background:rgba(255,255,255,.14)"></i>Not exposed</span><span><i style="background:${col(3)}"></i>Low</span><span><i style="background:${col(5)}"></i>Moderate</span><span><i style="background:${col(7)}"></i>High</span><span><i style="background:${col(9)}"></i>Severe</span></div>`};
+document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.strip.sx i');if(!c)return;const h=+c.dataset.sh;const r=c.getBoundingClientRect();const p=c.dataset.st?c.dataset.st.split('|'):null;
+ htipShow(`<div class="ht1">${esc(whenLbl(h))}</div>${p?`<div class="ht2"><b style="color:${col(+p[0])}">${p[0]}</b><span>${esc(p[1])}</span></div><div class="ht3">${esc(p[2])}</div><div class="ht4">${esc(p[3])}</div>`:'<div class="ht3">Not exposed: outside every situation area this hour</div>'}`,r.left+r.width/2,r.top,true)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.strip.sx i')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.strip.sx i')))htipHide()});
+document.addEventListener('scroll',htipHide,true);
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
