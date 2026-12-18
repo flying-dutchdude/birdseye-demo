@@ -5853,6 +5853,11 @@ $('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-thr]');
 $('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-tr="all"]');if(!b)return;if(thOn()){OPS.tune={};loadTH();WMEMO.clear();refreshAll();const sb=$('#sbody');if(sb&&SEC==='tune'){const st=sb.scrollTop;sb.innerHTML=tuneHtml();sb.scrollTop=st}}},false);
 {const _vb15=vBrief;vBrief=function(){let h=_vb15();if(thOn()&&!/tnote/.test(h))h=`<button class="tnote" data-x="set:tune"><b>Operator tuning active</b><span>Watch from ${TH.w} · act from ${TH.a}</span></button>`+h;else if(thOn())h=h.replace(/(<button class="tnote"[^>]*><b>Operator tuning active<\/b><span>)/,`$1Watch from ${TH.w} · act from ${TH.a} · `);return h}}
 
+/* ---------- v5.15: situation label on its most affected site when the anchor sits away from every zone ---------- */
+for(const s of SITS){if(s.geo===false||!s.zones||!s.zones.length||!s.anchor)continue;try{const Z=s.zones.map(z=>({z,c:zC(z)}));const near=Math.min(...Z.map(x=>hav(s.anchor[0],s.anchor[1],x.c[0],x.c[1])));
+ if(near>120){const best=Z.sort((a,b)=>(b.z.w||0)-(a.z.w||0))[0];s._anchor0=s.anchor;s.anchor=[best.c[0],best.c[1]]}}catch(e){}}
+try{renderMap()}catch(e){}
+
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
 window.addEventListener('resize',()=>{resize();applyView()});
