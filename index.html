@@ -1292,6 +1292,14 @@ html,body{background:#101925}
 .thbar span{position:absolute;top:11px;transform:translateX(-50%);font:700 11px var(--disp);color:var(--ink3)}
 .thl{width:78px;flex:none;color:var(--ink2,var(--ink))}.thv{width:28px;text-align:right;font:800 12.5px var(--disp);color:var(--ink)}
 .trow.thr .tsl{margin-top:4px}
+/* v5.16 */
+#mchips{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:8px;white-space:nowrap}
+.mchip{display:flex;align-items:center;gap:7px;padding:6px 8px 6px 11px;border-radius:999px;background:rgba(16,25,37,.88);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:12.5px;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mchip svg{width:16px;height:16px;color:var(--c)}.mchip b{font:800 13.5px var(--disp)}.mchip span{color:var(--ink3)}
+.mchip em{font-style:normal;font-size:11px;font-weight:700;color:#ff8a7d}
+.mchip i{font:800 11.5px/1 var(--disp);font-style:normal;color:#10151c;background:var(--c);padding:4px 6px;border-radius:999px}
+.mchip:hover{border-color:var(--c)}
+.stag{display:table;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -2469,7 +2477,7 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=lab
  if(S.layers.city&&(k>=.85||sel.city||sel.cty)){for(const c of CITIES){if(sel.cty&&k<.85&&c.cc!==sel.cty)continue;if(typeof aptHide==='function'&&aptHide(c))continue;let p=toS(proj(...c.ll));if(p[0]<-40||p[1]<-40||p[0]>MWd+40||p[1]>MHd+40)continue;const hit=cl.some(q=>Math.abs(q.x-p[0])<48&&Math.abs(q.y-p[1])<22);const dy=hit?26:0;const isSel=sel.city===c.id;const col1=col(c.score);
   h+=`<g class="cm mk${isSel?' sel':''}" data-k="city" data-id="${c.id}" transform="translate(${p[0].toFixed(1)} ${(p[1]+dy).toFixed(1)})"><circle class="h" r="20"/>${dy?`<line y1="${-dy+12}" y2="-7" stroke="rgba(255,255,255,.35)"/>`:''}<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${col1}" stroke="#0b1220" stroke-width="1.5"/>${isSel?'<rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="none" stroke="#fff" stroke-width="1.5"/>':''}<text class="cml" x="12" y="5">${c.icao||c.iata} <tspan fill="${col1}">${f1(c.score)}</tspan></text></g>`}}
  // situation badges
- if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){if(s.geo===false)continue;const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,15)+10;bs.push({s,sc,x:p[0],y:p[1],w:60+lw*2,members:[s]})}
+ if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){if(s.geo===false||s.multi)continue;const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,15)+10;bs.push({s,sc,x:p[0],y:p[1],w:60+lw*2,members:[s]})}
   bs.sort((a,b)=>b.sc-a.sc);const placed=[];
   for(const b of bs){if(sel.sit&&b.s.id===sel.sit){placed.push(b);continue}const o=placed.find(p=>!(sel.sit&&p.s.id===sel.sit)&&Math.abs(p.x-b.x)<(p.w+b.w)/2+6&&Math.abs(p.y-b.y)<36);if(o){o.members.push(b.s)}else placed.push(b)}
   for(const b of placed){const isSel=sel.sit===b.s.id;const dim=sel.sit&&!isSel;const multi=b.members.length>1;
@@ -5857,6 +5865,23 @@ $('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-tr="all
 for(const s of SITS){if(s.geo===false||!s.zones||!s.zones.length||!s.anchor)continue;try{const Z=s.zones.map(z=>({z,c:zC(z)}));const near=Math.min(...Z.map(x=>hav(s.anchor[0],s.anchor[1],x.c[0],x.c[1])));
  if(near>120){const best=Z.sort((a,b)=>(b.z.w||0)-(a.z.w||0))[0];s._anchor0=s.anchor;s.anchor=[best.c[0],best.c[1]]}}catch(e){}}
 try{renderMap()}catch(e){}
+
+/* ---------- v5.16: multi-site situations off the map as single markers; two map chips; Situations filter ---------- */
+for(const s of SITS)s.multi=s.geo!==false&&((s.cats||[]).includes('Multi-site')||new Set((s.zones||[]).map(z=>z.ap).filter(Boolean)).size>=3);
+const msAll=()=>{const S_=SITS.filter(s=>s.multi).map(s=>({s,v:sitWin(s).v}));return{S:S_,n:S_.length,m:Math.max(0,...S_.map(x=>x.v)),na:S_.filter(x=>x.v>=TH.a).length}};
+let SITF='all';
+const SITFS=[['all','All',()=>1],['loc','Single location',s=>s.geo!==false&&!s.multi],['multi','Multi-site',s=>s.multi],['nol','No location (cyber)',s=>s.geo===false]];
+function chipHtml(k,X,label,icon){return`<button class="mchip" data-mchip="${k}" style="--c:${col(X.m)}" title="Open ${label}">${svgI(icon)}<b>${X.n}</b><span>${label}</span>${X.na?`<em>${X.na} act</em>`:''}<i>${f1(X.m)}</i></button>`}
+drawCybChip=function(){const w=$('#mapwrap');if(!w)return;const old=$('#cybp');if(old)old.remove();let el=$('#mchips');if(!el){w.insertAdjacentHTML('beforeend','<div id="mchips"></div>');el=$('#mchips')}
+ const C=cybAll(),M=msAll();el.innerHTML=chipHtml('cyb',C,'cyber threats','<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm0 2.2L6 6.4V11c0 3.9 2.5 7.4 6 8.8 3.5-1.4 6-4.9 6-8.8V6.4z"/>')+(M.n?chipHtml('multi',M,'multi-site threats','<path d="M6 3a3 3 0 110 6 3 3 0 010-6zm12 0a3 3 0 110 6 3 3 0 010-6zM12 13a3 3 0 110 6 3 3 0 010-6zM7.5 8.5l3.3 5M16.5 8.5l-3.3 5" stroke="currentColor" stroke-width="1.5" fill="currentColor"/>'):'')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mchip]');if(!b)return;e.stopPropagation();if(b.dataset.mchip==='cyb')showTab('cyb');else{SITF='multi';showTab('sit')}},true);
+{const _vo16=vOverview;vOverview=function(tv){const h=_vo16(tv);if(ovTab(tv)!=='sit')return h;const f=SITFS.find(x=>x[0]===SITF)||SITFS[0];
+ const n=Object.fromEntries(SITFS.map(([k,,p])=>[k,SITS.filter(p).length]));
+ const bar=`<div class="flf sitf">${SITFS.filter(([k])=>k==='all'||n[k]).map(([k,l])=>`<button data-sitf="${k}" class="${SITF===k?'on':''}">${l}<i>${n[k]}</i></button>`).join('')}</div>`;
+ const out=SITF==='all'?h:h.replace(/<button class="scard" data-nav="sit:([^"]+)">[\s\S]*?<\/button>/g,(m,id)=>SITBY[id]&&f[2](SITBY[id])?m:'');
+ return bar+out.replace(/(<button class="scard" data-nav="sit:([^"]+)">[\s\S]*?<h3>)/g,(m,a,id)=>{const s=SITBY[id];return s&&(s.multi||s.geo===false)?a+`<span class="stag">${s.multi?'Multi-site':'No location'}</span>`:a})}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sitf]');if(!b)return;e.stopPropagation();SITF=b.dataset.sitf;renderPanel(false)},true);
+try{drawCybChip();renderMap()}catch(e){}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
