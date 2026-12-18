@@ -5269,6 +5269,8 @@ const HOTELS=[
  {id:'H_HEL_APT',name:'Hilton Helsinki Airport',addr:'Lentäjänkuja 1, Vantaa',city:'Helsinki',cc:'FI',lat:60.3170,lon:24.9680},
  {id:'H_HEL_KAL',name:'Hilton Helsinki Kalastajatorppa',addr:'Kalastajatorpantie 1, Helsinki',city:'Helsinki',cc:'FI',lat:60.1860,lon:24.8640},
  {id:'H_GVA',name:'Hilton Geneva Hotel and Conference Centre',addr:'Route François-Peyrot 34, Le Grand-Saconnex',city:'Geneva',cc:'CH',lat:46.2330,lon:6.1180},
+ {id:'H_AMS_APT',name:'Hilton Amsterdam Airport Schiphol',addr:'Schiphol Boulevard 701, Schiphol',city:'Amsterdam',cc:'NL',lat:52.3086,lon:4.7579},
+ {id:'H_AMS',name:'Hilton Amsterdam',addr:'Apollolaan 138, Amsterdam',city:'Amsterdam',cc:'NL',lat:52.3505,lon:4.8790},
  {id:'H_LHR',name:'London Heathrow Marriott Hotel',addr:'Bath Road, Hayes',city:'London',cc:'GB',lat:51.4810,lon:-0.4260}];
 const hotelMon=h=>MONS().find(m=>m.kind==='place'&&Math.abs(m.lat-h.lat)<1e-3&&Math.abs(m.lon-h.lon)<1e-3);
 {const _si=srchIndex;srchIndex=function(){const L=_si();for(const h of HOTELS)L.push({k:'hotel',id:h.id,t:h.name,s:'Hotel · '+h.city+(hotelMon(h)?' · monitored':' · monitor as crew hotel'),q:[h.name,h.city,'hotel','crew hotel'],ll:[h.lat,h.lon]});return L}}
