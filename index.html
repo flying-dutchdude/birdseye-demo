@@ -5297,6 +5297,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-x="rsalerts"]')
 {const _vm5=vMon;vMon=function(tv){let h=_vm5(tv);if(!tv||!tv.id)return h;const A=(OPS.inj||[]).filter(a=>a.nav==='mon:'+tv.id&&Date.now()-a.at<48*36e5);if(!A.length)return h;
  const c=A.map(a=>`<div class="injc"><span class="k">Act · ${esc(a.kind)} · ${ago(-(Date.now()-a.at)/36e5)||'now'}</span><b>${esc(a.title)}</b><span class="s">${esc(a.sub)}</span><span class="s">Suggested: tell crew at this hotel to stay inside and check in through Aware.</span></div>`).join('');
  const i=h.indexOf('</p>');return i>0?h.slice(0,i+4)+c+h.slice(i+4):c+h}}
+/* 5.10.3 wide mode: a newly opened item always starts at the top (scrollTop is ignored while the pane is hidden) */
+{const _rp=renderPanel;renderPanel=function(anim){_rp(anim);if(anim&&WIDE){const DB=document.getElementById('dbody');if(DB){DB.scrollTop=0;requestAnimationFrame(()=>{DB.scrollTop=0})}}}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
