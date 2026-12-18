@@ -1381,6 +1381,16 @@ html,body{background:#101925}
 
 /* v5.20.3: Birdseye wordmark in house cyan, small caps like the Manukai logo */
 #logo b{font:500 13px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:#66daf4}
+
+/* v5.20.4: tighter top bar so it fits on iPad (Iz) */
+#logo b{letter-spacing:.12em}
+#logo{gap:8px;padding-right:0}
+#top .client{margin-left:-4px}
+#mbtog{margin-left:0}
+#mbtog button{padding:0 11px;justify-content:center}
+#mbtog button svg{display:block}
+#top #roleBtn{margin-right:0!important}
+#top{padding-right:12px}
 </style>
 </head>
 <body>
@@ -6068,7 +6078,7 @@ function drawBoard(){const el=$('#board');if(!el)return;const items=bItems(BCAT)
  <div class="bcols">${G.map(g=>`<section class="bcol" data-bcol="${g.k}"><header><b>${g.n}</b><em>${g.L.length}</em></header><div class="bcl">${g.L.map(bCard).join('')||'<div class="bnone2">Nothing here</div>'}</div></section>`).join('')}</div></div>`}
 function setBoard(on){BOARD=on;let el=$('#board');if(on&&!el){document.body.insertAdjacentHTML('beforeend','<div id="board"></div>');el=$('#board')}
  if(el){const top=$('#top').getBoundingClientRect().bottom;el.style.top=top+'px';el.classList.toggle('on',on)}document.body.classList.toggle('boardon',on);drawMB();if(on)drawBoard()}
-function drawMB(){let t=$('#mbtog');if(!t){const c=document.querySelector('#top .client');if(!c)return;c.insertAdjacentHTML('afterend','<div id="mbtog" role="group" aria-label="View"><button data-mb="map">Map</button><button data-mb="board">Board</button></div>');t=$('#mbtog')}
+function drawMB(){let t=$('#mbtog');if(!t){const c=document.querySelector('#top .client');if(!c)return;c.insertAdjacentHTML('afterend','<div id="mbtog" role="group" aria-label="View"><button data-mb="map" title="Map view" aria-label="Map view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><button data-mb="board" title="Board view (kanban)" aria-label="Board view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="5" height="14" rx="1.2"/><rect x="9.5" y="4" width="5" height="9" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></svg></button></div>');t=$('#mbtog')}
  t.querySelectorAll('[data-mb]').forEach(b=>b.classList.toggle('on',(b.dataset.mb==='board')===BOARD))}
 function setStage(k,st){const old=stOfK(k);if(old===st)return;if(st==='new')delete OPS.stage[k];else OPS.stage[k]=st;saveOps();const n=(STAGES.find(x=>x[0]===st)||[])[1];logAct('Board',`${k} moved to ${n}`,k);drawBoard()}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mb]');if(m){e.stopPropagation();setBoard(m.dataset.mb==='board');return}
