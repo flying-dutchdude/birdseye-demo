@@ -4043,7 +4043,7 @@ drawSbar=function(){const el=$('#sbar');if(!el)return;const t=S.t;const tab=S.st
   ['apt','Airports',`<b>${aps.length}</b> in network`,W(ar,'at risk')],
   ['dis','Disruptions',`<b>${dn}</b> in network`,`<span class="z">${dl.length-dn} elsewhere</span>`],
   ['exp','Exposed now',`<b>${ec.now}</b> aircraft and crew`,`<span class="z">${ec.h72} by +72h</span>`],
-  ['loc','Places',`<b>${MONS().length}</b> monitored`,W(la,la===1?'alert':'alerts')],
+  ['loc','Places',`<b>${MONS().length}</b> monitored`,W(MONS().map(locRisk).filter(x=>x.a||x.w).length,'with alerts')],
   ['duty','Duty of care',`<b>${od}</b> check-ins overdue`,''],
   ['cty','Countries',`<b>${PRES.length}</b> where you operate`,''],
   ['geo','Outlook',`<b>${GEO.length}</b> regional outlooks`,'']];
@@ -4158,7 +4158,7 @@ vBrief=function(){const T=topSit();const it=attItems();const ex=expoWin();
  if(tab==='fl'){const it=attItems();s=`<b>${allLegs().filter(x=>x.L.arr>=0&&x.L.dep<=HZ).length}</b> flights ${fmtHz()}${W(it.filter(x=>x.k==='fl').length,'at risk')}`}
  else if(tab==='ac')s=`<b>${AC.filter(a=>acAt(a,t).air).length}</b> of ${AC.length} aircraft airborne ${t>=.5?'at +'+Math.round(t)+'h':'now'}`;
  else if(tab==='crew'){const od=CREW.filter(c=>c.chkH>12).length;s=`<b>${CREW.filter(c=>crewAt(c,t).air).length}</b> of ${CREW.length} crew flying ${t>=.5?'at +'+Math.round(t)+'h':'now'}${od?` · <button class="lnk" data-sb="duty">${od} check-ins overdue</button>`:''}`}
- else if(tab==='loc'){const la=ALL_AL().filter(x=>x.sev!=='info').length;s=`<b>${MONS().length}</b> places monitored${W(la,la===1?'alert':'alerts')}`}
+ else if(tab==='loc'){const la=ALL_AL().filter(x=>x.sev!=='info').length;s=`<b>${MONS().length}</b> places monitored${W(MONS().map(locRisk).filter(x=>x.a||x.w).length,'with alerts')}`}
  else if(tab==='apt'){const net=new Set(netAps().map(a=>a.ic));const dl=ADIS.filter(disLive);const dn=dl.filter(d=>net.has(d.ic)).length;s=`<button class="lnk" data-sb="dis">Disruptions: ${dn} at your airports, ${dl.length-dn} elsewhere</button>`}
  return s?`<div class="ovsum">${s}</div>`+h:h}}
 
