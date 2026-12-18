@@ -1276,6 +1276,14 @@ html,body{background:#101925}
 .fno{font:800 11px/1 var(--disp);letter-spacing:.03em;color:var(--cyan);background:rgba(139,219,247,.12);padding:2px 5px;border-radius:5px;margin-right:2px;vertical-align:1px}
 .fno.big{font-size:18px;padding:3px 8px;vertical-align:3px}
 .ul{margin:4px 0 0;padding-left:18px}.ul li{margin:2px 0;font-size:13px;line-height:1.4}
+/* v5.14 */
+.fno,.fno.big,.row .m b .fno{display:inline!important;background:none!important;padding:0!important;border-radius:0;color:var(--cyan);font:inherit;font-weight:700;letter-spacing:0;margin-right:4px;vertical-align:baseline}
+.list>.row+.row{border-top:1px solid rgba(255,255,255,.07)}
+#cybp{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:7px;padding:6px 8px 6px 11px;border-radius:999px;background:rgba(16,25,37,.88);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:12.5px;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cybp svg{width:16px;height:16px;color:var(--c)}#cybp b{font:800 13.5px var(--disp)}#cybp span{color:var(--ink3)}
+#cybp em{font-style:normal;font-size:11px;font-weight:700;color:#ff8a7d}
+#cybp i{font:800 11.5px/1 var(--disp);font-style:normal;color:#10151c;background:var(--c);padding:4px 6px;border-radius:999px}
+#cybp:hover{border-color:var(--c)}
 </style>
 </head>
 <body>
@@ -2396,7 +2404,7 @@ const toS=p=>[V.tx+V.k*p[0],V.ty+V.k*p[1]];
 
 function renderZones(){const sel=selection();
  // S4 links
- let l='';const s4=SITBY.S4;if(s4&&S.layers.sit&&(!sel.sit||sel.sit==='S4')){const a=s4.anchor;for(const ap of['EGLF','KTEB','OMDB','VHHH']){const b=hotelLL(ap);const pts=[];for(let i=0;i<=40;i++)pts.push(proj(...slerp(a,b,i/40)));l+=`<path class="lnk${sel.sit==='S4'?'':' dim'}" d="${pathOf(pts)}"/>`}}
+ let l='';const s4=SITBY.S4;if(false&&s4&&S.layers.sit&&(!sel.sit||sel.sit==='S4')){const a=s4.anchor;for(const ap of['EGLF','KTEB','OMDB','VHHH']){const b=hotelLL(ap);const pts=[];for(let i=0;i<=40;i++)pts.push(proj(...slerp(a,b,i/40)));l+=`<path class="lnk${sel.sit==='S4'?'':' dim'}" d="${pathOf(pts)}"/>`}}
  $('#lnks').innerHTML=l}
 function renderTracks(){const sel=selection();let h='';const t=S.t;
  if(S.layers.trk||sel.ac)for(const a of AC){const isSel=sel.ac===a.tail;
@@ -2451,7 +2459,7 @@ function renderOverlay(){const sel=selection();const t=S.t;const k=V.k;let h=lab
  if(S.layers.city&&(k>=.85||sel.city||sel.cty)){for(const c of CITIES){if(sel.cty&&k<.85&&c.cc!==sel.cty)continue;if(typeof aptHide==='function'&&aptHide(c))continue;let p=toS(proj(...c.ll));if(p[0]<-40||p[1]<-40||p[0]>MWd+40||p[1]>MHd+40)continue;const hit=cl.some(q=>Math.abs(q.x-p[0])<48&&Math.abs(q.y-p[1])<22);const dy=hit?26:0;const isSel=sel.city===c.id;const col1=col(c.score);
   h+=`<g class="cm mk${isSel?' sel':''}" data-k="city" data-id="${c.id}" transform="translate(${p[0].toFixed(1)} ${(p[1]+dy).toFixed(1)})"><circle class="h" r="20"/>${dy?`<line y1="${-dy+12}" y2="-7" stroke="rgba(255,255,255,.35)"/>`:''}<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${col1}" stroke="#0b1220" stroke-width="1.5"/>${isSel?'<rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="none" stroke="#fff" stroke-width="1.5"/>':''}<text class="cml" x="12" y="5">${c.icao||c.iata} <tspan fill="${col1}">${f1(c.score)}</tspan></text></g>`}}
  // situation badges
- if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,15)+10;bs.push({s,sc,x:p[0],y:p[1],w:60+lw*2,members:[s]})}
+ if(S.layers.sit){const compact=k<1.3;const bs=[];for(const s of SITS){if(s.geo===false)continue;const sc=sitScore(s,t);const p=toS(proj(...s.anchor));const isSel=sel.sit===s.id;const lw=(compact&&!isSel)?0:textW(s.short,15)+10;bs.push({s,sc,x:p[0],y:p[1],w:60+lw*2,members:[s]})}
   bs.sort((a,b)=>b.sc-a.sc);const placed=[];
   for(const b of bs){if(sel.sit&&b.s.id===sel.sit){placed.push(b);continue}const o=placed.find(p=>!(sel.sit&&p.s.id===sel.sit)&&Math.abs(p.x-b.x)<(p.w+b.w)/2+6&&Math.abs(p.y-b.y)<36);if(o){o.members.push(b.s)}else placed.push(b)}
   for(const b of placed){const isSel=sel.sit===b.s.id;const dim=sel.sit&&!isSel;const multi=b.members.length>1;
@@ -5793,6 +5801,23 @@ try{drawPnav()}catch(e){}
 
 /* ---------- a selected flight shows only its own leg on the map ---------- */
 {const _rt13=renderTracks;renderTracks=function(){const tv=cur();if(!tv||tv.v!=='leg')return _rt13();const{a,L}=legOf(tv.id);if(!a||!L)return _rt13();const sv=a.legs;a.legs=[L];try{_rt13()}finally{a.legs=sv}}}
+
+/* ---------- v5.14: cyber and hybrid situations in the Cyber tab, map chip instead of a marker ---------- */
+const cybSit=s=>s.geo===false||(s.cats||[]).some(c=>/^(cyber|hybrid)$/i.test(c));
+const cybAll=()=>{const S_=SITS.filter(cybSit).map(s=>({s,v:sitWin(s).v}));const C_=CYB();return{S:S_,C:C_,n:S_.length+C_.length,m:Math.max(0,...S_.map(x=>x.v),...C_.map(x=>x.v)),na:[...S_,...C_].filter(x=>x.v>=7).length}};
+ovCyb=function(){const X=cybAll();const L=X.C.sort((a,b)=>b.v-a.v);const all=[...X.S.map(x=>x.v),...L.map(x=>x.v)];const na=all.filter(v=>v>=7).length,nw=all.filter(v=>v>=5&&v<7).length;
+ const sr=({s,v})=>`<button class="row" data-nav="sit:${s.id}">${badge(v,'sm')}<div class="m"><b>${esc(s.short)}</b><span>${esc(s.cats.join(' · '))} · ${esc(s.region)}</span></div>${IC.chev}</button>`;
+ const cr=c=>`<button class="row" data-nav="cyb:${c.id}">${badge(c.v,'sm')}<div class="m"><b>${esc(c.short)}</b><span>${esc(c.cat)} · ${c.tr>.3?'rising':c.tr<-.3?'easing':'stable'}</span><span class="top">${esc(c.why)}</span></div>${IC.chev}</button>`;
+ return`<div class="card bsum"><p class="small m2" style="margin:0">Cyber and hybrid threats, most without a place on the map: <b style="color:var(--act)">${na}</b> at act, <b style="color:var(--watch)">${nw}</b> at watch.</p></div>
+ ${X.S.length?`<div class="sec">Situations<em>${X.S.length}</em></div><div class="list">${X.S.sort((a,b)=>b.v-a.v).map(sr).join('')}</div>`:''}
+ <div class="sec">Threat signals<em>${L.length}</em></div><div class="list">${L.map(cr).join('')}</div><p class="cap">Demonstration items. Sources are described by type.</p>`};
+{const _ts14=tabScores;tabScores=function(){const o={..._ts14()};o.cyb=cybAll().m;return o}}
+function drawCybChip(){const w=$('#mapwrap');if(!w)return;let el=$('#cybp');if(!el){w.insertAdjacentHTML('beforeend','<button id="cybp" title="Open cyber and hybrid threats"></button>');el=$('#cybp')}
+ const X=cybAll();el.style.setProperty('--c',col(X.m));
+ el.innerHTML=`${svgI('<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm0 2.2L6 6.4V11c0 3.9 2.5 7.4 6 8.8 3.5-1.4 6-4.9 6-8.8V6.4z"/>')}<b>${X.n}</b><span>cyber and hybrid threats</span>${X.na?`<em>${X.na} act</em>`:''}<i>${f1(X.m)}</i>`}
+document.addEventListener('click',e=>{if(!e.target.closest('#cybp'))return;e.stopPropagation();showTab('cyb')},true);
+{const _dp14=drawPnav;drawPnav=function(){_dp14();try{drawCybChip()}catch(e){}}}
+try{drawCybChip()}catch(e){}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
