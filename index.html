@@ -1318,6 +1318,21 @@ html,body{background:#101925}
 #map .trkap text{font:700 10.5px var(--mono,ui-monospace,monospace);fill:#cfe9f5;paint-order:stroke;stroke:#0b1420;stroke-width:3px;stroke-linejoin:round}
 #map .trkap.on circle{fill:#8bdbf7;stroke:#fff;stroke-width:1.5}
 #map .trkap.on text{font-size:12.5px;fill:#fff}
+/* v5.19 */
+.aprof{display:grid;gap:10px;padding:14px 16px}
+.am{display:grid;grid-template-columns:86px auto 1fr;align-items:center;gap:12px}
+.aml{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.amd{display:flex;gap:4px}.amd i{width:18px;height:8px;border-radius:2px;background:rgba(255,255,255,.1)}.amd i.on{background:var(--c)}
+.am b{font-size:13.5px}.amt{font:800 18px/1 var(--disp);width:94px;text-align:left}
+.adet{display:grid;gap:14px;padding:16px}.adet .asec p{margin:4px 0 0;line-height:1.45}.adet .eyebrow{margin:0}.adet .ul{margin-top:6px}
+.rolebtn{height:44px!important;margin:0 8px 0 0!important;align-self:center}
+#platBtn{height:44px;align-self:center}
+.rolebtn[data-role="exec"]{color:#c9b8ff!important;border-color:rgba(180,156,255,.45)!important;background:rgba(180,156,255,.08)!important}
+.rolebtn[data-role="sec"]{color:#9fe3f8!important;border-color:rgba(139,219,247,.45)!important;background:rgba(139,219,247,.08)!important}
+.rolebtn[data-role="ops"]{color:#f8d77a!important;border-color:rgba(245,197,66,.45)!important;background:rgba(245,197,66,.08)!important}
+.rolebtn[data-role="pilot"]{color:#8fe6bf!important;border-color:rgba(111,216,168,.45)!important;background:rgba(111,216,168,.08)!important}
+.am{grid-template-columns:86px 106px 1fr!important}.amt{width:auto!important}
+.adet{margin-top:12px}.list+.card.adet{margin-top:12px}
 </style>
 </head>
 <body>
@@ -5957,6 +5972,21 @@ function trackLegs(){const sel=selection();const t=S.t;const tv=cur();const out=
   h+=`<g class="trkap${on?' on':''}" transform="translate(${s[0].toFixed(1)},${s[1].toFixed(1)})"><circle r="${on?4.5:3}"/><text x="${on?8:6}" y="4">${ic}</text></g>`}}catch(e){}
  if(h)ov.insertAdjacentHTML('beforeend',`<g id="trkaps">${h}</g>`)}}
 try{renderMap()}catch(e){}
+
+/* ---------- v5.19: actor profile with graphic capability, intent and trend ---------- */
+const LVL=x=>{const s=String(x||'').toLowerCase();if(!s||/unknown|varies|not assessed/.test(s))return 0;if(/very high/.test(s))return 5;if(/low to medium/.test(s))return 2;if(/medium to high/.test(s))return 4;if(/high/.test(s))return 4;if(/medium|moderate/.test(s))return 3;if(/low/.test(s))return 1;return 0};
+const TRD={rising:['↗','Rising','#ff8a7d'],stable:['→','Stable','#9fb3c8'],easing:['↘','Easing','#30d1a0'],seasonal:['∿','Seasonal','#f5c542']};
+function ameter(label,val){const n=LVL(val);return`<div class="am"><span class="aml">${label}</span><span class="amd">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}" style="${i<=n?`--c:${n>=4?'#ff6b5a':n===3?'#f5c542':'#8bdbf7'}`:''}"></i>`).join('')}</span><b>${esc(val||'Not assessed')}</b></div>`}
+vActor=function(tv){const a=actorCat().find(x=>x.id===tv.id);if(!a)return'<div class="oempty">Actor not found</div>';const li=x=>x?`<li>${esc(x)}</li>`:'';
+ const sec=(n,x)=>x?`<div class="asec"><div class="eyebrow">${n}</div><p>${esc(x)}</p></div>`:'';const T=TRD[String(a.trend||'stable').toLowerCase()]||TRD.stable;
+ return`<div class="pills"><span class="pill">Actor</span><span class="pill">${esc(a.ty)}</span>${a.tier?`<span class="pill">${esc(a.tier)}</span>`:''}</div><h2 class="t">${esc(a.name)}</h2><p class="sub">${esc(a.id)} · ${esc(a.type||'')}</p>
+ <div class="card aprof">${ameter('Capability',a.cap)}${ameter('Intent',a.intent)}<div class="am"><span class="aml">Trend</span><span class="amt" style="color:${T[2]}">${T[0]}</span><b>${T[1]}</b></div></div>
+ ${a.S.length||a.C.length?`<div class="sec">Linked to current threats</div><div class="list">${a.S.map(s=>`<button class="row" data-nav="sit:${s.id}">${badge(sitWin(s).v,'sm')}<div class="m"><b>${esc(s.short)}</b><span>${esc(s.region)}</span></div>${IC.chev}</button>`).join('')}${a.C.map(c=>`<button class="row" data-nav="cyb:${c.id}">${badge(c.v,'sm')}<div class="m"><b>${esc(c.short)}</b><span>${esc(c.cat)}</span></div>${IC.chev}</button>`).join('')}</div>`:''}
+ <div class="card adet">${sec('Motivation',a.mot)}${a.mo&&a.mo.length?`<div class="asec"><div class="eyebrow">How they operate</div><ul class="ul">${a.mo.map(li).join('')}</ul></div>`:''}${sec('Targets',a.targets)}${sec('Where',a.regions)}${sec('Signs to watch',a.sig)}${sec('Affiliation',a.aff)}${sec('History',a.hist)}</div>
+ <p class="cap">Demonstration profile. The full catalogue and its sourcing stay with Manukai analysts.</p>`};
+/* role button: aligned with the settings button, one subtle colour per role */
+{const _drb=drawRoleBtn;drawRoleBtn=function(){_drb();const b=$('#roleBtn');if(b)try{b.dataset.role=ROLE()}catch(e){}}}
+try{drawRoleBtn()}catch(e){}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
