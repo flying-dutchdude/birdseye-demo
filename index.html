@@ -1271,6 +1271,11 @@ html,body{background:#101925}
 .flf button i{font-style:normal;margin-left:5px;opacity:.75;font-variant-numeric:tabular-nums}
 .flf button:hover{color:var(--ink)}.flf button.on{background:rgba(139,219,247,.15);border-color:rgba(139,219,247,.5);color:var(--cyan)}
 .flf button.r{border-color:rgba(255,77,61,.55);color:#ff8a7d}.flf button.r.on{background:rgba(255,77,61,.18);color:#ffb0a6}
+/* v5.13 */
+#kpis [data-tb="wx"],.wxc{display:none!important}
+.fno{font:800 11px/1 var(--disp);letter-spacing:.03em;color:var(--cyan);background:rgba(139,219,247,.12);padding:2px 5px;border-radius:5px;margin-right:2px;vertical-align:1px}
+.fno.big{font-size:18px;padding:3px 8px;vertical-align:3px}
+.ul{margin:4px 0 0;padding-left:18px}.ul li{margin:2px 0;font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1841,7 +1846,7 @@ const CZIBS=[
  rec:'Take potential risks into account, keep an up-to-date risk assessment and contingency planning, and be ready for short-notice instructions from State authorities.'},
 {id:'CZIB-2026-09-R2',cc:['SA'],title:'Airspace of Saudi Arabia',fir:'FIR Jeddah (OEJD)',cat:'part',rev:'16/11/2026',valid:'31/01/2027',
  rec:'Do not operate at any level within two defined portions of the Jeddah FIR; exercise caution in the remainder. Houthi attacks increased in frequency and scope in September 2026.'},
-{id:'2025-01 R3',cc:['RU'],west60:true,title:'Airspace of the Russian Federation',fir:'FIRs Moscow, Rostov-na-Donu, Sankt-Peterburg, Yekaterinburg and Samara',cat:'no',rev:'24/07/2026',valid:'31/01/2027',
+{id:'2025-01 R3',cc:['RU'],title:'Airspace of the Russian Federation',fir:'Whole country shown. The CZIB names the FIRs Moscow, Rostov-na-Donu, Sankt-Peterburg, Yekaterinburg and Samara; Russian airspace is closed to EU operators as a whole',cat:'no',rev:'24/07/2026',valid:'31/01/2027',
  rec:'Do not operate west of longitude 60°E at any altitude or flight level, in the five FIRs listed. Separately, Russian airspace is closed to EU-registered aircraft.'},
 {id:'CZIB-2022-01R14',cc:['UA'],title:'Airspace of Ukraine',fir:'FIRs Lviv, Kyiv, Dnipro, Simferopol and Odesa',cat:'no',rev:'24/07/2026',valid:'31/01/2027',
  rec:'Do not operate at any level, including landings and departures at airports in the affected airspace.'},
@@ -2670,7 +2675,7 @@ function vAc(tv){const a=ACBY[tv.id];const t=S.t;const e=expo('ac',a.tail,t);con
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Exposure, next 72 hours</span>${e.s>0?badge(e.s,'sm'):'<span class="pill p-ok">Clear</span>'}</div>${strip(ser,t)}${e.by[0]?`<p class="small m2" style="margin-top:8px">At ${plus(t).toLowerCase()}: ${esc(e.by[0].why[0].toLowerCase()+e.by[0].why.slice(1))}, ${esc(e.by[0].sit.short)}.</p>`:''}</div>
  ${advRoute(a)}${tfrRoute(a)}${easaRoute(a)}${gnssRoute(a)}
  ${ctyRow(acAt(a,t).air?null:AP_CC[acAt(a,t).ap],'Country now')}
- <div class="sec">Schedule</div><div class="card" style="padding:4px 14px">${a.legs.map(L=>{const m=legMax(a,L);const now=t>=L.dep&&t<=L.arr;return`<div class="leg"><span class="dot" style="background:${m>0?STC[stOf(m)]:'rgba(255,255,255,.25)'}"></span><div class="m"><div class="rt">${L.f} → ${L.t}${now?' <span class="pill cy" style="vertical-align:2px">airborne</span>':''}</div><div class="tm">${dayStr(L.dep)} ${hhmm(L.dep)} to ${hhmm(L.arr)} UTC · ${AP[L.f][1]} to ${AP[L.t][1]}</div></div>${m>0?badge(m,'sm'):''}</div>`}).join('')}</div>
+ <div class="sec">Schedule</div><div class="card" style="padding:4px 14px">${a.legs.map(L=>{const m=legMax(a,L);const now=t>=L.dep&&t<=L.arr;return`<div class="leg"><span class="dot" style="background:${m>0?STC[stOf(m)]:'rgba(255,255,255,.25)'}"></span><div class="m"><div class="rt">${L.fn?`<b class="fno">${L.fn}</b> `:""}${L.f} → ${L.t}${now?' <span class="pill cy" style="vertical-align:2px">airborne</span>':''}</div><div class="tm">${dayStr(L.dep)} ${hhmm(L.dep)} to ${hhmm(L.arr)} UTC · ${AP[L.f][1]} to ${AP[L.t][1]}</div></div>${m>0?badge(m,'sm'):''}</div>`}).join('')}</div>
  <div class="sec">Crew</div><div class="list">${a.crew.map(id=>{const c=CREWBY[id];const ce=expo('crew',id,t);return`<button class="row" data-nav="crew:${id}"><span class="ic" style="color:${STC[stOf(ce.s)]}">${svgI(IC.person)}</span><div class="m"><b>${esc(c.name)}</b><span>${c.role}${c.leak?' · named in roster sample':''}</span></div>${IC.chev}</button>`}).join('')}</div>`;
  if(sits.length)h+=`<div class="sec">Situations on this schedule</div><div class="list">${sits.map(s=>`<button class="row" data-nav="sit:${s.id}">${badge(sitScore(s,t),'sm')}<div class="m"><b>${esc(s.title)}</b><span>${esc(s.region)}</span></div>${IC.chev}</button>`).join('')}</div>`;
  if(acts.length)h+=`<div class="sec">Recommended actions</div>${acts.map(o=>actRow(o.s,o.x,o.i)).join('')}`;
@@ -2900,7 +2905,7 @@ let lastG='';function paintGnss(){const k=String(S.layers.gnss)+(selection().gns
 function gnssNear(lat,lon,rkm=30){return GNSS.filter(g=>(g.p>2||g.d>=3)&&hav(lat,lon,g.lat,g.lon)<=rkm)}
 const LEGG={};function legGnss(L){const key=L.f+L.t;if(LEGG[key])return LEGG[key];let n=0,worst=0;const seen=new Set();for(const p of L.pts){for(const g of gnssNear(p[0],p[1],40)){if(!seen.has(g.i)){seen.add(g.i);worst=Math.max(worst,g.p)}}if(gnssNear(p[0],p[1],40).length)n++}return LEGG[key]={n,cells:seen.size,worst}}
 function gnssRoute(a){const legs=a.legs.filter(L=>L.dep<=72).map(L=>({L,g:legGnss(L)})).filter(x=>x.g.cells);if(!legs.length)return'';
- return`<div class="sec">GNSS interference on route<em>GPSJAM ${GNSS_META.date}</em></div><div class="card">${legs.map(({L,g})=>`<div class="leg"><span class="gx ${g.worst>10?'r2':'y2'}"></span><div class="m"><div class="rt">${L.f} → ${L.t}</div><div class="tm">${Math.round(g.n/49*100)}% of the track near interference · ${g.cells} cells · worst ${g.worst}% of aircraft affected</div></div></div>`).join('')}<p class="small muted" style="margin-top:6px">Brief the crew on conventional navigation backup and plan non-GNSS approaches where cells touch the destination.</p></div>`}
+ return`<div class="sec">GNSS interference on route<em>GPSJAM ${GNSS_META.date}</em></div><div class="card">${legs.map(({L,g})=>`<div class="leg"><span class="gx ${g.worst>10?'r2':'y2'}"></span><div class="m"><div class="rt">${L.fn?`<b class="fno">${L.fn}</b> `:""}${L.f} → ${L.t}</div><div class="tm">${Math.round(g.n/49*100)}% of the track near interference · ${g.cells} cells · worst ${g.worst}% of aircraft affected</div></div></div>`).join('')}<p class="small muted" style="margin-top:6px">Brief the crew on conventional navigation backup and plan non-GNSS approaches where cells touch the destination.</p></div>`}
 function vGnss(tv){const g=GNSS[tv.id];const near=CITIES.filter(c=>hav(c.ll[0],c.ll[1],g.lat,g.lon)<350).map(c=>c.iata);const cls=g.p>10?['High','r2']:g.p>2?['Medium','y2']:['Recurring','r2'];
  const routes=AC.flatMap(a=>a.legs.filter(L=>L.dep<=72&&L.pts.some(p=>hav(p[0],p[1],g.lat,g.lon)<60)).map(L=>({a,L})));
  return`<div class="pills"><span class="pill">GNSS interference</span><span class="pill">H3 cell · resolution 4</span></div><h2 class="t">${cls[0]} interference</h2><p class="sub">${g.lat.toFixed(1)}°, ${g.lon.toFixed(1)}° · about 1,770 km² cell</p>
@@ -4593,7 +4598,7 @@ TRI.flat=['<path d="M6.5 2.5h11L12 8.5z" fill="currentColor" stroke="none"/><pat
 TRI.up=['<path d="M12 3l7 8.5h-4.5V21h-5v-9.5H5z" fill="currentColor" stroke="none"/>','Rising'];
 TRI.down=['<path d="M12 21l7-8.5h-4.5V3h-5v9.5H5z" fill="currentColor" stroke="none"/>','Easing'];
 if(!(OPS.display||{}).hz5){OPS.display={...(OPS.display||{}),hz:72,hz5:1};HZ=72;saveOps()}
-const WXON=()=>!OPS.display||OPS.display.wx!==false;
+const WXON=()=>false;
 const svg24=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 drawTop2=function(){const T=topSit();const it=attItems();const na=it.filter(x=>x.st==='act').length,nw=it.filter(x=>x.st==='watch').length;const nu=unread().length;const tr=trendWin();const ti=TRI[tr];
  $('#kpis').innerHTML=`<div class="tb3 tb5"><button id="srchBtn" title="Search (Cmd+K)" aria-label="Search">${SV('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}</button><div class="hz" title="Look-ahead window for the overall score, act and watch">${[24,48,72].map(h=>`<button data-hz="${h}" class="${HZ===h?'on':''}">${h}h</button>`).join('')}</div>
@@ -4899,7 +4904,7 @@ function vNtm(tv){const n=NOTAMS[tv.id];if(!n)return'';return`<div class="pills"
 const LISTX={};document.addEventListener('click',e=>{if(e.target.closest('[data-x="ncmore"]')){e.stopPropagation();LISTX.nc=!LISTX.nc;renderPanel(false)}},true);
 
 /* airport card: weather, NOTAMs, city and what-if */
-{const _ac5=aptCard;aptCard=function(ic){const c=NC.find(x=>x.ap.includes(ic));return _ac5(ic).replace('reported disruptions and your own advisories.','winter weather (METAR and TAF), NOTAMs, reported disruptions and your own advisories.').replace(/<div class="btns">/,`<div class="btns"><button class="btn gh" data-x="openwhatif:${ic}">What if it closes?</button>`)+wxCard(ic)+ntCard(ic)+(c?`<div class="sec">City</div><div class="list"><button class="row" data-nav="ncity:${c.id}">${badge(cScore(c,S.t),'sm')}<div class="m"><b>${esc(c.city)}</b><span>${c.d.length} districts assessed · crew hotel guidance</span></div>${IC.chev}</button></div>`:'')}}
+{const _ac5=aptCard;aptCard=function(ic){const c=NC.find(x=>x.ap.includes(ic));return _ac5(ic).replace('reported disruptions and your own advisories.','NOTAMs, reported disruptions and your own advisories.').replace(/<div class="btns">/,`<div class="btns"><button class="btn gh" data-x="openwhatif:${ic}">What if it closes?</button>`)+wxCard(ic)+ntCard(ic)+(c?`<div class="sec">City</div><div class="list"><button class="row" data-nav="ncity:${c.id}">${badge(cScore(c,S.t),'sm')}<div class="m"><b>${esc(c.city)}</b><span>${c.d.length} districts assessed · crew hotel guidance</span></div>${IC.chev}</button></div>`:'')}}
 
 /* views and back-button names */
 {const _pp5=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];const r=_pp5(stack,anim);const V5={ncity:vNCity,whatif:vWhatIf,log:vLog,msg:vMsg,ntm:vNtm};
@@ -5603,6 +5608,191 @@ function vLeg(tv){const{a,L}=legOf(tv.id);if(!a||!L)return'<div class="oempty">F
  r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${vLeg(tv)}</div>`;return r}}
 {const _sel12=selection;selection=function(){const s=_sel12();for(const v of S.stack)if(v.v==='leg'){const{a}=legOf(v.id);if(a)s.ac=a.tail}return s}}
 {const _osc12=onSelChange;onSelChange=function(w){const tv=cur();if(tv.v!=='leg')return _osc12(w);renderMap();const{L}=legOf(tv.id);if(!L)return;const P=L.pts.map(p=>proj(p[0],p[1]));const b=bboxPts(P);const pd=Math.max(2,(b[2]-b[0])*.12);fitBox([b[0]-pd,b[1]-pd,b[2]+pd,b[3]+pd],true,40)}}
+
+/* =====================================================================
+   v5.13: weather removed, flight numbers, searchable actor catalogue,
+   summary + filters on Airports/Aircraft/Crew/Places, non-location
+   threats (cyber and infosec) under Threats
+   ===================================================================== */
+
+/* ---------- weather out ---------- */
+S.layers.wx=false;wxMarks=function(){return''};wxCard=function(){return''};
+{const i=LRAIL.findIndex(x=>x[0]==='wx');if(i>=0)LRAIL.splice(i,1)}
+{const i=TUNE.findIndex(x=>x.k==='wx');if(i>=0)TUNE.splice(i,1);delete TUNEBY.wx;if(OPS.tune)delete OPS.tune.wx}
+for(const k of['wxbtn','k_wx','raw']){const i=RINFO.findIndex(x=>x[0]===k);if(i>=0)RINFO.splice(i,1)}
+for(const r in RLAY0){const a=RLAY0[r];if(Array.isArray(a)){const i=a.indexOf('wx');if(i>=0)a.splice(i,1)}}
+{const _ar13=aptRisk;aptRisk=function(ic){const R=_ar13(ic);if(!R.d.some(x=>x.k==='wx'))return R;const d=R.d.filter(x=>x.k!=='wx');const v=Math.max(0,...d.map(x=>x.v));return{...R,d,v,top:[...d].sort((a,b)=>b.v-a.v).filter(x=>x.v>0)}}}
+{const _ra13=resetAll;resetAll=function(){_ra13();S.layers.wx=false}}
+
+/* ---------- flight numbers ---------- */
+const OPCODE=NORRA?'AY':'KV';
+/* Norra flies for Finnair under AY. Series per destination follow Finnair's pattern (odd out of Helsinki, even back);
+   only the Oulu series (AY43x/44x) was checked, the others are illustrative. */
+const FI_SER={EFOU:430,EFKU:410,EFJO:300,EFKI:320,EFKK:340,EFVA:360,EFKE:450,EFTP:380,EFTU:390,EFRO:530,EFKT:550,EFIV:570,EFKS:590,EFET:600,EFSI:330,EFMA:310};
+function assignFn(){if(NORRA){const used=new Map();
+  for(const a of AC)for(const L of a.legs){if(L.fn)continue;const hel=x=>x==='EFHK';const far=hel(L.f)?L.t:hel(L.t)?L.f:null;
+   const base=far&&FI_SER[far]?FI_SER[far]:far?1000+(Math.abs([...far].reduce((s,c)=>s*31+c.charCodeAt(0),7))%40)*20:700;
+   const out=far?hel(L.f):L.f<L.t;const key=base+'|'+(out?1:0)+'|'+Math.floor((L.dep+48)/24);const k=used.get(key)||0;used.set(key,k+1);
+   L.fn='AY'+(base+2*(k%5)+(out?1:0))}}
+ else AC.forEach((a,i)=>a.legs.forEach((L,j)=>{if(!L.fn)L.fn=OPCODE+(100+i*8+j%8)}))}
+assignFn();
+{const _rf13=refreshAll;refreshAll=function(){try{assignFn()}catch(e){}_rf13()}}
+{const _fr13=flRow;flRow=function(a,L,m){return _fr13(a,L,m).replace(`<b>${L.f} → ${L.t} <span class="tl">${a.tail}</span></b>`,`<b><span class="fno">${L.fn||''}</span> ${L.f} → ${L.t} <span class="tl">${a.tail}</span></b>`)}}
+{const _vl13=vLeg;vLeg=function(tv){const{L}=legOf(tv.id);const h=_vl13(tv);if(!L||!L.fn)return h;
+ return h.replace(`<h2 class="t">${L.f} → ${L.t}</h2>`,`<h2 class="t"><span class="fno big">${L.fn}</span> ${L.f} → ${L.t}</h2>`).replace(`<p class="sub">${esc(AP[L.f][1])} to`,`<p class="sub">${NORRA?'Finnair flight operated by Norra · ':''}${esc(AP[L.f][1])} to`)}}
+/* flight list search also finds numbers */
+{const _ol13=ovList;ovList=function(tab){if(tab!=='fl')return _ol13(tab);const q=(OVQ.fl||'').trim().toLowerCase();if(!q||!/^[a-z]{2}\s?\d/.test(q))return _ol13(tab);
+ const keep=OVQ.fl;OVQ.fl='';let h;try{h=_ol13(tab)}finally{OVQ.fl=keep}const qq=q.replace(/\s/g,'');
+ const rows=[...h.matchAll(/<button class="row"[\s\S]*?<\/button>/g)].map(m=>m[0]).filter(r=>{const m=r.match(/<span class="fno">([^<]*)<\/span>/);return m&&m[1].toLowerCase().startsWith(qq)});
+ return rows.length?`<div class="list">${rows.join('')}</div>`:'<div class="oempty">No flight with that number</div>'}}
+
+/* ---------- actor catalogue ---------- */
+const ACAT=[
+ {id:'ACT-2207',ty:'Activist',sits:['S1'],regions:'Western Europe',targets:'Business aviation terminals, FBOs, parked aircraft',trend:'Rising'},
+ {id:'ACT-0913',ty:'Cyber',sits:['S4'],cyb:['CY2'],regions:'Global',targets:'Crew and passenger data, HR and travel systems',trend:'Stable'},
+ {id:'ACT-1150',ty:'Criminal',sits:['S5','S7'],regions:'US Northeast, Baltic states, Finland',targets:'FBOs, airports, departure halls',trend:'Rising'},
+ {id:'ACT-3304',ty:'Criminal',sits:['S6'],regions:'Mexico City area',targets:'Crew transfers by road, hotel arrivals',trend:'Stable'},
+ {id:'ACT-4410',name:'Northern Static',tier:'Unit (assessed)',ty:'State-linked',type:'State-linked electronic warfare activity',sits:['S3'],
+  mot:'Military signalling and protection of own assets; disruption is a by-product or a deliberate hybrid effect.',mo:['Wide-area GNSS jamming from fixed and mobile emitters','Spoofing that shifts positions by tens of kilometres','Activity peaks around exercises and political events'],
+  aff:'Open-source reporting attributes Baltic GNSS interference to Russian military systems. Attribution is assessed, not proven per incident.',sig:'Interference clusters around Kaliningrad, the Gulf of Finland and the eastern Baltic; daily patterns.',cap:'High',intent:'Medium',
+  regions:'Baltic Sea, Finland, Poland',targets:'Aircraft navigation en route and on approach',trend:'Stable',hist:'Persistent since 2022, with thousands of aircraft affected per month in the region.'},
+ {id:'ACT-4502',name:'Night Kestrel',tier:'Unattributed',ty:'Unattributed',type:'Unattributed drone overflights',sits:['S2'],
+  mot:'Unknown. Hypotheses: state-linked reconnaissance or probing, or private hobby flights.',mo:['Night flights over airports and military sites','Several drones at once, lights off','Short events of 30 to 120 minutes'],
+  aff:'No attribution. Authorities investigate each incident.',sig:'Repeat activity on consecutive nights; sightings by staff and police.',cap:'Medium',intent:'Unknown',
+  regions:'Scandinavia, Germany',targets:'Airports, energy sites, military bases',trend:'Rising',hist:'Airport closures of 1 to 4 hours in Scandinavia in 2025 and 2026.'},
+ {id:'ACT-5120',name:'Cold Relay',tier:'Collective',ty:'Hacktivist',type:'Pro-Russian hacktivist DDoS collective',cyb:['CY6'],
+  mot:'Political: punish countries that support Ukraine; seeks visibility.',mo:['DDoS on public websites of airports, ministries and transport companies','Volunteer botnet recruited on Telegram','Announces targets on its channel'],
+  aff:'Fictional name for a pattern seen with several pro-Russian groups since 2022.',sig:'Telegram posts with screenshots of downtime; targets follow political news.',cap:'Low to medium',intent:'High',
+  regions:'Nordic and Baltic states, Central Europe',targets:'Airport websites, booking front ends',trend:'Rising',hist:'Websites of several Nordic and Baltic airports were down for hours in past campaigns; flight operations were not affected.'},
+ {id:'ACT-5233',name:'Fuel Ledger ring',tier:'Group',ty:'Criminal',type:'Business email compromise and invoice fraud',cyb:['CY7'],
+  mot:'Financial.',mo:['Takes over or spoofs supplier mailboxes','Sends changed bank details for fuel and handling invoices','Times requests before weekends and holidays'],
+  aff:'Criminal, no known state links.',sig:'Look-alike domains of fuel suppliers; urgent tone; a new IBAN.',cap:'Medium',intent:'High',
+  regions:'Europe, Middle East',targets:'Finance teams of operators and FBOs',trend:'Stable',hist:'Losses per case reported in the sector range from tens to hundreds of thousands of euros.'},
+ {id:'ACT-5301',name:'Gatehouse',tier:'Affiliate',ty:'Cyber',type:'Ransomware affiliate',cyb:['CY3'],
+  mot:'Financial: extortion.',mo:['Initial access through stolen VPN credentials','Encrypts ground handling, FBO and maintenance systems','Leaks data on a dark web site if the victim does not pay'],
+  aff:'Works with several ransomware brands.',sig:'Access brokers advertise aviation-sector access first.',cap:'High',intent:'High',
+  regions:'Global',targets:'Ground handlers, FBO chains, MRO and aviation IT vendors',trend:'Rising',hist:'Several aviation service providers hit in the last 12 months.'},
+ {id:'ACT-5410',name:'Tailwatch accounts',tier:'Individuals',ty:'Non-hostile',type:'Public jet tracking on social media',cyb:['CY8'],
+  mot:'Transparency and climate activism; some sell data.',mo:['Post flights of known tails from public ADS-B data','Link tails to owners and passengers','Give activists timing and locations'],
+  aff:'Legal activity. Not hostile in itself, but feeds other actors.',sig:'Automated posts within minutes of landing.',cap:'Medium',intent:'Low',
+  regions:'Global',targets:'Business jet tails and their owners',trend:'Stable',hist:'Used by activists to plan actions at business aviation terminals.'},
+ {id:'ACT-6102',name:'Apron Rebellion',tier:'Network',ty:'Activist',type:'Climate activists, airport blockades',
+  mot:'Climate: stop aviation growth; high media impact.',mo:['Cut fences and glue themselves to taxiways','Block access roads at peak hours','Coordinate across several airports on one day'],
+  aff:'Loose links with other climate networks.',sig:'Calls for action days; training camps before summer.',cap:'Medium',intent:'High',
+  regions:'Germany, Netherlands, UK, France',targets:'Large airports, business aviation terminals',trend:'Seasonal',hist:'Several airport closures of 1 to 6 hours in Europe since 2023.'},
+ {id:'ACT-6208',name:'Lobby hands',tier:'Network',ty:'Criminal',type:'Organised theft at hotels',
+  mot:'Financial.',mo:['Steal bags and laptops in hotel lobbies and breakfast rooms','Distraction by two or three people','Follow guests from airport transfers'],
+  aff:'Local criminal networks.',sig:'Clusters of thefts at the same hotels.',cap:'Low',intent:'High',
+  regions:'Southern Europe',targets:'Crew and business travellers at hotels',trend:'Stable',hist:'Frequent reports in large Southern European cities.'},
+ {id:'ACT-7105',name:'Sky Phish kits',tier:'Service',ty:'Cyber',type:'Phishing-as-a-service',cyb:['CY1'],
+  mot:'Financial: sells credentials.',mo:['Login pages that copy flight planning and crew portals','Bypasses MFA with real-time proxies','Sells access to other criminals'],
+  aff:'Criminal market.',sig:'New look-alike domains registered in batches.',cap:'Medium',intent:'High',
+  regions:'Global',targets:'Dispatchers, crew, flight planning accounts',trend:'Rising',hist:'Aviation-themed kits seen on criminal forums.'},
+ {id:'ACT-7300',name:'Signal researchers',tier:'Individuals',ty:'Non-hostile',type:'Security researchers and hobbyists',cyb:['CY4'],
+  mot:'Research and attention.',mo:['Demonstrate ADS-B and ACARS spoofing with cheap radios','Publish tools and videos'],
+  aff:'Not hostile. Others can reuse the tools.',sig:'Conference talks, code releases, Telegram shares.',cap:'Medium',intent:'Low',
+  regions:'Global',targets:'Air traffic surveillance and datalink',trend:'Stable',hist:'No operational incident linked so far.'},
+ {id:'ACT-7001',name:'Insider',tier:'Individual',ty:'Insider',type:'Insider threat (staff or contractor)',
+  mot:'Grievance, money or coercion.',mo:['Shares rosters, passenger lists or access codes','Gives access to aircraft or systems'],
+  aff:'Not linked to a group. Any actor above can recruit one.',sig:'Unusual access to rosters or passenger data; access outside duty hours.',cap:'Medium',intent:'Varies',
+  regions:'Any',targets:'Data, access, aircraft',trend:'Stable',hist:'A common route for data leaks like the crew data case.'}];
+const ATYS=['All','Activist','Criminal','Cyber','Hacktivist','State-linked','Unattributed','Insider','Non-hostile'];
+let ATY='All';
+function actorCat(){const cy=CYB();return ACAT.map(c=>{const s0=SITS.find(s=>s.actor&&s.actor.id===c.id);const base=s0?{...s0.actor}:{};const A={...base,...c};
+  const S_=SITS.filter(s=>(c.sits||[]).includes(s.id)||(s.actor&&s.actor.id===c.id));const C_=cy.filter(x=>(c.cyb||[]).includes(x.id));
+  const v=Math.max(0,...S_.map(s=>sitWin(s).v),...C_.map(x=>x.v));return{...A,S:S_,C:C_,v}}).filter(a=>a.name)}
+actorList=function(){return actorCat().filter(a=>a.S.length||a.C.length).map(a=>({a,sits:a.S,v:a.v})).sort((x,y)=>y.v-x.v)};
+OVSORT.act=[['risk','Risk ↓'],['az','A to Z']];
+function actRows(){const q=(OVQ.act||'').trim().toLowerCase();const so=OVS.act||'risk';
+ const L=actorCat().filter(a=>ATY==='All'||a.ty===ATY).filter(a=>!q||[a.id,a.name,a.type,a.tier,a.ty,a.mot,(a.mo||[]).join(' '),a.targets,a.regions,a.aff,a.sig,a.S.map(s=>s.short).join(' '),a.C.map(c=>c.short).join(' ')].join(' ').toLowerCase().includes(q));
+ L.sort(so==='az'?(x,y)=>x.name.localeCompare(y.name):(x,y)=>y.v-x.v||x.name.localeCompare(y.name));
+ if(!L.length)return'<div class="oempty">No actors match your search</div>';
+ return`<div class="list">${L.map(a=>`<button class="row" data-nav="actor:${a.id}">${a.v>0?badge(a.v,'sm'):'<span class="pill">Profile</span>'}<div class="m"><b>${esc(a.name)} <span class="tl">${esc(a.id)}</span></b><span>${esc(a.type||'')}</span><span class="top">${[...a.S.map(s=>s.short),...a.C.map(c=>c.short)].map(esc).join(', ')||'No current threat'} · ${esc(a.regions||'')}</span></div>${IC.chev}</button>`).join('')}</div>`}
+{const _ol13b=ovList;ovList=function(tab){return tab==='act'?actRows():_ol13b(tab)}}
+ovActors=function(){const all=actorCat();const n=t=>t==='All'?all.length:all.filter(a=>a.ty===t).length;
+ return`<div class="card bsum"><p class="small m2" style="margin:0">Actor catalogue: <b>${all.length}</b> profiles, <b>${all.filter(a=>a.S.length||a.C.length).length}</b> linked to current threats. Search by name, method, target, region or signature.</p></div>
+ <div class="flf">${ATYS.filter(t=>n(t)).map(t=>`<button data-aty="${t}" class="${ATY===t?'on':''}">${t}<i>${n(t)}</i></button>`).join('')}</div>`+listTool('act')+`<div id="ovlist">${actRows()}</div>
+ <p class="cap">Demonstration catalogue with fictional names. Profiles describe patterns from open sources; attribution is an assessment, not proof.</p>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aty]');if(!b)return;e.stopPropagation();ATY=b.dataset.aty;renderPanel(false)},true);
+function vActor(tv){const a=actorCat().find(x=>x.id===tv.id);if(!a)return'<div class="oempty">Actor not found</div>';const li=x=>x?`<li>${esc(x)}</li>`:'';const sec=(n,x)=>x?`<div class="eyebrow" style="margin-top:10px">${n}</div><p>${esc(x)}</p>`:'';
+ return`<div class="pills"><span class="pill">Actor</span><span class="pill">${esc(a.ty)}</span>${a.tier?`<span class="pill">${esc(a.tier)}</span>`:''}</div><h2 class="t">${esc(a.name)}</h2><p class="sub">${esc(a.id)} · ${esc(a.type||'')}</p>
+ <div class="tiles"><div class="tile"><div class="l">Capability</div><div class="v" style="font-size:18px">${esc(a.cap||'Not assessed')}</div></div><div class="tile"><div class="l">Intent</div><div class="v" style="font-size:18px">${esc(a.intent||'Not assessed')}</div></div><div class="tile"><div class="l">Trend</div><div class="v" style="font-size:18px">${esc(a.trend||'Stable')}</div></div></div>
+ ${a.S.length||a.C.length?`<div class="sec">Linked to current threats</div><div class="list">${a.S.map(s=>`<button class="row" data-nav="sit:${s.id}">${badge(sitWin(s).v,'sm')}<div class="m"><b>${esc(s.short)}</b><span>${esc(s.region)}</span></div>${IC.chev}</button>`).join('')}${a.C.map(c=>`<button class="row" data-nav="cyb:${c.id}">${badge(c.v,'sm')}<div class="m"><b>${esc(c.short)}</b><span>${esc(c.cat)}</span></div>${IC.chev}</button>`).join('')}</div>`:''}
+ <div class="card">${sec('Motivation',a.mot)}${a.mo&&a.mo.length?`<div class="eyebrow" style="margin-top:10px">How they operate</div><ul class="ul">${a.mo.map(li).join('')}</ul>`:''}${sec('Targets',a.targets)}${sec('Where',a.regions)}${sec('Signs to watch',a.sig)}${sec('Affiliation',a.aff)}${sec('History',a.hist)}</div>
+ <p class="cap">Demonstration profile. The full catalogue and its sourcing stay with Manukai analysts.</p>`}
+
+/* ---------- non-location threats: cyber and infosec ---------- */
+const CYB0=[
+ {id:'CY1',short:'Flight planning phishing',title:'Credential phishing posing as flight planning and crew portals',cat:'Cyber · phishing',v:6.4,tr:.6,src:'Look-alike domain monitoring, criminal forum',
+  what:'Twelve new look-alike login pages for flight planning and crew portals were registered this week. The kit captures one-time codes in real time.',why:'Dispatch and crew accounts give access to routes, rosters and hotel details.',
+  act:['Warn dispatch and crew about look-alike login pages','Require phishing-resistant MFA (passkeys or security keys)','Block the listed domains in mail and web filters']},
+ {id:'CY2',short:'Crew roster data for sale',title:'Crew roster sample offered on a dark web forum',cat:'Data exposure',v:7.0,tr:.2,src:'Dark web forum, analyst review',sit:'S4',
+  what:'A seller offers a roster sample with names, home bases and hotel stays. Part of the sample matches your crew.',why:'Named crew at known hotels can be targeted for phishing, theft or harassment.',
+  act:['Rotate crew hotels in the affected cities','Brief named crew','Check access logs of the roster system']},
+ {id:'CY3',short:'Ransomware at ground handlers',title:'Ransomware affiliate targeting ground handling and FBO software',cat:'Cyber · ransomware',v:6.1,tr:.4,src:'Access broker ads, vendor advisories',
+  what:'An access broker advertises VPN access to two European ground handlers. The same affiliate hit an FBO software vendor last month.',why:'An outage at a handler or FBO delays turnarounds and can expose passenger data.',
+  act:['Ask key handlers and FBOs about their incident status','Prepare manual handling procedures','Limit passenger data shared with vendors']},
+ {id:'CY4',short:'ADS-B spoofing tools',title:'ADS-B and ACARS spoofing tools shared publicly',cat:'Infosec · signals',v:4.2,tr:0,src:'Telegram, code repositories',
+  what:'Researchers published updated tools to inject fake ADS-B targets and ACARS messages with low-cost radios.',why:'Low operational risk today; crews should know that unexpected datalink messages can be fake.',
+  act:['Remind crews to confirm unexpected ACARS instructions by voice']},
+ {id:'CY5',short:'EFB app vulnerability',title:'Vulnerability in a widely used electronic flight bag app',cat:'Infosec · vulnerability',v:5.4,tr:-.4,src:'Vendor advisory',
+  what:'The vendor fixed a flaw that allowed changed charts or performance data on an unpatched tablet. A patch is available.',why:'Unpatched EFB devices could show wrong data.',
+  act:['Confirm all EFB devices run the patched version','Check device management for outdated tablets']},
+ {id:'CY6',short:'DDoS on airport websites',title:'Hacktivist DDoS campaign against airport websites',cat:'Cyber · DDoS',v:5.8,tr:.5,src:'Telegram channel, outage monitors',
+  what:'A hacktivist channel named airports in the Nordic and Baltic states as targets for this week.',why:'Public websites and booking front ends may go down; flight operations are usually not affected.',
+  act:['Have other channels ready for passenger information','Expect questions from passengers and crew']},
+ {id:'CY7',short:'Fuel invoice fraud',title:'Business email compromise: changed bank details on fuel invoices',cat:'Fraud · email',v:5.2,tr:.1,src:'Industry sharing group',
+  what:'Several operators received invoices from spoofed fuel supplier addresses with new bank details.',why:'Direct financial loss, often found only weeks later.',
+  act:['Confirm any change of bank details by phone with a known contact','Brief the finance team']},
+ {id:'CY8',short:'Tail tracking exposure',title:'Social media accounts tracking your tails',cat:'Privacy · exposure',v:4.8,tr:.2,src:'Social media monitoring',jet:1,
+  what:'Two public accounts post the flights of three of your aircraft within minutes of landing.',why:'Gives activists and criminals the timing and locations of aircraft and passengers.',
+  act:['Consider the FAA PIA programme or LADD where it applies','Brief passengers who are sensitive to exposure']}];
+function CYB(){const k=tk('cyber');return CYB0.filter(c=>!(NORRA&&c.jet)).filter(c=>!(NORRA&&c.sit==='S4'&&!SITBY.S4)).map(c=>({...c,v:Math.min(10,c.v*(/^(Cyber|Data)/.test(c.cat)?k:1))}))}
+Object.assign(OVN,{cyb:'Cyber'});THRK.push('cyb');
+PNAV_THR.splice(3,0,['cyb','Cyber','<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm0 2.2L6 6.4V11c0 3.9 2.5 7.4 6 8.8 3.5-1.4 6-4.9 6-8.8V6.4zM11 7h2v6h-2zm0 8h2v2h-2z"/>']);
+function ovCyb(){const L=CYB().sort((a,b)=>b.v-a.v);const na=L.filter(x=>x.v>=7).length,nw=L.filter(x=>x.v>=5&&x.v<7).length;
+ return`<div class="card bsum"><p class="small m2" style="margin:0">Threats without a place on the map: cyber, data exposure, fraud and infosec. <b style="color:var(--act)">${na}</b> at act, <b style="color:var(--watch)">${nw}</b> at watch.</p></div>
+ <div class="list">${L.map(c=>`<button class="row" data-nav="cyb:${c.id}">${badge(c.v,'sm')}<div class="m"><b>${esc(c.short)}</b><span>${esc(c.cat)} · ${c.tr>.3?'rising':c.tr<-.3?'easing':'stable'}</span><span class="top">${esc(c.why)}</span></div>${IC.chev}</button>`).join('')}</div><p class="cap">Demonstration items. Sources are described by type.</p>`}
+function vCyb(tv){const c=CYB().find(x=>x.id===tv.id);if(!c)return'<div class="oempty">Not found</div>';const A=actorCat().find(a=>(a.cyb||[]).includes(c.id));
+ return`<div class="pills"><span class="pill">Non-location threat</span><span class="pill">${esc(c.cat)}</span></div><h2 class="t">${esc(c.title)}</h2><p class="sub">Source: ${esc(c.src)}</p>
+ <div class="card"><div class="stat">${badge(c.v)}<div><h3>${bandWord(c.v)}</h3><p>${c.tr>.3?'Rising':c.tr<-.3?'Easing':'Stable'} over the next ${HZ}h.</p></div></div></div>
+ <div class="card"><div class="eyebrow">What we see</div><p>${esc(c.what)}</p><div class="eyebrow" style="margin-top:10px">Why it matters to ${esc(CLIENT.short)}</div><p>${esc(c.why)}</p>
+ <div class="eyebrow" style="margin-top:10px">Recommended actions</div><ul class="ul">${c.act.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ ${c.sit&&SITBY[c.sit]?`<div class="sec">Linked situation</div><div class="list"><button class="row" data-nav="sit:${c.sit}">${badge(sitWin(SITBY[c.sit]).v,'sm')}<div class="m"><b>${esc(SITBY[c.sit].short)}</b><span>${esc(SITBY[c.sit].region)}</span></div>${IC.chev}</button></div>`:''}
+ ${A?`<div class="sec">Actor</div><div class="list"><button class="row" data-nav="actor:${A.id}"><span class="pill">${esc(A.ty)}</span><div class="m"><b>${esc(A.name)}</b><span>${esc(A.type)}</span></div>${IC.chev}</button></div>`:''}`}
+{const _pp13=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];if(tv.v!=='actor'&&tv.v!=='cyb')return _pp13(stack,anim);
+ const r=_pp13([...stack.slice(0,-1),{v:'ac',id:AC[0].tail}],anim);r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${tv.v==='actor'?vActor(tv):vCyb(tv)}</div>`;return r}}
+{const _osc13=onSelChange;onSelChange=function(w){const tv=cur();if(tv.v==='actor'||tv.v==='cyb'){renderMap();return}return _osc13(w)}}
+{const _vo13=vOverview;vOverview=function(tv){return ovTab(tv)==='cyb'?ovCyb():_vo13(tv)}}
+{const _ts13=tabScores;tabScores=function(){const o={..._ts13()};o.cyb=Math.max(0,...CYB().map(c=>c.v));const A=actorList();o.act=A.length?A[0].v:0;return o}}
+
+/* ---------- summary + filters on Airports, Aircraft, Crew, Places ---------- */
+const TF={apt:'all',ac:'all',crew:'all',loc:'all'};
+const r1x=v=>Math.round(v*10)/10;
+const acRpl=a=>a.legs.some(L=>rpN(L)&&L.arr>=0&&L.dep<=HZ);
+const TFDEF={
+ apt:{ids:()=>netAps().map(a=>a.ic),nav:'site',get:ic=>atNow(()=>aptRisk(ic)),f:[['all','All',()=>1],['act','Act',R=>r1x(R.v)>=7],['watch','Watch',R=>r1x(R.v)>=5&&r1x(R.v)<7],['dis','Disruptions',R=>R.d.some(d=>d.k==='dis'&&d.v>0)],['ntm','NOTAMs',R=>R.d.some(d=>d.k==='ntm'&&d.v>=4)],['gnss','GNSS',R=>R.d.some(d=>d.k==='gnss'&&d.v>=4)],['sit','Situations',R=>R.d.some(d=>d.k==='sit'&&d.v>0)],['base','Bases',(R,ic)=>AC.some(a=>a.base===ic)]],
+  ban:()=>{const n=TFDEF.apt.ids().filter(ic=>r1x(TFDEF.apt.get(ic).v)>=7).length;return n?[`${n} airport${n===1?'':'s'} at act level`,'Open an airport for the drivers and its flights.','act']:null}},
+ ac:{ids:()=>AC.map(a=>a.tail),nav:'ac',get:t=>({pk:winPk(SER.ac[t]),a:ACBY[t]}),f:[['all','All',()=>1],['act','Act',x=>r1x(x.pk.v)>=7],['watch','Watch',x=>r1x(x.pk.v)>=5&&r1x(x.pk.v)<7],['rpl','Replan required',x=>acRpl(x.a)],['air','Airborne',x=>acAt(x.a,S.t).air],['gnd','On the ground',x=>!acAt(x.a,S.t).air]],
+  ban:()=>{const n=AC.filter(acRpl).length;return n?[`${n} aircraft need${n===1?'s':''} a route replan`,'A planned route crosses closed airspace.','rpl']:null}},
+ crew:{ids:()=>CREW.map(c=>c.id),nav:'crew',get:id=>({pk:winPk(SER.crew[id]),c:CREWBY[id]}),f:[['all','All',()=>1],['act','Act',x=>r1x(x.pk.v)>=7],['watch','Watch',x=>r1x(x.pk.v)>=5&&r1x(x.pk.v)<7],['chk','Check-in overdue',x=>x.c.chkH>12],['fly','Flying',x=>crewAt(x.c,S.t).air],['gnd','On the ground',x=>!crewAt(x.c,S.t).air],['sby','Standby',x=>!!x.c.standby||!x.c.tail]],
+  ban:()=>{const n=CREW.filter(c=>c.chkH>12).length;return n?[`${n} crew check-in${n===1?'':'s'} overdue`,'No check-in for more than 12 hours.','chk']:null}},
+ loc:{ids:()=>MONS().map(m=>m.id),nav:'mon',get:id=>locRisk(MONS().find(m=>m.id===id)),f:[['all','All',()=>1],['act','Act alerts',x=>x.a>0],['watch','Watch alerts',x=>!x.a&&x.w>0],['hotel','Hotels',x=>x.m.kind==='hotel'||x.m.cat==='hotel'],['city','Cities',x=>x.m.kind==='city'||x.m.cat==='city'],['cty','Countries',x=>x.m.kind==='country'||x.m.cat==='country'],['site','Company sites',x=>x.m.kind==='place'&&!['hotel','city','country','airport'].includes(x.m.cat)],['quiet','No alerts',x=>!x.a&&!x.w]],
+  ban:()=>{const n=MONS().map(locRisk).filter(x=>x.a).length;return n?[`${n} place${n===1?'':'s'} with an act alert`,'Open a place for the alert and what to do.','act']:null}}};
+function tfBar(tab){const D=TFDEF[tab];let ids=[];try{ids=D.ids()}catch(e){return''}const G={};ids.forEach(id=>{try{G[id]=D.get(id)}catch(e){G[id]=null}});
+ const n={};D.f.forEach(([k,,p])=>{n[k]=ids.filter(id=>{try{return G[id]&&p(G[id],id)}catch(e){return false}}).length});let h='';let b=null;try{b=D.ban()}catch(e){}
+ if(b)h+=`<button class="rplban${TF[tab]===b[2]?' on':''}" data-tf="${tab}:${TF[tab]===b[2]?'all':b[2]}"><span class="ri">!</span><div><b>${b[0]}</b><span>${b[1]} ${TF[tab]===b[2]?'Showing only these. Click to show all.':'Click to show only these.'}</span></div></button>`;
+ return h+`<div class="flf">${D.f.filter(([k])=>k==='all'||n[k]||TF[tab]===k).map(([k,l])=>`<button data-tf="${tab}:${k}" class="${TF[tab]===k?'on':''}${(k==='act'||k==='rpl'||k==='chk')&&n[k]?' r':''}">${l}<i>${n[k]}</i></button>`).join('')}</div>`}
+{const _ol13c=ovList;ovList=function(tab){const h=_ol13c(tab);const D=TFDEF[tab];if(!D||TF[tab]==='all')return h;const f=D.f.find(x=>x[0]===TF[tab]);if(!f)return h;
+ const re=new RegExp(`<button class="row[^"]*" data-nav="${D.nav}:([^"]+)">[\\s\\S]*?<\\/button>`,'g');const keep=[];let m;while((m=re.exec(h))){let ok=false;try{const g=D.get(m[1]);ok=!!(g&&f[2](g,m[1]))}catch(e){}if(ok)keep.push(m[0])}
+ return keep.length?`<div class="list">${keep.join('')}</div>`:`<div class="oempty">Nothing matches "${f[1].toLowerCase()}"</div>`}}
+{const _vo13b=vOverview;vOverview=function(tv){const tab=ovTab(tv);const h=_vo13b(tv);if(!TFDEF[tab])return h;const bar=tfBar(tab);
+ const i=h.indexOf('<div class="otool">');return i<0?bar+h:h.slice(0,i)+bar+h.slice(i)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b)return;e.stopPropagation();const[t,k]=b.dataset.tf.split(':');TF[t]=k;renderPanel(false)},true);
+try{drawPnav()}catch(e){}
+
+/* ---------- a selected flight shows only its own leg on the map ---------- */
+{const _rt13=renderTracks;renderTracks=function(){const tv=cur();if(!tv||tv.v!=='leg')return _rt13();const{a,L}=legOf(tv.id);if(!a||!L)return _rt13();const sv=a.legs;a.legs=[L];try{_rt13()}finally{a.legs=sv}}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
