@@ -5287,7 +5287,7 @@ function demoHotelAlert(){const ms=MONS().filter(m=>m.kind==='place');const m=ms
  p.innerHTML=`<span class="k">New alert · ${esc(a.kind)}</span><b>${esc(a.title)}</b><span class="s">${esc(a.sub)}</span>`;
  document.body.appendChild(p);const r=bell?bell.getBoundingClientRect():{right:innerWidth-20,bottom:60};p.style.top=(r.bottom+10)+'px';p.style.left=Math.max(10,Math.min(innerWidth-p.offsetWidth-10,r.right-p.offsetWidth))+'px';
  requestAnimationFrame(()=>p.classList.add('on'));
- p.addEventListener('click',()=>{p.remove();markRead(a.id);S.stack=[S.stack[0],{v:'alerts'},{v:'mon',id:m.id}];renderPanel('in');onSelChange()});
+ p.addEventListener('click',()=>{p.remove();markRead(a.id);S.stack=[S.stack[0],{v:'alerts'},{v:'mon',id:m.id}];renderPanel('in');try{renderMap()}catch(x){}const z=.035;fitBox(bboxLL(m.lat-z,m.lat+z,m.lon-z*1.8,m.lon+z*1.8),true,400)});
  setTimeout(()=>{p.classList.remove('on');setTimeout(()=>p.remove(),500)},12000)}
 {const _dh2=demoHtml;demoHtml=function(){return _dh2().replace('<div class="dcr"><div><b>Stress scenario</b>','<div class="dcr"><div><b>Incident near a crew hotel</b><p class="small m2">Raises a fictional act-level alert near your most recently monitored hotel (or place), as it would arrive live.</p></div><button class="btn gh" data-x="hotalert">Raise alert</button></div><div class="dcr"><div><b>Stress scenario</b>')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x="hotalert"]');if(!b)return;e.stopPropagation();closeModal();setTimeout(demoHotelAlert,1500)},true);
