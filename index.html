@@ -1236,6 +1236,41 @@ html,body{background:#101925}
 .rpc .rpg span{display:block;font-size:11px;color:var(--ink3,#8193a8);text-transform:uppercase;letter-spacing:.06em}.rpc .rpg b{font-size:15px;color:#fff}
 .rpc .rpg .x b{color:#ffb35c}.rpc .btns{display:flex;gap:8px;margin:4px 0 8px}
 .trk.rpp{stroke-linecap:round}
+/* v5.12 */
+#pmode{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:8px 8px 0;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex:none}
+#pmode button{padding:6px 0;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink3)}
+#pmode button:hover{color:var(--ink)}
+#pmode button.on{background:rgba(139,219,247,.16);color:var(--cyan)}
+#pnav .nb{display:none!important}
+#pnav button{gap:2px!important;padding:7px 0 6px!important}
+#pnav .psc{font:800 11.5px/1 var(--disp);font-style:normal;color:var(--c);margin-top:2px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#pnav.thr button.on{color:#ffb38a}#pnav.thr button.on::after{background:#ffb38a!important}
+.tcau{border:1px solid rgba(245,158,58,.55);background:rgba(245,158,58,.1);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.tcau b{color:#f5a03a;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}.tcau p{margin:4px 0 0;font-size:13px;line-height:1.45}
+.tlow{color:#f5a03a;margin:8px 0}
+.tlist{display:grid;gap:8px;margin-top:10px}
+.trow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.025)}
+.trow.lo{border-color:rgba(245,158,58,.6);background:rgba(245,158,58,.06)}.trow.hi{border-color:rgba(139,219,247,.45)}
+.trow.lock{opacity:.7}
+.trow .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.trow .th b{font-size:13.5px}
+.trow .tv{font:700 12.5px var(--disp);color:var(--ink3);font-variant-numeric:tabular-nums}.trow.lo .tv{color:#f5a03a}.trow.hi .tv{color:var(--cyan)}
+.trow p{margin:3px 0 6px;font-size:12px;color:var(--ink3);line-height:1.4}
+.tsl{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3)}.tsl input{flex:1;accent-color:var(--cyan)}.trow.lo .tsl input{accent-color:#f5a03a}
+.trs{font-size:11.5px;color:var(--cyan);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.tfoot{margin-top:12px}.tfoot .btn[disabled]{opacity:.45;pointer-events:none}
+.tnote{display:block;width:calc(100% - 0px);text-align:left;margin:0 0 10px;padding:8px 11px;border-radius:10px;border:1px solid rgba(245,158,58,.55);background:rgba(245,158,58,.08)}
+.tnote b{display:block;font-size:12px;color:#f5a03a}.tnote span{font-size:12px;color:var(--ink2,var(--ink))}
+.mkbrand{display:flex;flex-direction:column;gap:6px;padding:4px 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.mkbrand img{width:120px;height:auto}.mkbrand span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.rplban{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,77,61,.6);background:rgba(255,77,61,.1)}
+.rplban.on{background:rgba(255,77,61,.2)}
+.rplban .ri{flex:none;width:20px;height:20px;border-radius:50%;background:#ff4d3d;color:#fff;font:800 13px/20px var(--disp);text-align:center}
+.rplban b{display:block;font-size:13px;color:#ff8a7d}.rplban span{font-size:12px;color:var(--ink3)}
+.flf{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.flf button{padding:4px 9px;border-radius:14px;border:1px solid var(--line);font-size:11.5px;font-weight:650;color:var(--ink3)}
+.flf button i{font-style:normal;margin-left:5px;opacity:.75;font-variant-numeric:tabular-nums}
+.flf button:hover{color:var(--ink)}.flf button.on{background:rgba(139,219,247,.15);border-color:rgba(139,219,247,.5);color:var(--cyan)}
+.flf button.r{border-color:rgba(255,77,61,.55);color:#ff8a7d}.flf button.r.on{background:rgba(255,77,61,.18);color:#ffb0a6}
 </style>
 </head>
 <body>
@@ -1384,7 +1419,7 @@ const SEV=['','Minimal','Minor','Moderate','Major','Severe'];
 const SITS=[
 {id:'S1',code:'SIT-2614',title:'Direct action against business aviation',short:'Jet terminal actions',region:'Western Europe · 4 airports',cats:['Physical','Activist','Multi-site'],
  anchor:[47.4,-3.6],
- score:[[0,4.6],[12,5.0],[24,5.9],[36,6.8],[42,7.6],[46,8.4],[50,8.2],[54,7.1],[62,5.8],[72,5.0]],
+ score:[[0,4.0],[12,4.3],[24,5.1],[36,5.8],[42,6.5],[46,7.2],[50,7.1],[54,6.1],[62,5.0],[72,4.3]],
  lik:{p:.72,what:'At least one disruptive action at a listed business aviation terminal in the next 72 hours'},
  sev:3,sevWhat:'Operational disruption of 2 to 4 hours, risk of damage to parked aircraft, confrontation with crew and passengers',
  conf:'B2',confWord:'Moderate',
@@ -2780,7 +2815,7 @@ drawOffChip();
 addEventListener('offline',()=>toast('Offline: running from the stored copy'));addEventListener('online',()=>toast('Back online'));
 
 /* ---------- logo: triple tap resets ---------- */
-let taps=[];$('#logo').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(x=>n-x<700);taps.push(n);if(taps.length>=3){taps=[];resetAll()}});
+$('#logo').addEventListener('click',()=>openManukai());
 function resetAll(){if(Date.now()-T0>10*60e3){location.reload();return}stopPlay();closeModal();closeLayers();S.stack=[{v:'ov',tab:'sit'}];S.applied={};S.sent={};S.layers={ac:true,crew:true,sit:true,trk:true,ghost:true,cty:true,city:true,gnss:true,easa:true,tfr:true,adv:true,mon:true};S.lens='all';platTab='investor';apiFmt='stix';setT(0);renderPanel('back');const r=REGIONS.global[1];fitBox(bboxLL(r[0],r[1],r[2],r[3]));[...$('#regions').children].forEach((x,i)=>x.classList.toggle('on',i===0));toast('Demo reset')}
 
 /* ---------- countries (from Aware) ---------- */
@@ -5394,6 +5429,180 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-rpv]'),ac=
   if(RPLPREV===k){const pts=[];for(let i=0;i<R.p.length;i+=2)pts.push(proj(R.p[i],R.p[i+1]));h+=`<path class="trk rpp" d="${pathOf(pts)}" stroke="#83ddd5" stroke-width="3" stroke-dasharray="1 7" opacity="1"/>`}}
  if(h)$('#trks').insertAdjacentHTML('beforeend',h)}}
 try{drawPnav();renderMap()}catch(e){}
+
+/* =====================================================================
+   v5.12: RiskScore per category in the tabs, Operations | Threats switch
+   (Situations, Actors, Countries, Zones), Manukai panel behind the logo
+   (demo, investor, how it works, API), operator risk tuning in Settings
+   ===================================================================== */
+
+/* ---------- operator risk tuning ---------- */
+const TUNE=[
+ {k:'gnss',n:'GNSS interference',d:'Jamming and spoofing situations, and GNSS interference at airports.',min:.6,max:1.3},
+ {k:'drone',n:'Drone activity',d:'Drone sightings and incursions near airports.',min:.7,max:1.3},
+ {k:'protest',n:'Protests and activism',d:'Demonstrations, direct action and civil unrest.',min:.7,max:1.3},
+ {k:'crime',n:'Crime against crew',d:'Robbery and theft around crew transfers and hotels.',min:.7,max:1.3},
+ {k:'hoax',n:'Hoax and bomb threats',d:'Hoax calls and threats against airports and FBOs.',min:.8,max:1.3},
+ {k:'cyber',n:'Cyber and data exposure',d:'Data leaks, phishing and other cyber incidents.',min:.7,max:1.3},
+ {k:'wx',n:'Winter weather',d:'Snow, freezing precipitation and de-icing, from METAR and TAF.',min:.6,max:1.3},
+ {k:'ntm',n:'NOTAM restrictions',d:'Closures and restrictions published in NOTAMs.',min:.7,max:1.3},
+ {k:'dis',n:'Airport disruptions',d:'Strikes, outages and delays at airports.',min:.7,max:1.3},
+ {k:'cty',n:'Country baseline',d:'The country part of an airport score.',min:.8,max:1.2},
+ {k:'mil',n:'Military and hybrid',d:'Military activity and state-linked hybrid threats. Can be raised, not lowered.',min:1,max:1.3},
+ {k:'air',n:'Conflict zones (EASA)',d:'Official EASA conflict zone bulletins. Fixed, because they are regulatory.',min:1,max:1,lock:1}];
+const TUNEBY=Object.fromEntries(TUNE.map(x=>[x.k,x]));
+if(!OPS.tune)OPS.tune={};
+const tk=k=>{const f=TUNEBY[k];if(!f)return 1;const v=+OPS.tune[k];return isFinite(v)&&v>0?Math.min(f.max,Math.max(f.min,v)):1};
+function tuneKey(s){const c=(s.cats||[]).map(x=>x.toLowerCase());const ti=(s.title+' '+(s.short||'')).toLowerCase();const has=x=>c.includes(x);
+ if(has('military')||has('hybrid'))return'mil';if(has('electronic')||/gnss|jamming|spoof/.test(ti))return'gnss';if(/drone|uas/.test(ti))return'drone';
+ if(has('cyber'))return'cyber';if(has('hoax')||has('threat'))return'hoax';if(has('activist')||has('activism')||has('civil unrest'))return'protest';if(has('criminal'))return'crime';return null}
+const tuneOn=()=>TUNE.some(f=>tk(f.k)!==1);
+const pct=k=>{const v=Math.round((k-1)*100);return v===0?'Default':(v>0?'+':'−')+Math.abs(v)+'%'};
+function applyTune(){
+ for(const s of SITS){if(!s._sc0)s._sc0=s.score.map(p=>[...p]);const k=tk(tuneKey(s));s.score=s._sc0.map(([h,v])=>[h,Math.min(10,Math.round(v*k*100)/100)]);s.peak=peakOf(s)}
+ MEMO.clear();RAP_MEMO.clear();WMEMO.clear();
+ for(const a of AC)SER.ac[a.tail]=Array.from({length:73},(_,h)=>expo('ac',a.tail,h));
+ for(const c of CREW)SER.crew[c.id]=Array.from({length:73},(_,h)=>expo('crew',c.id,h));
+ for(const s of SITS){const list=[];for(const kind of['ac','crew'])for(const id of Object.keys(SER[kind])){let mx=0,first=null,last=null;SER[kind][id].forEach((e,h)=>{const b=e.by.find(x=>x.sit===s);if(b){mx=Math.max(mx,b.s);if(first===null)first=h;last=h}});if(mx>0)list.push({kind,id,mx,first,last})}
+  list.sort((a,b)=>b.mx-a.mx||(a.kind<b.kind?-1:1));SITEXP[s.id]=list}}
+/* weather and airport components */
+{const _ww=wxWin;wxWin=function(ic,t0,t1){const r=_ww(ic,t0,t1);const k=tk('wx');if(!r||k===1)return r;return{...r,w:{...r.w,v:Math.min(10,r.w.v*k)}}}}
+{const _ar12=aptRisk;aptRisk=function(ic){const R=_ar12(ic);if(!tuneOn())return R;const m={gnss:tk('gnss'),ntm:tk('ntm'),dis:tk('dis'),cty:tk('cty')};
+ const d=R.d.map(x=>m[x.k]&&m[x.k]!==1?{...x,v:Math.min(10,x.v*m[x.k]),tuned:m[x.k]}:x);const v=Math.max(...d.map(x=>x.v));return{...R,d,v,top:[...d].sort((a,b)=>b.v-a.v).filter(x=>x.v>0)}}}
+if(tuneOn())try{applyTune()}catch(e){console.warn(e)}
+
+function tuneHtml(){const sitsOf=k=>SITS.filter(s=>tuneKey(s)===k).map(s=>s.short);
+ const low=TUNE.filter(f=>tk(f.k)<1);
+ return`<div class="tcau"><b>Caution</b><p>Setting a risk lower than the Manukai default is the operator's own responsibility. It lowers RiskScores, act and watch items and alerts for everyone on this device. Every change is recorded in the decision log.</p></div>
+ <p class="small m2">Adjust how heavily a risk type counts for your operation, within a set range. Use it for risks you manage well with your own procedures, for example GNSS interference for crews trained and equipped for it, or raise a risk you want to weigh more.</p>
+ ${low.length?`<p class="small tlow">${low.length} risk type${low.length===1?' is':'s are'} set below default: ${low.map(f=>f.n+' '+pct(tk(f.k))).join(', ')}.</p>`:''}
+ <div class="tlist">${TUNE.map(f=>{const v=tk(f.k);const sl=sitsOf(f.k);const cls=v<1?' lo':v>1?' hi':'';
+  return`<div class="trow${cls}${f.lock?' lock':''}"><div class="th"><b>${f.n}</b><span class="tv">${f.lock?'Fixed':pct(v)}</span></div><p>${f.d}${sl.length?` Now applies to: ${sl.map(esc).join(', ')}.`:''}</p>
+  ${f.lock?'':`<div class="tsl"><span>${pct(f.min)==='Default'?'0%':pct(f.min)}</span><input type="range" data-tune="${f.k}" min="${f.min}" max="${f.max}" step=".05" value="${v}" aria-label="${f.n}"><span>${pct(f.max)}</span>${v!==1?`<button class="trs" data-tr="${f.k}">Reset</button>`:''}</div>`}</div>`}).join('')}</div>
+ <div class="tfoot"><button class="btn" data-tr="all"${tuneOn()?'':' disabled'}>Reset all to Manukai defaults</button></div>`}
+function setTune(k,v){const f=TUNEBY[k];if(!f||f.lock)return;const old=tk(k);v=Math.round(Math.min(f.max,Math.max(f.min,v))*100)/100;if(v===old)return;
+ if(v===1)delete OPS.tune[k];else OPS.tune[k]=v;
+ logAct('Risk tuning',`${f.n}: ${pct(old)} → ${pct(v)}`,'tune:'+k,v<1?'Set below the Manukai default. Operator responsibility.':'');
+ saveOps();applyTune();refreshAll();toast(`${f.n} set to ${pct(v).toLowerCase()}`)}
+$('#modal').addEventListener('change',e=>{const i=e.target.closest('[data-tune]');if(!i)return;setTune(i.dataset.tune,+i.value);const b=$('#sbody');if(b&&SEC==='tune'){const st=b.scrollTop;b.innerHTML=tuneHtml();b.scrollTop=st}});
+$('#modal').addEventListener('input',e=>{const i=e.target.closest('[data-tune]');if(!i)return;const r=i.closest('.trow');const tv=r&&r.querySelector('.tv');if(tv)tv.textContent=pct(+i.value);if(r){r.classList.toggle('lo',+i.value<1);r.classList.toggle('hi',+i.value>1)}});
+$('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;e.stopPropagation();const k=b.dataset.tr;
+ if(k==='all'){if(!tuneOn())return;OPS.tune={};logAct('Risk tuning','All risk types reset to Manukai defaults','tune:all','');saveOps();applyTune();refreshAll();toast('Risk tuning reset to defaults')}else setTune(k,1);
+ const sb=$('#sbody');if(sb&&SEC==='tune'){const st=sb.scrollTop;sb.innerHTML=tuneHtml();sb.scrollTop=st}},true);
+/* tuning note in the Network briefing */
+{const _vb12=vBrief;vBrief=function(){const h=_vb12();if(!tuneOn())return h;const ch=TUNE.filter(f=>tk(f.k)!==1);
+ return`<button class="tnote" data-x="set:tune"><b>Operator tuning active</b><span>${ch.map(f=>f.n+' '+pct(tk(f.k))).join(' · ')}</span></button>`+h}}
+
+/* ---------- settings vs Manukai panel ---------- */
+const MKK=['investor','government','partner','demo'];
+const SECS_SET=SECS.filter((x,i)=>!MKK.includes(x[0])&&!(x[0]==='g'&&x[1]==='Platform'));
+{const i=SECS_SET.findIndex(x=>x[0]==='adv');SECS_SET.splice(i+1,0,['tune','Risk tuning'])}
+const SECS_MK=[['g','Manukai'],['government','How it works'],['investor','Investor view'],['partner','Threat Intelligence API'],['g','This demo'],['demo','Demo and offline']];
+let MKMODE=false;
+const setSecs=a=>SECS.splice(0,SECS.length,...a);setSecs(SECS_SET);
+{const _os=openSettings;openSettings=function(sec){if(!sec&&MKK.includes(SEC))SEC='profile';const want=sec||SEC;if(MKK.includes(want))return openManukai(want);MKMODE=false;setSecs(SECS_SET);if(!sec&&MKK.includes(SEC))SEC='profile';_os(sec);const bx=$('#modal .mbox');if(bx)bx.classList.remove('mk')}}
+function openManukai(sec){MKMODE=true;setSecs(SECS_MK);SEC=MKK.includes(sec)?sec:'government';_osRaw();const bx=$('#modal .mbox');if(bx)bx.classList.add('mk')}
+function _osRaw(){SED=null;closeLayers();const m=$('#modal');
+ m.innerHTML=`<div class="mbox set"><nav class="snav" id="snav"></nav><div class="smain"><div class="mhead"><h2 id="stitle"></h2><button class="mclose" data-close aria-label="Close">${IC.x}</button></div><div class="mbody" id="sbody"></div></div></div>`;m.classList.add('on');drawSettings()}
+{const _ds12=drawSettings;drawSettings=function(){_ds12();const nv=$('#snav');if(!nv)return;
+ if(MKMODE&&!nv.querySelector('.mkbrand'))nv.insertAdjacentHTML('afterbegin',`<div class="mkbrand"><img src="${LOGO_FULL}" alt="Manukai"><span>Predictive Threat Intelligence</span></div>`);
+ if(SEC==='tune'){const b=$('#sbody');if(b){b.innerHTML=tuneHtml();b.scrollTop=0}const t=$('#stitle');if(t)t.textContent='Risk tuning'}}}
+{const _sc12=secCount;secCount=function(k){if(k==='tune'){const n=TUNE.filter(f=>tk(f.k)!==1).length;return n||''}return _sc12(k)}}
+$('#logo').title='Manukai: how it works, investor view, API and demo';
+
+/* ---------- Operations | Threats ---------- */
+Object.assign(OVN,{act:'Actors',zon:'Zones'});
+const THRK=['sit','act','cty','zon'];
+const PNAV_THR=[['sit','Situations','<path d="M12 2 1 21h22L12 2zm0 4.2L19.5 19h-15L12 6.2zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>'],
+ ['act','Actors','<path d="M9 11a4 4 0 110-8 4 4 0 010 8zm7.5 0a3.5 3.5 0 110-7 3.5 3.5 0 010 7zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.5 1v-1c0-2-.8-3.8-2.2-5.1 3.4.3 6.2 2.5 6.2 5.1v1z"/>'],
+ ['cty','Countries','<path d="M5 3h2v18H5zM8 4h11l-2 4 2 4H8z"/>'],
+ ['zon','Zones','<path d="M12 2l8.7 5v10L12 22l-8.7-5V7zm0 2.3L5.3 8.2v7.6l6.7 3.9 6.7-3.9V8.2z"/><path d="M8 9.5l8 5M16 9.5l-8 5" stroke="currentColor" stroke-width="1.6"/>']];
+const pmode=()=>THRK.includes(ovTab(S.stack[0]))?'thr':'ops';
+/* actors from the situations */
+function actorList(){const m=new Map();for(const s of SITS){if(!s.actor||!s.actor.id)continue;const a=s.actor;if(!m.has(a.id))m.set(a.id,{a,sits:[]});m.get(a.id).sits.push(s)}
+ return[...m.values()].map(x=>({...x,v:Math.max(...x.sits.map(s=>sitWin(s).v))})).sort((a,b)=>b.v-a.v)}
+function zoneList(){const out=[];
+ CZIBS.forEach((z,i)=>{const c=EASA_CAT[z.cat]||['',''];out.push({nav:'easa:'+i,g:'easa',v:z.cat==='no'?8.5:z.cat==='caution'?5:6.5,t:z.title,s:c[0]})});
+ GNSS.filter(g=>g.p>10).sort((a,b)=>b.p-a.p).slice(0,20).forEach(g=>{const c=CITIES.map(c=>({c,d:hav(c.ll[0],c.ll[1],g.lat,g.lon)})).sort((a,b)=>a.d-b.d)[0];
+  out.push({nav:'gnss:'+g.i,g:'gnss',v:Math.min(6.5,5+g.p/30)*tk('gnss'),t:`GNSS interference ${c&&c.d<600?'near '+c.c.city:g.lat.toFixed(1)+'°, '+g.lon.toFixed(1)+'°'}`,s:`${g.p}% of aircraft affected · ${g.d} of 7 days`})});
+ (typeof TFRS!=='undefined'?TFRS:[]).forEach((z,i)=>{if(z.e<S.t||z.b>S.t+HZ)return;out.push({nav:'tfr:'+i,g:'tfr',v:4,t:`${typeof tyOf==='function'?(tyOf(z).n||tyOf(z)[0]||'Flight restriction'):'Flight restriction'}`,s:`${z.loc||''}${z.alt?' · '+z.alt:''}`})});
+ return out}
+function zoneScore(){const a=atNow(()=>Math.max(0,...netAps().map(x=>{const R=aptRisk(x.ic);return Math.max(0,...R.d.filter(d=>d.k==='air'||d.k==='gnss').map(d=>d.v))})));
+ let r=0;try{for(const ac of AC)for(const L of ac.legs)if(rplNeed(L)&&L.arr>=0&&L.dep<=HZ)r=8.5}catch(e){}return Math.max(a,r)}
+const rowB=(nav,v,t,s,extra='')=>`<button class="row" data-nav="${nav}">${badge(v,'sm')}<div class="m"><b>${esc(t)}</b><span>${s}</span>${extra}</div>${IC.chev}</button>`;
+function ovActors(){const L=actorList();if(!L.length)return`<div class="oempty">No actors attributed in the current situations.</div>`;
+ return`<p class="small m2 pkn">Actors linked to current situations, ranked by the highest RiskScore of their situations in the next ${HZ}h. Open one for the full profile.</p><div class="list">${L.map(({a,sits,v})=>
+  `<button class="row" data-actor="${sits[0].id}">${badge(v,'sm')}<div class="m"><b>${esc(a.name)} <span class="tl">${esc(a.id)}</span></b><span>${esc(a.type||a.tier||'')}</span><span class="top">${sits.map(s=>esc(s.short)).join(', ')} · ${Math.round((a.match||0)*100)}% match${a.intent?' · intent '+esc(a.intent).toLowerCase():''}${a.cap?' · capability '+esc(a.cap).toLowerCase():''}</span></div>${IC.chev}</button>`).join('')}</div>
+  <p class="cap">Unattributed situations (${SITS.filter(s=>!s.actor||!s.actor.id).length}) are not listed. The full actor catalogue stays with Manukai analysts.</p>`}
+function ovCountries(){const pres=new Set(PRES.map(o=>o.cc));const all=[...CDATA].sort((a,b)=>b.score-a.score);
+ const row=c=>rowB('cty:'+c.cc,c.score,c.name,`${esc(c.region||'')}${c.trend&&c.trend!=='flat'?' · '+(c.trend==='up'?'rising':'easing'):''}`);
+ const mine=all.filter(c=>pres.has(c.cc)),oth=all.filter(c=>!pres.has(c.cc)&&c.score>=5);
+ return`<div class="sec">Where you operate<em>${mine.length}</em></div><div class="list">${mine.map(row).join('')}</div><div class="sec">Other countries at watch or act<em>${oth.length}</em></div><div class="list">${oth.map(row).join('')}</div>`}
+function ovZones(){const Z=zoneList();const g=(k,n)=>{const r=Z.filter(z=>z.g===k).sort((a,b)=>b.v-a.v);return r.length?`<div class="sec">${n}<em>${r.length}</em></div><div class="list">${r.map(z=>rowB(z.nav,z.v,z.t,esc(z.s))).join('')}</div>`:''};
+ return g('easa','Conflict zones (EASA)')+g('gnss','GNSS interference, highest')+g('tfr',`US flight restrictions, next ${HZ}h`)}
+{const _vo12=vOverview;vOverview=function(tv){const tab=ovTab(tv);if(tab==='act')return ovActors();if(tab==='zon')return ovZones();if(tab==='cty')return ovCountries();return _vo12(tv)}}
+PB.addEventListener('click',e=>{const b=e.target.closest('[data-actor]');if(!b)return;e.stopPropagation();openSit(b.dataset.actor);cur().tab='actor';renderPanel(false)},true);
+$('#dbody').addEventListener('click',e=>{const b=e.target.closest('[data-actor]');if(!b)return;e.stopPropagation();openSit(b.dataset.actor);cur().tab='actor';renderPanel(false)},true);
+
+/* ---------- tabs: RiskScore per category instead of counters ---------- */
+function tabScores(){return wm('tabsc',()=>{const c=navCounts();const o={};for(const k in c)o[k]=c[k].m||0;
+ o.brief=topSit().v;o.fl=atNow(()=>Math.max(0,...allLegs().filter(({L})=>L.arr>=0&&L.dep<=HZ).map(({a,L})=>legMax(a,L))));
+ o.loc=Math.max(0,...MONS().map(m=>locRisk(m).base||0));
+ o.sit=topSit().v;const A=actorList();o.act=A.length?A[0].v:0;o.cty=Math.max(0,...PRES.map(p=>CBY[p.cc]?CBY[p.cc].score:0));o.zon=zoneScore();return o})}
+drawPnav=function(){const el=$('#pnav');if(!el)return;const tab=ovTab(S.stack[0]);const det=S.stack.length>1&&!WIDE;const mode=pmode();
+ const items=mode==='thr'?PNAV_THR:PNAV;let sc={},cn={};try{sc=tabScores();cn=navCounts()}catch(e){}
+ el.classList.toggle('thr',mode==='thr');el.style.gridTemplateColumns=`repeat(${items.length},1fr)`;
+ el.innerHTML=items.map(([k,n,p])=>{const v=sc[k]||0;const x=cn[k];const tip=`${n}: highest RiskScore ${f1(v)} in the next ${HZ}h${x&&(x.a||x.w)?` · ${x.a?x.a+' act':''}${x.a&&x.w?', ':''}${x.w?x.w+' watch':''}`:''}`;
+  return`<button data-sb="${k}" class="${tab===k&&!det?'on':''}" title="${tip}">${svgI(p||(k==='ac'?IC.plane:IC.person))}<span>${n}</span><em class="psc" style="--c:${col(v)}">${v>0?f1(v):'–'}</em></button>`}).join('');
+ let pm=$('#pmode');if(!pm){el.insertAdjacentHTML('beforebegin','<div id="pmode" role="tablist"><button data-pm="ops" role="tab">Operations</button><button data-pm="thr" role="tab">Threats</button></div>');pm=$('#pmode')}
+ pm.querySelectorAll('[data-pm]').forEach(b=>{const on=b.dataset.pm===mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;e.stopPropagation();if(b.dataset.pm===pmode())return;showTab(b.dataset.pm==='thr'?'sit':'brief')},true);
+{const _rf12=refreshAll;refreshAll=function(){_rf12();try{drawPnav()}catch(e){}}}
+try{drawPnav()}catch(e){console.warn(e)}
+
+/* ---------- Flights: route conflict banner and filters ---------- */
+let FLF='all';
+const FLFS=[['all','All'],['rpl','Replan required'],['risk','Act or watch'],['air','Airborne'],['h24','Next 24h'],['lh','Long-haul']];
+const rpN=L=>{try{return rplNeed(L)}catch(e){return false}};
+function flBase(){const t=S.t;return allLegs().filter(x=>x.L.arr>=t).map(x=>{const m=legMax(x.a,x.L);return{...x,m:rpN(x.L)?Math.max(m,7):m}})}
+const flPred={all:()=>true,rpl:x=>{try{return rplNeed(x.L)}catch(e){return false}},risk:x=>x.m>=5||(()=>{try{return rplNeed(x.L)}catch(e){return false}})(),air:x=>x.L.dep<=S.t,h24:x=>x.L.dep<=S.t+24,lh:x=>(x.L.arr-x.L.dep)>=6};
+{const _ol12=ovList;ovList=function(tab){if(tab!=='fl')return _ol12(tab);const q=(OVQ.fl||'').trim().toLowerCase();const so=OVS.fl||'risk';const hit=s=>!q||s.toLowerCase().includes(q);
+ let r=flBase().filter(flPred[FLF]).filter(x=>hit([x.a.tail,x.a.type,x.L.f,x.L.t,AP[x.L.f][1],AP[x.L.t][1]].join(' ')));
+ r.sort(so==='az'?(x,y)=>x.a.tail.localeCompare(y.a.tail)||x.L.dep-y.L.dep:so==='dep'?(x,y)=>x.L.dep-y.L.dep:(x,y)=>y.m-x.m||x.L.dep-y.L.dep);
+ const nm=(FLFS.find(f=>f[0]===FLF)||['',''])[1].toLowerCase();
+ return r.length?`<div class="list">${r.map(({a,L,m})=>flRow(a,L,m)).join('')}</div>`:`<div class="oempty">No upcoming flights match "${nm}"${q?' and your search':''}.</div>`}}
+function flBar(){const B=flBase();const n=Object.fromEntries(FLFS.map(([k])=>[k,B.filter(flPred[k]).length]));const nr=n.rpl;
+ let h='';if(nr)h+=`<button class="rplban${FLF==='rpl'?' on':''}" data-flf="${FLF==='rpl'?'all':'rpl'}"><span class="ri">!</span><div><b>${nr} route${nr===1?'':'s'} cross${nr===1?'es':''} closed airspace</b><span>Replan required before departure. ${FLF==='rpl'?'Showing only these. Click to show all.':'Click to show only these.'}</span></div></button>`;
+ return h+`<div class="flf" role="group" aria-label="Filter flights">${FLFS.map(([k,l])=>`<button data-flf="${k}" class="${FLF===k?'on':''}${k==='rpl'&&n.rpl?' r':''}">${l}<i>${n[k]}</i></button>`).join('')}</div>`}
+{const _vo12b=vOverview;vOverview=function(tv){const h=_vo12b(tv);if(ovTab(tv)!=='fl')return h;const i=h.indexOf('<div class="otool">');return i<0?flBar()+h:h.slice(0,i)+flBar()+h.slice(i)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-flf]');if(!b)return;e.stopPropagation();FLF=b.dataset.flf;renderPanel(false)},true);
+/* the Flights tab opened from a replan alert or the briefing lands on the filter */
+
+/* ---------- flight detail (a list row opens the flight, not the aircraft) ---------- */
+const legRef=(a,L)=>`${a.tail}~${a.legs.indexOf(L)}`;
+const legOf=id=>{const[tail,i]=String(id).split('~');const a=ACBY[tail];return a?{a,L:a.legs[+i]}:{}};
+{const _fr=flRow;flRow=function(a,L,m){return _fr(a,L,m).replace(`data-nav="ac:${a.tail}"`,`data-nav="leg:${legRef(a,L)}"`)}}
+function vLeg(tv){const{a,L}=legOf(tv.id);if(!a||!L)return'<div class="oempty">Flight not found</div>';const t=S.t;
+ const m0=legMax(a,L);const m=rpN(L)?Math.max(m0,7):m0;const st=L.arr<t?['Landed','']:L.dep<=t?['Airborne','cy']:['Scheduled',''];const need=(()=>{try{return rplNeed(L)}catch(e){return false}})();
+ const fl=legFlags(a,L);const A=AP[L.f],B=AP[L.t];const nm=Math.round(L.dist/1.852);const bt=L.arr-L.dep;
+ /* what drives the risk along the flight */
+ const drv=new Map();let pkH=null,pk=0;for(let h=Math.max(0,Math.floor(L.dep));h<=Math.min(72,Math.ceil(L.arr)+1);h++){const e=SER.ac[a.tail][h];if(!e)continue;if(e.s>pk){pk=e.s;pkH=h}for(const b of e.by){const x=drv.get(b.sit.id);if(!x||b.s>x.s)drv.set(b.sit.id,{s:b.s,sit:b.sit,h,why:b.why})}}
+ const D=[...drv.values()].sort((x,y)=>y.s-x.s);
+ const crew=CREW.filter(c=>c.tail===a.tail);
+ const apRow=(ic,lbl,when)=>{let R=null;try{R=atNow(()=>aptRisk(ic))}catch(e){}return`<button class="row" data-nav="site:${ic}">${R&&R.v>0?badge(R.v,'sm'):'<span class="pill p-ok">Clear</span>'}<div class="m"><b>${lbl} ${ic} · ${esc(AP[ic][1])}</b><span>${when}${R&&R.top[0]?' · '+esc(R.top[0].n)+': '+esc(R.top[0].why):''}</span></div>${IC.chev}</button>`};
+ let h=`<div class="pills"><span class="pill">Flight</span><span class="pill ${st[1]}">${st[0]}</span>${fl.map(([n,c])=>`<span class="pill" style="color:${c};background:color-mix(in srgb,${c} 16%,transparent)">${n}</span>`).join('')}</div>
+ <h2 class="t">${L.f} → ${L.t}</h2><p class="sub">${esc(A[1])} to ${esc(B[1])}<br>${a.tail} · ${esc(a.type)} · ${dayStr(L.dep)} ${hhmm(L.dep)}–${hhmm(L.arr)} UTC · ${Math.floor(bt)}h${String(Math.round((bt%1)*60)).padStart(2,'0')} · ${nm.toLocaleString('en-GB')} NM${L.rt?' · planned route':''}</p>`;
+ h+=`<div class="card"><div class="stat">${m>0?badge(m):'<span class="pill p-ok">Clear</span>'}<div><h3>${need?'Act: replan required':m>0?bandWord(m)+' on this flight':'No situation on this flight'}</h3><p>${need?'The planned route crosses closed airspace. '+(m0>0?`Situations on the flight: highest ${f1(m0)}${D[0]?', '+esc(D[0].sit.short):''}.`:''):m>0?`Highest RiskScore ${f1(m)}${pkH!=null?', '+plus(pkH).toLowerCase():''}${D[0]?', driven by '+esc(D[0].sit.short):''}.`:'No situation zone on the route or at either end during the flight.'}</p></div></div></div>`;
+ if(need||(typeof rplDone==='function'&&rplDone(L)))try{h+=rplCard(a,L)}catch(e){}
+ h+=`<div class="sec">Airports</div><div class="list">${apRow(L.f,'From',`Departs ${hhmm(L.dep)} UTC`)}${apRow(L.t,'To',`Arrives ${hhmm(L.arr)} UTC`)}</div>`;
+ if(D.length)h+=`<div class="sec">Situations on this flight<em>${D.length}</em></div><div class="list">${D.map(x=>`<button class="row" data-nav="sit:${x.sit.id}">${badge(x.s,'sm')}<div class="m"><b>${esc(x.sit.short)}</b><span>${esc(x.why)} · ${plus(x.h)}</span></div>${IC.chev}</button>`).join('')}</div>`;
+ if(crew.length)h+=`<div class="sec">Crew<em>${crew.length}</em></div><div class="list">${crew.map(c=>crewRow(c,Math.max(t,L.dep))).join('')}</div>`;
+ h+=`<div class="sec">Aircraft</div><div class="list">${acRow(a,t)}</div>`;return h}
+{const _pp12=panelParts;panelParts=function(stack,anim){const tv=stack[stack.length-1];if(tv.v!=='leg')return _pp12(stack,anim);
+ const{a}=legOf(tv.id);const r=_pp12([...stack.slice(0,-1),{v:'ac',id:a?a.tail:AC[0].tail}],anim);
+ r.body=`<div class="${anim==='in'?'anim-in':anim==='back'?'anim-back':''}">${vLeg(tv)}</div>`;return r}}
+{const _sel12=selection;selection=function(){const s=_sel12();for(const v of S.stack)if(v.v==='leg'){const{a}=legOf(v.id);if(a)s.ac=a.tail}return s}}
+{const _osc12=onSelChange;onSelChange=function(w){const tv=cur();if(tv.v!=='leg')return _osc12(w);renderMap();const{L}=legOf(tv.id);if(!L)return;const P=L.pts.map(p=>proj(p[0],p[1]));const b=bboxPts(P);const pd=Math.max(2,(b[2]-b[0])*.12);fitBox([b[0]-pd,b[1]-pd,b[2]+pd,b[3]+pd],true,40)}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
