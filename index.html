@@ -1312,6 +1312,12 @@ html,body{background:#101925}
 .thr2>i{position:absolute;top:0;bottom:0;border-radius:3px}.thr2.w>i{background:rgba(245,197,66,.45)}.thr2.a>i{background:rgba(255,77,61,.5)}
 .thr2 span{position:absolute;top:8px;transform:translateX(-50%);font-size:10.5px;color:var(--ink3)}
 .thr2 b{position:absolute;bottom:9px;left:0;font-size:11px;font-weight:600;color:var(--ink3)}
+/* v5.18 */
+#map .trkap{pointer-events:none}
+#map .trkap circle{fill:#0f1824;stroke:#8bdbf7;stroke-width:1.5}
+#map .trkap text{font:700 10.5px var(--mono,ui-monospace,monospace);fill:#cfe9f5;paint-order:stroke;stroke:#0b1420;stroke-width:3px;stroke-linejoin:round}
+#map .trkap.on circle{fill:#8bdbf7;stroke:#fff;stroke-width:1.5}
+#map .trkap.on text{font-size:12.5px;fill:#fff}
 </style>
 </head>
 <body>
@@ -5938,6 +5944,19 @@ function rptTab(tab){const t=S.t;let rows=[],hd=[],intro='';
  const h=rh(`${OVN[tab]}: risk overview`,`${CLIENT.name} · next ${HZ} hours · watch from ${TH.w}, act from ${TH.a}`)+rsec(OVN[tab],rtbl(hd,rows))+rf();
  logAct('Report',`Created the ${RPTN[tab]} PDF report`,'');printDoc(`Birdseye ${RPTN[tab]} ${UTCD(Date.now())}`,h)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x^="rpt:tab:"]');if(!b)return;e.stopPropagation();e.preventDefault();rptTab(b.dataset.x.split(':')[2])},true);
+
+/* ---------- v5.18: a selected aircraft shows only its current or next flight; tracks show departure and arrival airports ---------- */
+function acFocusLeg(a,t){const p=acAt(a,t);if(p.air&&p.leg)return p.leg;return a.legs.filter(L=>L.dep>=t).sort((x,y)=>x.dep-y.dep)[0]||a.legs.filter(L=>L.arr<=t).sort((x,y)=>y.arr-x.arr)[0]||null}
+{const _rt18=renderTracks;renderTracks=function(){const tv=cur();if(!tv||tv.v!=='ac')return _rt18();const a=ACBY[tv.id];if(!a)return _rt18();const L=acFocusLeg(a,S.t);if(!L)return _rt18();const sv=a.legs;a.legs=[L];try{_rt18()}finally{a.legs=sv}}}
+function trackLegs(){const sel=selection();const t=S.t;const tv=cur();const out=[];
+ if(tv&&tv.v==='leg'){const{a,L}=legOf(tv.id);if(L)out.push({a,L,on:1});return out}
+ if(sel.ac){const a=ACBY[sel.ac];const L=a&&acFocusLeg(a,t);if(L)out.push({a,L,on:1});return out}
+ if(S.layers.trk)for(const a of AC){const p=acAt(a,t);if(p.air&&p.leg)out.push({a,L:p.leg,on:0})}return out}
+{const _ro18=renderOverlay;renderOverlay=function(){_ro18();const ov=$('#ov');if(!ov)return;let h='';const seen=new Set();
+ try{for(const{L,on}of trackLegs())for(const[ic,end]of[[L.f,'dep'],[L.t,'arr']]){const key=ic+on;if(seen.has(key))continue;seen.add(key);const ll=apLL(ic);const s=toS(proj(ll[0],ll[1]));
+  h+=`<g class="trkap${on?' on':''}" transform="translate(${s[0].toFixed(1)},${s[1].toFixed(1)})"><circle r="${on?4.5:3}"/><text x="${on?8:6}" y="4">${ic}</text></g>`}}catch(e){}
+ if(h)ov.insertAdjacentHTML('beforeend',`<g id="trkaps">${h}</g>`)}}
+try{renderMap()}catch(e){}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
