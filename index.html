@@ -5299,6 +5299,13 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-x="rsalerts"]')
  const i=h.indexOf('</p>');return i>0?h.slice(0,i+4)+c+h.slice(i+4):c+h}}
 /* 5.10.3 wide mode: a newly opened item always starts at the top (scrollTop is ignored while the pane is hidden) */
 {const _rp=renderPanel;renderPanel=function(anim){_rp(anim);if(anim&&WIDE){const DB=document.getElementById('dbody');if(DB){DB.scrollTop=0;requestAnimationFrame(()=>{DB.scrollTop=0})}}}}
+/* 5.10.4 zoom panel sits a fixed 12 px above the timeline, whatever its height or the UI scale */
+function placeZpan(){const z=document.getElementById('zpan'),t=document.getElementById('timebar');if(!z||!t||!z.offsetParent)return;const zr=parseFloat(getComputedStyle(z).zoom)||1;
+ const host=z.offsetParent.getBoundingClientRect(),tr=t.getBoundingClientRect();const gap=12;z.style.bottom=Math.max(0,(host.bottom-tr.top+gap)/zr)+'px'}
+try{new ResizeObserver(placeZpan).observe(document.getElementById('timebar'))}catch(e){}
+addEventListener('resize',()=>requestAnimationFrame(placeZpan));
+{const _sw=setWide;setWide=function(on){_sw(on);requestAnimationFrame(placeZpan)}}
+setTimeout(placeZpan,300);
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
