@@ -1300,6 +1300,18 @@ html,body{background:#101925}
 .mchip i{font:800 11.5px/1 var(--disp);font-style:normal;color:#10151c;background:var(--c);padding:4px 6px;border-radius:999px}
 .mchip:hover{border-color:var(--c)}
 .stag{display:table;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin:0 0 4px}
+/* v5.17 */
+.thbar2{position:relative;height:12px;border-radius:6px;margin:34px 10px 26px;background:rgba(255,255,255,.06);cursor:pointer;touch-action:none}
+.thbar2>i{position:absolute;top:0;bottom:0;left:0}.thbar2>i.ok{background:rgba(48,209,160,.45);border-radius:6px 0 0 6px}.thbar2>i.w{background:rgba(245,197,66,.8)}.thbar2>i.a{background:rgba(255,77,61,.85);border-radius:0 6px 6px 0}
+.thh{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:3px solid #f5c542;box-shadow:0 2px 6px rgba(0,0,0,.45);cursor:grab;padding:0;touch-action:none}
+.thh.a{border-color:#ff4d3d}.thh:active{cursor:grabbing}.thh:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.thh em{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11.5px var(--disp);font-style:normal;color:var(--ink);background:rgba(16,25,37,.95);border:1px solid var(--line);border-radius:6px;padding:2px 6px;pointer-events:none}
+.thsc{position:absolute;left:0;right:0;top:16px;height:12px;pointer-events:none}.thsc span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--ink4,var(--ink3))}
+.thrs{display:grid;gap:12px;margin:4px 10px 10px}
+.thr2{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.04);margin-top:16px}
+.thr2>i{position:absolute;top:0;bottom:0;border-radius:3px}.thr2.w>i{background:rgba(245,197,66,.45)}.thr2.a>i{background:rgba(255,77,61,.5)}
+.thr2 span{position:absolute;top:8px;transform:translateX(-50%);font-size:10.5px;color:var(--ink3)}
+.thr2 b{position:absolute;bottom:9px;left:0;font-size:11px;font-weight:600;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -5882,6 +5894,50 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mchip]');i
  return bar+out.replace(/(<button class="scard" data-nav="sit:([^"]+)">[\s\S]*?<h3>)/g,(m,a,id)=>{const s=SITBY[id];return s&&(s.multi||s.geo===false)?a+`<span class="stag">${s.multi?'Multi-site':'No location'}</span>`:a})}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sitf]');if(!b)return;e.stopPropagation();SITF=b.dataset.sitf;renderPanel(false)},true);
 try{drawCybChip();renderMap()}catch(e){}
+
+/* ---------- v5.17: thresholds set by dragging on the bar ---------- */
+thHtml=function(){const pc=v=>(v*10).toFixed(2)+'%';const raised=TH.w>5||TH.a>7;
+ const rng=(k,cls)=>{const R=THR[k];return`<div class="thr2 ${cls}"><i style="left:${pc(R.min)};width:${pc(R.max-R.min)}"></i><span style="left:${pc(R.min)}">${R.min}</span><span style="left:${pc(R.max)}">${R.max}</span><b>${k==='w'?'Watch threshold can be set':'Act threshold can be set'}</b></div>`};
+ return`<div class="trow thr${raised?' lo':thOn()?' hi':''}"><div class="th"><b>Act and watch thresholds</b><span class="tv">${thOn()?`Watch ${TH.w} · Act ${TH.a}`:'Default'}</span></div>
+ <p>Drag the two markers on the bar. The RiskScore at which items move to watch and to act changes everywhere: top bar, lists, alerts and tab counts. There is always at least one point between watch and act.</p>
+ <div class="thbar2" id="thbar"><i class="ok" style="width:${pc(TH.w)}"></i><i class="w" style="left:${pc(TH.w)};width:${pc(TH.a-TH.w)}"></i><i class="a" style="left:${pc(TH.a)};width:${pc(10-TH.a)}"></i>
+  ${['w','a'].map(k=>`<button class="thh ${k}" data-thh="${k}" style="left:${pc(TH[k])}" role="slider" aria-label="${THR[k].n}" aria-valuemin="${THR[k].min}" aria-valuemax="${THR[k].max}" aria-valuenow="${TH[k]}"><em>${k==='w'?'Watch':'Act'} ${TH[k]}</em></button>`).join('')}
+  <div class="thsc">${[0,2,4,6,8,10].map(v=>`<span style="left:${pc(v)}">${v}</span>`).join('')}</div></div>
+ <div class="thrs">${rng('w','w')}${rng('a','a')}</div>
+ ${thOn()?`<button class="trs" data-thr="1">Reset to 5 and 7</button>`:''}</div>`};
+function thClamp(k,v){const R=THR[k];v=Math.round(v*2)/2;v=Math.min(R.max,Math.max(R.min,v));if(k==='w')v=Math.min(v,TH.a-1);else v=Math.max(v,TH.w+1);return v}
+function thLive(bar,k,v){const pc=x=>(x*10).toFixed(2)+'%';const w=k==='w'?v:TH.w,a=k==='a'?v:TH.a;const[o,ww,aa]=bar.querySelectorAll(':scope>i');o.style.width=pc(w);ww.style.left=pc(w);ww.style.width=pc(a-w);aa.style.left=pc(a);aa.style.width=pc(10-a);
+ const h=bar.querySelector(`[data-thh="${k}"]`);h.style.left=pc(v);h.querySelector('em').textContent=(k==='w'?'Watch ':'Act ')+v;h.setAttribute('aria-valuenow',v)}
+function thCommit(k,v){if(v===TH[k])return;setTH(k,v);const b=$('#sbody');if(b&&SEC==='tune'){const st=b.scrollTop;b.innerHTML=tuneHtml();b.scrollTop=st}}
+$('#modal').addEventListener('pointerdown',e=>{const bar=e.target.closest('#thbar');if(!bar)return;e.preventDefault();const r=bar.getBoundingClientRect();const val=x=>(x-r.left)/r.width*10;
+ let k=e.target.closest('[data-thh]')?.dataset.thh;if(!k){const v=val(e.clientX);k=Math.abs(v-TH.w)<=Math.abs(v-TH.a)?'w':'a'}
+ let cur=thClamp(k,val(e.clientX));thLive(bar,k,cur);
+ const mv=ev=>{cur=thClamp(k,val(ev.clientX));thLive(bar,k,cur)};const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);thCommit(k,cur)};
+ window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)});
+$('#modal').addEventListener('keydown',e=>{const h=e.target.closest('[data-thh]');if(!h)return;const k=h.dataset.thh;const d=e.key==='ArrowRight'||e.key==='ArrowUp'?.5:e.key==='ArrowLeft'||e.key==='ArrowDown'?-.5:0;if(!d)return;e.preventDefault();thCommit(k,thClamp(k,TH[k]+d));setTimeout(()=>{const n=$(`[data-thh="${k}"]`);if(n)n.focus()},0)});
+
+/* ---------- v5.17: one header style for every category: icon buttons for manage and report ---------- */
+const ICM='<path d="M4 17.3V20h2.7l8-8-2.7-2.7-8 8zM18.7 8a.7.7 0 000-1l-1.7-1.7a.7.7 0 00-1 0l-1.3 1.3 2.7 2.7z"/>';
+const ICR='<path d="M6 2h8l5 5v15H6zm7 1.5V8h4.5zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>';
+const RPTN={fl:'flights',apt:'airports',ac:'aircraft',crew:'crew',loc:'places',sit:'situations',act:'actors',cty:'countries',zon:'zones',cyb:'cyber threats'};
+const ibtn=(x,n,p)=>`<button class="mngb ic" data-x="${x}" title="${n}" aria-label="${n}">${svgI(p)}</button>`;
+{const _pp17=panelParts;panelParts=function(stack,anim){const r=_pp17(stack,anim);if(stack.length!==1)return r;const tab=ovTab(stack[0]);if(tab==='brief')return r;
+ let h=r.head.replace(/<span class="hbtns">[\s\S]*?<\/span>/g,'').replace(/<button class="mngb[^"]*"[^>]*>[\s\S]*?<\/button>/g,'');
+ const b=(OVMNG[tab]?ibtn('set:'+OVMNG[tab],OVMNL[tab],ICM):'')+(RPTN[tab]?ibtn(tab==='apt'?'rpt:apts':'rpt:tab:'+tab,`PDF report: ${RPTN[tab]}`,ICR):'');
+ r.head=h+`<span class="hbtns">${b}</span>`;return r}}
+function rptTab(tab){const t=S.t;let rows=[],hd=[],intro='';
+ if(tab==='fl'){hd=['Flight','Route','Aircraft','Departure (UTC)','Risk','Flags'];rows=allLegs().filter(x=>x.L.arr>=0&&x.L.dep<=HZ).map(x=>({...x,m:rpN(x.L)?Math.max(legMax(x.a,x.L),TH.a):legMax(x.a,x.L)})).sort((a,b)=>b.m-a.m||a.L.dep-b.L.dep).map(({a,L,m})=>`<tr><td><b>${L.fn||''}</b></td><td>${L.f} → ${L.t}</td><td>${a.tail}</td><td>${dayStr(L.dep)} ${hhmm(L.dep)}</td><td>${m>0?rsc(m):'Clear'}</td><td>${legFlags(a,L).map(f=>f[0]).join(', ')}</td></tr>`)}
+ else if(tab==='ac'){hd=['Aircraft','Type','Now','Highest risk','Main driver'];rows=AC.map(a=>({a,pk:winPk(SER.ac[a.tail])})).sort((x,y)=>y.pk.v-x.pk.v).map(({a,pk})=>{const e=SER.ac[a.tail][pk.h];const p=acAt(a,t);return`<tr><td><b>${a.tail}</b></td><td>${esc(a.type)}</td><td>${p.air?'Airborne':'On ground '+(p.ap||'')}</td><td>${pk.v>0?rsc(pk.v)+' '+plus(pk.h):'Clear'}</td><td>${e&&e.by[0]?esc(e.by[0].sit.short):'None'}</td></tr>`})}
+ else if(tab==='crew'){hd=['Crew','Role','Aircraft','Highest risk','Last check-in'];rows=CREW.map(c=>({c,pk:winPk(SER.crew[c.id])})).sort((x,y)=>y.pk.v-x.pk.v).map(({c,pk})=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.role)}</td><td>${c.tail||'Standby'}</td><td>${pk.v>0?rsc(pk.v)+' '+plus(pk.h):'Clear'}</td><td>${c.chkH!=null?ago(-c.chkH):''}</td></tr>`)}
+ else if(tab==='loc'){hd=['Place','Kind','Risk','Alerts'];rows=MONS().map(locRisk).sort((a,b)=>b.k-a.k).map(x=>`<tr><td><b>${esc(x.L?x.L.label:x.m.ref||'')}</b></td><td>${esc(monKind(x.m))}</td><td>${x.base?rsc(x.base):''}</td><td>${esc(x.al.filter(a=>a.sev!=='info').map(a=>a.title).join('; ')||'None')}</td></tr>`)}
+ else if(tab==='sit'){hd=['Situation','Region','Categories','Highest risk','Likelihood'];rows=[...SITS].map(s=>({s,w:sitWin(s)})).sort((a,b)=>b.w.v-a.w.v).map(({s,w})=>`<tr><td><b>${esc(s.title)}</b></td><td>${esc(s.region)}</td><td>${esc(s.cats.join(', '))}</td><td>${rsc(w.v)} ${plus(w.h)}</td><td>${Math.round(s.lik.p*100)}%</td></tr>`)}
+ else if(tab==='act'){hd=['Actor','Type','Linked threats','Highest risk'];rows=actorCat().sort((a,b)=>b.v-a.v).map(a=>`<tr><td><b>${esc(a.name)}</b> ${esc(a.id)}</td><td>${esc(a.type||'')}</td><td>${esc([...a.S.map(s=>s.short),...a.C.map(c=>c.short)].join(', ')||'None')}</td><td>${a.v>0?rsc(a.v):''}</td></tr>`)}
+ else if(tab==='cty'){hd=['Country','Region','Risk'];const pres=new Set(PRES.map(o=>o.cc));rows=[...CDATA].filter(c=>pres.has(c.cc)||c.score>=TH.w).sort((a,b)=>b.score-a.score).map(c=>`<tr><td><b>${esc(c.name)}</b>${pres.has(c.cc)?' (you operate here)':''}</td><td>${esc(c.region||'')}</td><td>${rsc(c.score)}</td></tr>`)}
+ else if(tab==='zon'){hd=['Zone','Detail','Risk'];rows=zoneList().sort((a,b)=>b.v-a.v).map(z=>`<tr><td><b>${esc(z.t)}</b></td><td>${esc(z.s)}</td><td>${rsc(z.v)}</td></tr>`)}
+ else if(tab==='cyb'){hd=['Threat','Type','Risk','Recommended actions'];const X=cybAll();rows=[...X.S.map(({s,v})=>`<tr><td><b>${esc(s.title)}</b></td><td>Situation</td><td>${rsc(v)}</td><td></td></tr>`),...X.C.sort((a,b)=>b.v-a.v).map(c=>`<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.cat)}</td><td>${rsc(c.v)}</td><td>${esc(c.act.join('; '))}</td></tr>`)]}
+ const h=rh(`${OVN[tab]}: risk overview`,`${CLIENT.name} · next ${HZ} hours · watch from ${TH.w}, act from ${TH.a}`)+rsec(OVN[tab],rtbl(hd,rows))+rf();
+ logAct('Report',`Created the ${RPTN[tab]} PDF report`,'');printDoc(`Birdseye ${RPTN[tab]} ${UTCD(Date.now())}`,h)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x^="rpt:tab:"]');if(!b)return;e.stopPropagation();e.preventDefault();rptTab(b.dataset.x.split(':')[2])},true);
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
