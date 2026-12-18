@@ -1333,6 +1333,41 @@ html,body{background:#101925}
 .rolebtn[data-role="pilot"]{color:#8fe6bf!important;border-color:rgba(111,216,168,.45)!important;background:rgba(111,216,168,.08)!important}
 .am{grid-template-columns:86px 106px 1fr!important}.amt{width:auto!important}
 .adet{margin-top:12px}.list+.card.adet{margin-top:12px}
+/* v5.20 board */
+#mbtog{display:flex;gap:2px;padding:3px;margin-left:14px;border-radius:10px;background:#141e2b;border:1px solid #243246;align-self:center}
+#mbtog button{padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--ink3)}#mbtog button.on{background:rgba(139,219,247,.16);color:var(--cyan)}
+#board{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:200px 1fr;background:#0e1621}
+#board.on{display:grid}
+.brail{border-right:1px solid var(--line);padding:10px 8px;overflow:auto;display:flex;flex-direction:column;gap:2px;background:#101925}
+.brail .bg{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:12px 10px 6px}
+.brail button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--ink3);font-size:13.5px;font-weight:650;text-align:left}
+.brail button svg{width:18px;height:18px;flex:none}.brail button span{flex:1}
+.brail button em{font-style:normal;font:800 11px/1 var(--disp);color:#10151c;background:var(--c);padding:4px 6px;border-radius:999px;min-width:14px;text-align:center}
+.brail button:hover{background:rgba(255,255,255,.05);color:var(--ink)}.brail button.on{background:rgba(139,219,247,.13);color:var(--cyan)}
+.bmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bhead{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bhead h2{margin:0;font-size:20px}.bsub{color:var(--ink3);font-size:12.5px;flex:1}
+.bgrp{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.bgrp button{padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;color:var(--ink3)}.bgrp button.on{background:rgba(139,219,247,.16);color:var(--cyan)}
+.bcols{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;padding:14px 18px;overflow:auto;min-height:0}
+.bcol{display:flex;flex-direction:column;min-height:0;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.bcol.over{border-color:var(--cyan);background:rgba(139,219,247,.06)}
+.bcol header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.bcol header b{font-size:13px}.bcol header em{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:auto}
+.bcl{display:flex;flex-direction:column;gap:8px;padding:10px;overflow:auto}
+.bcard{border:1px solid var(--line);border-radius:10px;background:#1b2838;padding:10px 11px;cursor:grab;transition:background-color .12s}
+.bcard:hover{background:#203045}.bcard.drag{opacity:.5}
+.bch{display:flex;align-items:center;gap:8px}.bch b{font-size:13.5px;line-height:1.25}
+.bcard p{margin:6px 0 8px;font-size:12px;color:var(--ink3);line-height:1.4}
+.bcf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btag{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.bh{font-size:11.5px;color:var(--ink3)}
+.bcf select{margin-left:auto;font-size:11.5px;padding:3px 6px;border-radius:6px;background:#141e2b;color:var(--ink);border:1px solid var(--line)}
+.bopen{font-size:11.5px;font-weight:700;color:var(--cyan);padding:3px 8px;border-radius:6px;border:1px solid rgba(139,219,247,.4)}
+.bcf .btag+.bopen,.bcf .bh+.bopen{margin-left:auto}
+.bnone2{font-size:12px;color:var(--ink3);padding:6px 2px}
+.bcf select{order:3;margin-left:0!important;flex:1;min-width:0}.bcf .bopen{order:4;margin-left:auto!important}.bcf .btag,.bcf .bh{order:1}.bcf .bh{margin-right:auto}
+.bcf .btag+.bh{margin-left:2px}
+.bcf::after{content:"";order:2;flex-basis:100%;height:0}
 </style>
 </head>
 <body>
@@ -5987,6 +6022,54 @@ vActor=function(tv){const a=actorCat().find(x=>x.id===tv.id);if(!a)return'<div c
 /* role button: aligned with the settings button, one subtle colour per role */
 {const _drb=drawRoleBtn;drawRoleBtn=function(){_drb();const b=$('#roleBtn');if(b)try{b.dataset.role=ROLE()}catch(e){}}}
 try{drawRoleBtn()}catch(e){}
+
+/* ---------- v5.20: Board view (kanban), like the Baltic demo ---------- */
+if(!OPS.stage)OPS.stage={};
+const BCATS=[['g','Operations'],['fl','Flights'],['apt','Airports'],['ac','Aircraft'],['crew','Crew'],['loc','Places'],['g','Threats'],['sit','Situations'],['cyb','Cyber'],['act','Actors'],['zon','Zones'],['cty','Countries']];
+const BICON=k=>{const p=(PNAV.find(x=>x[0]===k)||PNAV_THR.find(x=>x[0]===k)||[])[2];return svgI(p||(k==='ac'?IC.plane:IC.person))};
+const STAGES=[['new','New'],['assess','Assessing'],['action','Action taken'],['brief','Briefed'],['closed','Closed']];
+let BOARD=false,BCAT='sit',BGRP='flow';
+function bItems(cat){const t=S.t;const W=TH.w;const out=[];
+ if(cat==='sit')SITS.forEach(s=>{const w=sitWin(s);out.push({k:'sit:'+s.id,nav:'sit:'+s.id,t:s.short,s:`${s.cats[0]} · ${s.region}`,v:w.v,h:w.h,tag:s.multi?'Multi-site':s.geo===false?'No location':''})});
+ if(cat==='fl')allLegs().forEach(({a,L})=>{if(L.arr<0||L.dep>HZ)return;const r=rpN(L);const m=r?Math.max(legMax(a,L),TH.a):legMax(a,L);if(m<W)return;out.push({k:'leg:'+a.tail+'@'+L.f+L.t+Math.round(L.dep),nav:'leg:'+legRef(a,L),t:`${L.fn||''} ${L.f} → ${L.t}`,s:`${a.tail} · ${dayStr(L.dep)} ${hhmm(L.dep)} UTC`,v:m,h:Math.max(0,Math.round(L.dep)),tag:r?'Replan':''})});
+ if(cat==='apt')netAps().forEach(({ic})=>{const R=atNow(()=>aptRisk(ic));if(R.v<W)return;out.push({k:'apt:'+ic,nav:'site:'+ic,t:`${ic} ${AP[ic][1]}`,s:R.top[0]?R.top[0].n+': '+R.top[0].why:'',v:R.v,h:0})});
+ if(cat==='ac')AC.forEach(a=>{const pk=winPk(SER.ac[a.tail]);const e=SER.ac[a.tail][pk.h];out.push({k:'ac:'+a.tail,nav:'ac:'+a.tail,t:`${a.tail} ${a.type}`,s:e&&e.by[0]?e.by[0].sit.short:'No exposure',v:pk.v,h:pk.h,tag:acRpl(a)?'Replan':''})});
+ if(cat==='crew')CREW.forEach(c=>{const pk=winPk(SER.crew[c.id]);if(pk.v<W&&!(c.chkH>12))return;out.push({k:'crew:'+c.id,nav:'crew:'+c.id,t:c.name,s:`${c.role} · ${c.tail||'Standby'}`,v:pk.v,h:pk.h,tag:c.chkH>12?'Check-in overdue':''})});
+ if(cat==='loc')MONS().map(locRisk).forEach(x=>{if(!x.a&&!x.w)return;const top=x.al.find(a=>a.sev!=='info');out.push({k:'mon:'+x.m.id,nav:'mon:'+x.m.id,t:x.L?x.L.label:x.m.ref,s:top?top.title:'',v:x.base,h:0,tag:x.a?'Act alert':'Watch alert'})});
+ if(cat==='cyb'){const X=cybAll();X.S.forEach(({s,v})=>out.push({k:'sit:'+s.id,nav:'sit:'+s.id,t:s.short,s:'Situation · '+s.cats.join(', '),v,h:sitWin(s).h}));X.C.forEach(c=>out.push({k:'cyb:'+c.id,nav:'cyb:'+c.id,t:c.short,s:c.cat,v:c.v,h:0}))}
+ if(cat==='act')actorCat().filter(a=>a.S.length||a.C.length).forEach(a=>out.push({k:'actor:'+a.id,nav:'actor:'+a.id,t:a.name,s:a.type,v:a.v,h:0,tag:a.ty}));
+ if(cat==='zon')zoneList().filter(z=>z.v>=W).sort((a,b)=>b.v-a.v).slice(0,30).forEach(z=>out.push({k:'zon:'+z.nav,nav:z.nav,t:z.t,s:z.s,v:z.v,h:0}));
+ if(cat==='cty')PRES.forEach(o=>{const C=CBY[o.cc];if(C)out.push({k:'cty:'+o.cc,nav:'cty:'+o.cc,t:C.name,s:C.region||'',v:C.score,h:0})});
+ return out.sort((a,b)=>b.v-a.v)}
+const stOfK=k=>OPS.stage[k]||'new';
+function bGroups(items){if(BGRP==='flow')return STAGES.map(([k,n])=>({k,n,L:items.filter(x=>stOfK(x.k)===k)}));
+ if(BGRP==='band')return[['act',`Act (${TH.a}+)`],['watch',`Watch (${TH.w}–${TH.a})`],['ok','Below watch']].map(([k,n])=>({k,n,L:items.filter(x=>stOf(x.v)===k)}));
+ return[['0','Now'],['24','Within 24h'],['48','24–48h'],['72','48–72h']].map(([k,n])=>({k,n,L:items.filter(x=>{const h=x.h||0;return k==='0'?h<1:k==='24'?h>=1&&h<24:k==='48'?h>=24&&h<48:h>=48})}))}
+function bCard(x){return`<div class="bcard" draggable="${BGRP==='flow'}" data-bk="${esc(x.k)}"><div class="bch">${x.v>0?badge(x.v,'sm'):'<span class="pill">–</span>'}<b>${esc(x.t)}</b></div><p>${esc(x.s||'')}</p>
+ <div class="bcf">${x.tag?`<span class="btag">${esc(x.tag)}</span>`:''}${x.h?`<span class="bh">peak ${plus(x.h).toLowerCase()}</span>`:''}${BGRP==='flow'?`<select data-bst="${esc(x.k)}" aria-label="Workflow stage">${STAGES.map(([k,n])=>`<option value="${k}"${stOfK(x.k)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}<button class="bopen" data-bopen="${esc(x.nav)}">Open</button></div></div>`}
+function drawBoard(){const el=$('#board');if(!el)return;const items=bItems(BCAT);const G=bGroups(items);let sc={};try{sc=tabScores()}catch(e){}
+ const n=k=>{try{return bItems(k).length}catch(e){return 0}};
+ el.innerHTML=`<nav class="brail">${BCATS.map(([k,l])=>k==='g'?`<div class="bg">${l}</div>`:`<button data-bcat="${k}" class="${BCAT===k?'on':''}">${BICON(k)}<span>${l}</span><em style="--c:${col(sc[k]||0)}">${n(k)}</em></button>`).join('')}</nav>
+ <div class="bmain"><div class="bhead"><h2>${OVN[BCAT]||''}</h2><span class="bsub">${items.length} item${items.length===1?'':'s'} · next ${HZ}h · watch from ${TH.w}, act from ${TH.a}</span>
+ <div class="bgrp" role="group" aria-label="Group by">${[['flow','Workflow'],['band','Risk band'],['time','Time to peak']].map(([k,l])=>`<button data-bgrp="${k}" class="${BGRP===k?'on':''}">${l}</button>`).join('')}</div></div>
+ <div class="bcols">${G.map(g=>`<section class="bcol" data-bcol="${g.k}"><header><b>${g.n}</b><em>${g.L.length}</em></header><div class="bcl">${g.L.map(bCard).join('')||'<div class="bnone2">Nothing here</div>'}</div></section>`).join('')}</div></div>`}
+function setBoard(on){BOARD=on;let el=$('#board');if(on&&!el){document.body.insertAdjacentHTML('beforeend','<div id="board"></div>');el=$('#board')}
+ if(el){const top=$('#top').getBoundingClientRect().bottom;el.style.top=top+'px';el.classList.toggle('on',on)}document.body.classList.toggle('boardon',on);drawMB();if(on)drawBoard()}
+function drawMB(){let t=$('#mbtog');if(!t){const c=document.querySelector('#top .client');if(!c)return;c.insertAdjacentHTML('afterend','<div id="mbtog" role="group" aria-label="View"><button data-mb="map">Map</button><button data-mb="board">Board</button></div>');t=$('#mbtog')}
+ t.querySelectorAll('[data-mb]').forEach(b=>b.classList.toggle('on',(b.dataset.mb==='board')===BOARD))}
+function setStage(k,st){const old=stOfK(k);if(old===st)return;if(st==='new')delete OPS.stage[k];else OPS.stage[k]=st;saveOps();const n=(STAGES.find(x=>x[0]===st)||[])[1];logAct('Board',`${k} moved to ${n}`,k);drawBoard()}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mb]');if(m){e.stopPropagation();setBoard(m.dataset.mb==='board');return}
+ const c=e.target.closest('[data-bcat]');if(c){BCAT=c.dataset.bcat;drawBoard();return}
+ const g=e.target.closest('[data-bgrp]');if(g){BGRP=g.dataset.bgrp;drawBoard();return}
+ const o=e.target.closest('[data-bopen]');if(o){const nv=o.dataset.bopen;setBoard(false);const tab=BCAT==='zon'?'zon':BCAT;try{showTab(tab)}catch(x){}const[k,a,b2]=nv.split(':');if(k==='sit')openSit(a);else nav({v:k,id:['easa','gnss','tfr'].includes(k)?+a:a});return}},true);
+document.addEventListener('change',e=>{const s=e.target.closest('[data-bst]');if(s)setStage(s.dataset.bst,s.value)});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.bcard');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.bk);c.classList.add('drag')});
+document.addEventListener('dragend',e=>{const c=e.target.closest&&e.target.closest('.bcard');if(c)c.classList.remove('drag');document.querySelectorAll('.bcol.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('#board .bcol');if(!col||BGRP!=='flow')return;e.preventDefault();document.querySelectorAll('.bcol.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('#board .bcol');if(!col||BGRP!=='flow')return;e.preventDefault();const k=e.dataTransfer.getData('text/plain');if(k)setStage(k,col.dataset.bcol)});
+window.addEventListener('resize',()=>{if(BOARD)setBoard(true)});
+{const _rf20=refreshAll;refreshAll=function(){_rf20();if(BOARD)try{drawBoard()}catch(e){}}}
+drawMB();
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
