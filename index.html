@@ -1217,6 +1217,16 @@ html,body{background:#101925}
 .alr .rdt.u{background:#8bdbf7;border-color:#8bdbf7;box-shadow:0 0 0 3px rgba(139,219,247,.22)}
 .alr .rdt:hover{border-color:#fff;transform:scale(1.15)}
 .alr.new .m b{color:#fff}
+/* 5.10 new-alert pop + bell ping */
+#alpop{position:fixed;z-index:9000;width:380px;text-align:left;background:#1b2838;border:1px solid #3a2530;border-left:4px solid #ff4d3d;border-radius:10px;padding:12px 16px 13px;box-shadow:0 14px 40px rgba(0,0,0,.55);color:#e8eef5;font:inherit;cursor:pointer;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;display:flex;flex-direction:column;gap:4px}
+#alpop.on{opacity:1;transform:none}
+#alpop .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff6b5b}
+#alpop b{font-size:15px;line-height:1.3;color:#fff}
+#alpop .s{font-size:12.5px;color:#9fb2c6}
+[data-tb="alerts"].ping{animation:bping 1.1s ease-out 2}
+@keyframes bping{0%{box-shadow:0 0 0 0 rgba(255,77,61,.75)}100%{box-shadow:0 0 0 16px rgba(255,77,61,0)}}
+.injc{margin:10px 0 4px;padding:11px 13px;border-radius:9px;background:rgba(255,77,61,.1);border:1px solid rgba(255,77,61,.45);display:flex;flex-direction:column;gap:3px}
+.injc .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff6b5b}.injc b{font-size:14px;color:#fff;line-height:1.3}.injc .s{font-size:12px;color:#a9bacb}
 </style>
 </head>
 <body>
@@ -5253,6 +5263,38 @@ try{drawTop()}catch(e){}
 window.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-rdt]');if(!d)return;e.stopImmediatePropagation();e.preventDefault();const id=d.dataset.rdt;
  if(OPS.read[id])delete OPS.read[id];else OPS.read[id]=Date.now();saveOps();WMEMO.clear();drawTop();renderPanel(false)},true);
 document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('[data-rdt]');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}},true);
+/* 5.10 crew hotels in search (monitor in one click) + demo alert near a monitored place */
+const HOTELS=[
+ {id:'H_HEL_STR',name:'Hilton Helsinki Strand',addr:'John Stenbergin ranta 4, Helsinki',city:'Helsinki',cc:'FI',lat:60.1797,lon:24.9548},
+ {id:'H_HEL_APT',name:'Hilton Helsinki Airport',addr:'Lentäjänkuja 1, Vantaa',city:'Helsinki',cc:'FI',lat:60.3170,lon:24.9680},
+ {id:'H_HEL_KAL',name:'Hilton Helsinki Kalastajatorppa',addr:'Kalastajatorpantie 1, Helsinki',city:'Helsinki',cc:'FI',lat:60.1860,lon:24.8640},
+ {id:'H_GVA',name:'Hilton Geneva Hotel and Conference Centre',addr:'Route François-Peyrot 34, Le Grand-Saconnex',city:'Geneva',cc:'CH',lat:46.2330,lon:6.1180},
+ {id:'H_LHR',name:'London Heathrow Marriott Hotel',addr:'Bath Road, Hayes',city:'London',cc:'GB',lat:51.4810,lon:-0.4260}];
+const hotelMon=h=>MONS().find(m=>m.kind==='place'&&Math.abs(m.lat-h.lat)<1e-3&&Math.abs(m.lon-h.lon)<1e-3);
+{const _si=srchIndex;srchIndex=function(){const L=_si();for(const h of HOTELS)L.push({k:'hotel',id:h.id,t:h.name,s:'Hotel · '+h.city+(hotelMon(h)?' · monitored':' · monitor as crew hotel'),q:[h.name,h.city,'hotel','crew hotel'],ll:[h.lat,h.lon]});return L}}
+{const _sr=srchRun;srchRun=function(q){const r=_sr(q);const ql=q.trim().toLowerCase();if(/hilton|marriott|hotel/.test(ql)){r.sort((a,b)=>(b.k==='hotel')-(a.k==='hotel'))}return r}}
+{const _sg=srchGo;srchGo=function(e){if(e.k!=='hotel')return _sg(e);srchClose();try{stopPlay()}catch(x){}const h=HOTELS.find(x=>x.id===e.id);let m=hotelMon(h);
+ if(!m){m={id:uid('M'),kind:'place',cat:'hotel',name:h.name,addr:h.addr+' · crew hotel',lat:h.lat,lon:h.lon,cc:h.cc,r:2};OPS.watch.push(m);saveOps();toast(`Monitoring ${h.name} as crew hotel`);refreshAll()}
+ S.layers.mon=true;S.stack=[S.stack[0],{v:'mon',id:m.id}];renderPanel('in');onSelChange();try{renderMap()}catch(x){}
+ const z=.035;fitBox(bboxLL(h.lat-z,h.lat+z,h.lon-z*1.8,h.lon+z*1.8),true,400)}}
+if(!OPS.inj)OPS.inj=[];
+{const _af=alertFeed;alertFeed=function(){const f=_af();const inj=(OPS.inj||[]).filter(a=>Date.now()-a.at<48*36e5);return inj.length?[...inj,...f]:f}}
+function demoHotelAlert(){const ms=MONS().filter(m=>m.kind==='place');const m=ms.filter(x=>x.cat==='hotel').pop()||ms[0];if(!m)return;
+ const a={id:'inj:'+Date.now(),at:Date.now(),h:0,sev:'act',kind:'Crew hotel',title:`Armed police operation 250 m from ${m.name}`,sub:'Demo scenario · streets cordoned off, guests told to stay inside',nav:'mon:'+m.id};
+ OPS.inj.push(a);saveOps();WMEMO.clear();drawTop();if(cur().v==='alerts')renderPanel(false);
+ const bell=document.querySelector('[data-tb="alerts"]');if(bell){bell.classList.remove('ping');void bell.offsetWidth;bell.classList.add('ping')}
+ let p=document.getElementById('alpop');if(p)p.remove();p=document.createElement('button');p.id='alpop';
+ p.innerHTML=`<span class="k">New alert · ${esc(a.kind)}</span><b>${esc(a.title)}</b><span class="s">${esc(a.sub)}</span>`;
+ document.body.appendChild(p);const r=bell?bell.getBoundingClientRect():{right:innerWidth-20,bottom:60};p.style.top=(r.bottom+10)+'px';p.style.left=Math.max(10,Math.min(innerWidth-p.offsetWidth-10,r.right-p.offsetWidth))+'px';
+ requestAnimationFrame(()=>p.classList.add('on'));
+ p.addEventListener('click',()=>{p.remove();markRead(a.id);S.stack=[S.stack[0],{v:'alerts'},{v:'mon',id:m.id}];renderPanel('in');onSelChange()});
+ setTimeout(()=>{p.classList.remove('on');setTimeout(()=>p.remove(),500)},12000)}
+{const _dh2=demoHtml;demoHtml=function(){return _dh2().replace('<div class="dcr"><div><b>Stress scenario</b>','<div class="dcr"><div><b>Incident near a crew hotel</b><p class="small m2">Raises a fictional act-level alert near your most recently monitored hotel (or place), as it would arrive live.</p></div><button class="btn gh" data-x="hotalert">Raise alert</button></div><div class="dcr"><div><b>Stress scenario</b>')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x="hotalert"]');if(!b)return;e.stopPropagation();closeModal();setTimeout(demoHotelAlert,1500)},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-x="rsalerts"]')){OPS.inj=[];saveOps()}},true);
+{const _vm5=vMon;vMon=function(tv){let h=_vm5(tv);if(!tv||!tv.id)return h;const A=(OPS.inj||[]).filter(a=>a.nav==='mon:'+tv.id&&Date.now()-a.at<48*36e5);if(!A.length)return h;
+ const c=A.map(a=>`<div class="injc"><span class="k">Act · ${esc(a.kind)} · ${ago(-(Date.now()-a.at)/36e5)||'now'}</span><b>${esc(a.title)}</b><span class="s">${esc(a.sub)}</span><span class="s">Suggested: tell crew at this hotel to stay inside and check in through Aware.</span></div>`).join('');
+ const i=h.indexOf('</p>');return i>0?h.slice(0,i+4)+c+h.slice(i+4):c+h}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
