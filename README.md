@@ -8,7 +8,7 @@ Fully offline after first load (service worker). Online, a detailed street map (
 
 Epilogue font: SIL Open Font License, see OFL-Epilogue.txt. Map data: Natural Earth (public domain).
 
-GNSS interference layer: snapshot of GPSJAM (gpsjam.org, John Wiseman), daily data 2026-12-02 to 2026-12-08 (H3 resolution 4 cells converted to cell centres with the H3 library), derived from ADS-B data via airplanes.live and ADS-B Exchange. Each row: lat×10, lon×10, % of aircraft with low navigation accuracy on 2026-12-08, days (of 7) above 10%.
+GNSS interference layer: snapshot of GPSJAM (gpsjam.org, John Wiseman), daily data 2026-12-24 to 2026-12-30 (H3 resolution 4 cells converted to cell centres with the H3 library), derived from ADS-B data via airplanes.live and ADS-B Exchange. Each row: lat×10, lon×10, % of aircraft with low navigation accuracy on 2026-12-08, days (of 7) above 10%.
 
 US airspace restrictions layer: FAA TFR list and shapes from tfr.faa.gov, fetched 2026-12-04 10:10 UTC (`faa-tfr-2026-12-04.txt`). Times are real UTC; the NOTAM text is authoritative.
 
@@ -17,3 +17,5 @@ Official travel advice: Netherlands Ministry of Foreign Affairs open data (opend
 Geopolitical outlook: drivers checked against open sources on 2026-12-04; probabilities are illustrative Manukai judgements for the demonstration.
 
 Operator data (Settings): profile, fleet, crew, flight schedule, monitored locations and own advisories are stored in the browser on this device (localStorage), not on a server. Settings > Display > Reset returns to the demonstration scenario. Business jet types offered for new aircraft are those in production as of December 2026 (GAMA 2025 shipment report and manufacturer news); schedule import connectors (Leon, FL3XX, Avinode Schedaero) are simulated, CSV upload is real.
+
+Intelligence refresh 31 Dec 2026: real disruptions snapshot (strike calendars, Airspace Times, Cuba and Saudi airport events), EASA CZIB-2026-10 (Cuba) and state advisories on Cuba (FAA, France, Germany), geopolitical outlook (new: US strikes on Cuba), GPSJAM 24-30 Dec (`gnss-gpsjam-2026-12-30.txt`, percentage = (bad-1)/all aircraft per cell, as GPSJAM does), EUROCONTROL delays 1 Sep to 30 Nov 2026. Travel advice, FAA TFRs and NOTAMs are still the 4 and 16 Dec snapshots.
