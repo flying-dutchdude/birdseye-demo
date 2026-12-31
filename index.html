@@ -1392,6 +1392,10 @@ html,body{background:#101925}
 #mbtog button svg{display:block}
 #top #roleBtn{margin-right:0!important}
 #top{padding-right:12px}
+.adir{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.04em;padding:1px 5px;border-radius:4px;margin-right:4px;font-family:var(--mono,monospace)}
+.adir.arr{color:#83ddd5;background:rgba(131,221,213,.14)}.adir.dep{color:#8bdbf7;background:rgba(139,219,247,.14)}
+.aptmore{margin:6px 0 10px}.aptmore>summary{cursor:pointer;color:var(--accent,#8bdbf7);font-size:12px;padding:6px 2px;list-style:none}.aptmore>summary::-webkit-details-marker{display:none}
+#aptfl+p+.list{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -6244,6 +6248,14 @@ if(OPS.profile&&OPS.profile.name==='Corvane Executive'+' Aviation'){OPS.profile.
 
 /* Transavia: airport reports also for Rotterdam, Eindhoven and Brussels (no flights in the schedule) */
 if(TRV){const _na=netAps;netAps=function(){const r=_na();for(const ic of TRV_EXTRA)if(AP[ic]&&!r.some(x=>x.ic===ic))r.push({ic,n:0});return r}}
+
+/* v5.23: airport page lists the flights and aircraft at that airport in the top-bar window (24/48/72h) */
+{const _vS=vSite;vSite=function(tv){let h=_vS(tv);const ic=String(tv.id);if(ic.includes(',')||!AP[ic])return h;
+ const ev=[];for(const{a,L}of allLegs()){if(L.t===ic&&L.arr>=0&&L.arr<=HZ)ev.push({a,L,d:'ARR',h:L.arr});if(L.f===ic&&L.dep>=0&&L.dep<=HZ)ev.push({a,L,d:'DEP',h:L.dep})}
+ ev.sort((x,y)=>x.h-y.h);const tails=new Set(ev.map(e=>e.a.tail));const nA=ev.filter(e=>e.d==='ARR').length,nD=ev.length-nA;
+ const row=e=>flRow(e.a,e.L,legMax(e.a,e.L)).replace('<div class="m"><b>',`<div class="m"><b><i class="adir ${e.d==='ARR'?'arr':'dep'}">${e.d==='ARR'?'Arr':'Dep'} ${hhmm(e.h)}</i> `);
+ const N=10;const blk=`<div class="sec" id="aptfl">Flights here · next ${HZ}h<em>${ev.length}</em></div>`+(ev.length?`<p class="small m2" style="margin:0 0 6px">${nA} arrival${nA===1?'':'s'}, ${nD} departure${nD===1?'':'s'}, ${tails.size} aircraft</p><div class="list">${ev.slice(0,N).map(row).join('')}</div>`+(ev.length>N?`<details class="aptmore"><summary>Show all ${ev.length} flights</summary><div class="list">${ev.slice(N).map(row).join('')}</div></details>`:''):`<div class="card"><p class="m2">No flights to or from ${ic} in the next ${HZ} hours.</p></div>`);
+ const j=h.indexOf('crew at hotels nearby');const k=j>=0?h.indexOf('</p>',j)+4:h.indexOf('<div class="card aptc">');return k>=4?h.slice(0,k)+blk+h.slice(k):h+blk}}
 
 /* ---------- boot ---------- */
 function resize(){const r=$('#mapwrap').getBoundingClientRect();MWd=r.width;MHd=r.height;svg.setAttribute('viewBox',`0 0 ${MWd} ${MHd}`)}
